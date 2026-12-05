@@ -1,0 +1,110 @@
+<!-- 通知页以事件渠道和保存为主，SMTP 与企业微信配置居次。市场以查找、启用和导入为主。沿用角色记录的字重、纸色与间距。 -->
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>BJX 设置</title>
+  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./settings.css">
+  <script type="module" src="./settings.mjs"></script>
+</head>
+<body>
+  <header class="app-header settings-app-header">
+    <div class="shell settings-header">
+      <a class="brand" href="/" aria-label="BJX 角色记录">
+        <span class="brand-mark" aria-hidden="true">剑</span>
+        <span class="brand-name">BJX</span>
+      </a>
+      <nav class="settings-nav" aria-label="BJX 页面">
+        <a href="#notifications" data-page="notifications">通知设置</a>
+        <a href="#market" data-page="market">功能市场</a>
+        <a href="/">角色记录</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="shell settings-main">
+    <section id="notifications" aria-labelledby="notifications-title">
+      <h1 id="notifications-title">通知设置</h1>
+      <output id="notification-status" class="panel-status" role="status" aria-live="polite"></output>
+      <form id="notification-rules" class="sheet settings-sheet">
+        <div class="sheet-heading">
+          <h2>发送时机</h2>
+          <button class="primary" type="submit" disabled>保存发送设置</button>
+        </div>
+        <table class="rules-table">
+          <thead><tr><th scope="col">事件</th><th scope="col">邮箱</th><th scope="col">企业微信</th></tr></thead>
+          <tbody>
+            <tr>
+              <th scope="row">任务结果<small>任务完成、跳过或停止时</small></th>
+              <td><input type="checkbox" name="task_result-email" aria-label="任务结果发邮箱"></td>
+              <td><input type="checkbox" name="task_result-wecom" aria-label="任务结果发企业微信"></td>
+            </tr>
+            <tr>
+              <th scope="row">吃鸡飞沙令<small>记录匹配前的剩余额度或确认额度归零时</small></th>
+              <td><input type="checkbox" name="royale_balance-email" aria-label="飞沙令发邮箱"></td>
+              <td><input type="checkbox" name="royale_balance-wecom" aria-label="飞沙令发企业微信"></td>
+            </tr>
+            <tr>
+              <th scope="row">副本掉落汇总<small>单刷脚本结束后，按首领汇总个人掉落</small></th>
+              <td><input type="checkbox" name="dungeon_loot-email" aria-label="副本掉落汇总发邮箱"></td>
+              <td><input type="checkbox" name="dungeon_loot-wecom" aria-label="副本掉落汇总发企业微信"></td>
+            </tr>
+          </tbody>
+        </table>
+      </form>
+      <div class="channel-grid">
+        <form id="email-form" class="sheet settings-sheet" autocomplete="off">
+          <div class="sheet-heading"><h2>SMTP 邮箱</h2><span id="email-state" class="channel-state"></span></div>
+          <p class="settings-note">维护提醒也使用这个邮箱配置。连接使用 STARTTLS。</p>
+          <div class="email-fields">
+            <label class="field">SMTP 主机<input name="host" required maxlength="253" placeholder="smtp.example.com"></label>
+            <label class="field">端口<input type="number" name="port" min="1" max="65535" value="587" required></label>
+            <label class="field">SMTP 账号<input name="user" required maxlength="256"></label>
+            <label class="field">SMTP 授权码<input name="password" type="password" maxlength="512" autocomplete="new-password"></label>
+            <label class="field">发件地址<input name="from" type="email" placeholder="留空使用 SMTP 账号"></label>
+            <label class="field">收件地址<input name="to" type="email" required></label>
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="quiet">保存邮箱</button>
+            <button type="button" class="quiet" data-test-channel="email" disabled>发送测试邮件</button>
+          </div>
+        </form>
+        <form id="wecom-form" class="sheet settings-sheet" autocomplete="off">
+          <div class="sheet-heading"><h2>企业微信</h2><span id="wecom-state" class="channel-state"></span></div>
+          <label class="field">群机器人 Webhook<input name="url" type="password" required maxlength="512" autocomplete="new-password"></label>
+          <div class="form-actions">
+            <button type="submit" class="quiet">保存企业微信</button>
+            <button type="button" class="quiet" data-test-channel="wecom" disabled>发送测试消息</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section id="market" aria-labelledby="market-title" hidden>
+      <div class="market-heading">
+        <h1 id="market-title">功能市场</h1>
+        <div class="form-actions">
+          <button class="quiet" id="refresh-market" type="button">刷新</button>
+          <button class="primary" id="import-pack" type="button">导入功能包</button>
+          <input type="file" id="market-file" accept=".json,application/json" hidden>
+        </div>
+      </div>
+      <output id="market-status" class="panel-status" role="status" aria-live="polite"></output>
+      <div class="market-controls">
+        <label class="field">搜索功能<input id="market-search" type="search" placeholder="名称、说明或作者"></label>
+        <label class="field">分类<select id="market-category"><option value="">全部分类</option></select></label>
+        <label class="field">运行配置<select id="market-profile"></select></label>
+        <label class="active-filter"><input type="checkbox" id="market-active">仅看已启用</label>
+      </div>
+      <p id="market-client-state" class="settings-note"></p>
+      <p id="market-profile-busy" class="settings-note" hidden>此运行配置正在执行任务。停止后可更改功能选择。</p>
+      <div id="market-cards" class="market-cards"></div>
+      <p id="market-empty" class="settings-note" hidden>没有符合条件的功能。</p>
+      <a class="sample-link" href="./market-example.json" download="BJX功能包示例.json">下载功能包示例</a>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,30 @@
+{
+  "candidate_sha256": "0a001cac31930075133322867e6d57cef094035465409d92fc3ecb17fd1daf6c",
+  "artifact_sha256": "bc4d4ef43d6bb150c4d57ab73baa47673afd20cfb33f4614cd4a125aed517575",
+  "source_revision": "c9c273b24fa83c86835d566b42aaa7aafb5e317e",
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "pass"
+  },
+  "browser_visual_checks": {
+    "containment": "pass",
+    "themeStates": "pass",
+    "readability": "pass",
+    "viewerChrome": "pass",
+    "captures": "pass"
+  },
+  "manual_review": {
+    "screenshots": [
+      "review/bjx-desktop-route.visual-check.1440x900.light.png",
+      "review/bjx-desktop-route.visual-check.1440x900.dark.png"
+    ],
+    "result": "已查看 1440×900 深浅两个主题。市场同 ID 优先级、原有队列和禁用状态、原生掉落汇总与明细路径均清晰可读。",
+    "sha256": {
+      "review/bjx-desktop-route.visual-check.1440x900.light.png": "79e737188a19c1c55dd6af4f4acca13196940c37e23d3cae80f6dacaa9295e9e",
+      "review/bjx-desktop-route.visual-check.1440x900.dark.png": "2132d32ef98298475c7173dae038b36bb568c74391638e56d76f81403ac02f82"
+    }
+  },
+  "source_snapshot_sha256": "c2a8b6f0306bfca41b609d6b4fc79d81929025176c65258c7b7458014f9ca00c"
+}

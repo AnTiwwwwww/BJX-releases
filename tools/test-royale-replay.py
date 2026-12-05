@@ -18,7 +18,7 @@ SUCCEEDED = 3000
 
 
 class Runtime:
-    def __init__(self):
+    def __init__(self, *, agent_path=None, agent_stdout=None):
         self.dll_dir = os.add_dll_directory(str(ROOT / "maafw"))
         self.lib = c.CDLL(str(ROOT / "maafw/MaaFramework.dll"))
         ptr, i64, u64, string = c.c_void_p, c.c_int64, c.c_uint64, c.c_char_p
@@ -80,7 +80,9 @@ class Runtime:
         finally:
             self.MaaStringBufferDestroy(identifier)
         assert self.agent.MaaAgentClientBindResource(self.client, self.resource)
-        self.clock = subprocess.Popen([str(ROOT / "tools/bjx-royale-clock.exe"), socket], cwd=ROOT,
+        agent_path = agent_path or ROOT / "tools/bjx-royale-clock.exe"
+        self.clock = subprocess.Popen([str(agent_path), socket], cwd=ROOT,
+                                      stdout=agent_stdout, stderr=subprocess.STDOUT if agent_stdout is not None else None,
                                       creationflags=subprocess.CREATE_NO_WINDOW)
         try:
             assert self.agent.MaaAgentClientSetTimeout(self.client, 5000)
@@ -90,7 +92,8 @@ class Runtime:
             self.close()
             raise
 
-    def replay(self, image, entry, targets, patches=None, frame_after=None, time_limit=8):
+    def replay(self, image, entry, targets, patches=None, frame_after=None, time_limit=8,
+               *, task_entry="单人吃鸡刷币", expected_status=SUCCEEDED, clicks=None):
         ctrl = tasker = None
         trace = []
 
@@ -115,7 +118,13 @@ class Runtime:
         encoded = {"png": image.read_bytes()}
         transitions = {name: iter(paths) for name, paths in (frame_after or {}).items()}
         register("screencap", lambda arg, buf: self.MaaImageBufferSetEncoded(buf, c.c_char_p(encoded["png"]), len(encoded["png"])), ptr, ptr)
-        for name in ["click", "scroll", "relative_move"]:
+        def click(x, y, arg):
+            if clicks is not None:
+                clicks.append((x, y))
+            return True
+
+        register("click", click, i32, i32, ptr)
+        for name in ["scroll", "relative_move"]:
             register(name, lambda x, y, arg: True, i32, i32, ptr)
         register("swipe", lambda x1, y1, x2, y2, duration, arg: True, i32, i32, i32, i32, i32, ptr)
         for name in ["touch_down", "touch_move"]:
@@ -141,12 +150,18 @@ class Runtime:
                 patch = {"pre_delay": 0, "post_delay": 0, "rate_limit": 0}
                 if node.get("action") == "Command":
                     patch["action"] = "DoNothing"
+                if node.get("custom_action") in {
+                    "BJX_REQUIRE_GAME_WINDOW", "BJX_FOLD_WORLD_CHAT", "BJX_PREPARE_ROYALE_OUTPUT", "BJX_ROYALE_MARK_ENTRY", "BJX_ROYALE_CHECK_SHIFT",
+                }:
+                    # This controller has no HWND. Separate tests cover window
+                    # preparation, cancellation, and when the timer sends keys.
+                    patch["action"] = "DoNothing"
                 if node.get("custom_action") == "BJX_ROYALE_CHECK_DEADLINE":
                     patch["custom_action_param"] = 0
                 override[name] = patch
         override["单人吃鸡刷币"]["custom_action_param"] = (datetime.now() + timedelta(hours=1)).strftime("%H:%M")
-        if entry != "单人吃鸡刷币":
-            override["单人吃鸡刷币"]["next"] = [entry]
+        if entry != task_entry:
+            override[task_entry]["next"] = [entry]
         for name, patch in (patches or {}).items():
             override[name] = {**override.get(name, {}), **patch}
         for name in targets:
@@ -161,11 +176,12 @@ class Runtime:
             assert self.MaaTaskerBindResource(tasker, self.resource)
             assert self.MaaTaskerBindController(tasker, ctrl)
             self.MaaTaskerAddContextSink(tasker, on_event, None)
-            job = self.MaaTaskerPostTask(tasker, "单人吃鸡刷币".encode(), json.dumps(override, ensure_ascii=False).encode())
+            job = self.MaaTaskerPostTask(tasker, task_entry.encode(), json.dumps(override, ensure_ascii=False).encode())
             deadline = time.monotonic() + time_limit
             while self.MaaTaskerStatus(tasker, job) in (1000, 2000) and time.monotonic() < deadline:
                 time.sleep(0.02)
-            assert self.MaaTaskerStatus(tasker, job) == SUCCEEDED, f"Replay failed or timed out: {trace}"
+            status = self.MaaTaskerStatus(tasker, job)
+            assert status == expected_status, f"Replay status {status}, expected {expected_status}: {trace}"
             return trace
         finally:
             if tasker:
@@ -192,7 +208,8 @@ def assert_round_lock():
     for path in (ROOT / "resource/pipeline").rglob("*.json"):
         nodes.update(json.loads(path.read_text(encoding="utf-8-sig")))
     forbidden = {"单人吃鸡刷币", "吃鸡检查窗口", "吃鸡识别入口", "吃鸡判断主城", "主城打开绝境",
-                 "主界面打开绝境", "打开绝境", "点个人匹配", "提交个人匹配", "记下飞沙令剩余", "再来一局"}
+                 "吃鸡主界面花萼楼", "主界面打开绝境", "退出后主界面花萼楼", "退出后看到主界面",
+                 "打开绝境", "点个人匹配", "提交个人匹配", "记下飞沙令剩余", "再来一局"}
     starts = ["提交个人匹配", "匹配后等待排队", "确认正在匹配", "等进局", "离队再看2",
               "确认已在局内", "记下进局时间", "局内看看", "局内按1"]
     for start in starts:

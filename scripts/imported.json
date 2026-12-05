@@ -1,4 +1,12 @@
 {
-  "task": [],
+  "task": [
+    {
+      "name": "每周刷侠行点",
+      "label": "每周刷侠行点",
+      "entry": "Weekly.huangxue.Enter",
+      "default_check": false,
+      "description": "从副本外启动，每次退本复核本周还可获得的侠行点。余 1 至 260 点时优先比较未尝试的自动单首领及转场时间。太极宫前三同趟接续，额度归零即结束。需左上头像、无界输出心法。"
+    }
+  ],
   "option": {}
 }

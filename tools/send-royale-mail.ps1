@@ -8,6 +8,7 @@ param(
 
 $ErrorActionPreference = "Continue"
 . (Join-Path $PSScriptRoot "bjx-log.ps1")
+. (Join-Path $PSScriptRoot "bjx-notifications.ps1")
 
 function Add-MailLog([string] $Message) {
     try {
@@ -22,20 +23,6 @@ function Add-MailLog([string] $Message) {
     }
     catch {
     }
-}
-
-function Find-MailConfig {
-    $dir = $PSScriptRoot
-    for ($i = 0; $i -lt 6 -and $dir; $i++) {
-        $candidate = Join-Path $dir "config\royale-mail.local.json"
-        if (Test-Path -LiteralPath $candidate) {
-            return $candidate
-        }
-        $parent = Split-Path $dir -Parent
-        if (-not $parent -or $parent -eq $dir) { break }
-        $dir = $parent
-    }
-    return $null
 }
 
 function Encode-Html([string] $Text) {
@@ -150,25 +137,8 @@ function Get-PreviousNumber {
 }
 
 try {
-    $configPath = Find-MailConfig
-    if (-not $configPath) {
-        Write-Output "mail skipped: no config"
-        return
-    }
-    $cfg = Get-Content -LiteralPath $configPath -Raw -Encoding utf8 | ConvertFrom-Json
-    $to = [string]$cfg.to
-    $from = [string]$cfg.from
-    $user = [string]$cfg.user
-    $password = [string]$cfg.password
-    $hostName = [string]$cfg.host
-    $port = 587
-    if ($cfg.port) { $port = [int]$cfg.port }
-    if ([string]::IsNullOrWhiteSpace($from)) { $from = $user }
-    if ([string]::IsNullOrWhiteSpace($to) -or [string]::IsNullOrWhiteSpace($user) -or [string]::IsNullOrWhiteSpace($password) -or [string]::IsNullOrWhiteSpace($hostName)) {
-        Write-Output "mail skipped: no auth"
-        return
-    }
-
+    $project = Split-Path $PSScriptRoot -Parent
+    $rules = (Get-BjxNotificationRules $project).royale_balance
     $points = @(Get-RemainPoints $Line)
     $remain = "未知"
     if ($points.Count -gt 0) { $remain = $points[$points.Count - 1].Remain }
@@ -177,31 +147,19 @@ try {
         $remain = $parts[$parts.Length - 1]
     }
     $subject = "BJX 飞沙令剩余 $remain"
-    $msg = New-Object System.Net.Mail.MailMessage
-    $msg.From = $from
-    [void]$msg.To.Add($to)
-    $msg.SubjectEncoding = [System.Text.Encoding]::UTF8
-    $msg.BodyEncoding = [System.Text.Encoding]::UTF8
-    $msg.IsBodyHtml = $true
-    $msg.Subject = $subject
-    $msg.Body = Get-MailBody $Line
-
-    $smtp = New-Object System.Net.Mail.SmtpClient($hostName, $port)
-    $smtp.EnableSsl = $true
-    $smtp.Timeout = 5000
-    $smtp.UseDefaultCredentials = $false
-    $smtp.Credentials = New-Object System.Net.NetworkCredential($user, $password)
-    $smtp.Send($msg)
-    $msg.Dispose()
-    $smtp.Dispose()
-    Add-MailLog "mail sent remain=$remain points=$($points.Count)"
-    Write-Output "mail sent"
+    if ($rules.email) {
+        $status = Send-BjxMail $project $subject (Get-MailBody $Line) -Html
+        Add-MailLog "$status remain=$remain points=$($points.Count)"
+        Write-Output $status
+    }
+    if ($rules.wecom) {
+        $status = Send-BjxWecom $project "$subject $(Get-Date -Format 'yyyy-MM-dd HH:mm:ss')"
+        Write-BjxLog "飞沙令企业微信 $status"
+        Write-Output $status
+    }
 }
 catch {
-    $safe = $_.Exception.Message
-    if ($password) { $safe = $safe.Replace($password, "***") }
-    Add-MailLog ("mail failed: " + $safe)
-    Write-Output ("mail failed: " + $safe)
+    Add-MailLog "飞沙令通知未发送"
 }
 
 return

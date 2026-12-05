@@ -1,0 +1,3052 @@
+{
+  "Weekly.huangxue.Enter": {
+    "recognition": "DirectHit",
+    "action": "Custom",
+    "custom_action": "BJX_DUNGEON_ENCOUNTER",
+    "custom_action_param": {
+      "encounter_op": "DungeonEnter",
+      "encounter": {
+        "dungeon": "冰火岛·荒血路",
+        "areas": [
+          "荒血路"
+        ],
+        "total": 5
+      },
+      "pack_label": "荒血路 · 康疑",
+      "weekly_route": true,
+      "has_loot_summary": true,
+      "resume_chests": {
+        "1": "康疑"
+      }
+    },
+    "next": [
+      "Weekly.huangxue.AlreadyCleared",
+      "Weekly.huangxue.BeforeKang",
+      "Weekly.huangxue.AfterKang"
+    ]
+  },
+  "Weekly.huangxue.AfterKang": {
+    "recognition": "OCR",
+    "expected": "通关进度\\s*1\\s*/\\s*5",
+    "roi": [
+      75,
+      156,
+      260,
+      63
+    ],
+    "action": "DoNothing",
+    "next": [
+      "Weekly.huangxue.Exit"
+    ]
+  },
+  "Weekly.huangxue.Exit": {
+    "recognition": "DirectHit",
+    "action": "Custom",
+    "custom_action": "BJX_DUNGEON_ENCOUNTER",
+    "custom_action_param": {
+      "encounter_op": "DungeonExitQuota",
+      "encounter": {
+        "dungeon": "冰火岛·荒血路",
+        "areas": [
+          "荒血路"
+        ],
+        "total": 5
+      },
+      "pack_label": "荒血路 · 康疑",
+      "weekly_route": true,
+      "has_loot_summary": true,
+      "weekly_stage": "Weekly.huangxue.Enter"
+    },
+    "next": [
+      "Weekly.Advance"
+    ]
+  },
+  "Weekly.Advance": {
+    "recognition": "DirectHit",
+    "action": "Custom",
+    "custom_action": "BJX_DUNGEON_ENCOUNTER",
+    "custom_action_param": {
+      "weekly_route": true,
+      "stages": [
+        {
+          "node": "Weekly.huangxue.Enter",
+          "tail": {
+            "points": 260,
+            "seconds": 772,
+            "cooldown": 0
+          }
+        },
+        {
+          "node": "Weekly.lenglong.Enter"
+        },
+        {
+          "node": "Weekly.langfeng.Enter"
+        },
+        {
+          "node": "Weekly.gongyue.Enter"
+        },
+        {
+          "node": "Weekly.aolong.Enter"
+        },
+        {
+          "node": "Weekly.leiyu.Enter",
+          "tail": {
+            "points": 260,
+            "seconds": 594,
+            "cooldown": 0
+          }
+        },
+        {
+          "node": "Weekly.damo.Enter",
+          "tail": {
+            "points": 260,
+            "seconds": 812,
+            "cooldown": 361
+          }
+        },
+        {
+          "node": "Weekly.luoyang.Enter"
+        },
+        {
+          "node": "Weekly.jiulao-zhong-cen.Enter"
+        },
+        {
+          "node": "Weekly.taijigong.Enter"
+        },
+        {
+          "node": "Weekly.yizhiku.Enter"
+        },
+        {
+          "node": "Weekly.juming.Enter"
+        },
+        {
+          "node": "Weekly.langfeng-tangzui.Enter"
+        },
+        {
+          "node": "Weekly.yizhiku-wujingyuan.Enter"
+        },
+        {
+          "node": "Weekly.baidi.Enter"
+        }
+      ],
+      "encounter_op": "DungeonWeeklyAdvance"
+    },
+    "next": [
+      "Weekly.huangxue.Enter",
+      "Weekly.lenglong.Enter",
+      "Weekly.langfeng.Enter",
+      "Weekly.gongyue.Enter",
+      "Weekly.aolong.Enter",
+      "Weekly.leiyu.Enter",
+      "Weekly.damo.Enter",
+      "Weekly.luoyang.Enter",
+      "Weekly.jiulao-zhong-cen.Enter",
+      "Weekly.taijigong.Enter",
+      "Weekly.yizhiku.Enter",
+      "Weekly.juming.Enter",
+      "Weekly.langfeng-tangzui.Enter",
+      "Weekly.yizhiku-wujingyuan.Enter",
+      "Weekly.baidi.Enter",
+      "Weekly.Finish"
+    ]
+  },
+  "Weekly.Finish": {
+    "recognition": "DirectHit",
+    "action": "Custom",
+    "custom_action": "BJX_DUNGEON_ENCOUNTER",
+    "custom_action_param": {
+      "pack_label": "每周刷侠行点",
+      "encounter_op": "DungeonLootFinish"
+    }
+  },
+  "Weekly.baidi.Enter": {
+    "recognition": "DirectHit",
+    "action": "Custom",
+    "custom_action": "BJX_DUNGEON_ENCOUNTER",
+    "custom_action_param": {
+      "encounter_op": "DungeonEnter",
+      "encounter": {
+        "dungeon": "白帝江关",
+        "areas": [
+          "马岭"
+        ],
+        "total": 8
+      },
+      "pack_label": "白帝江关 · 罗芬",
+      "weekly_route": true,
+      "has_loot_summary": true,
+      "resume_chests": {
+        "1": "罗芬"
+      }
+    },
+    "next": [
+      "Weekly.baidi.AlreadyCleared",
+      "Weekly.baidi.InFight"
+    ]
+  },
+  "Weekly.baidi.InFight": {
+    "recognition": "OCR",
+    "expected": "通关进度\\s*0\\s*/\\s*8",
+    "roi": [
+      75,
+      156,
+      260,
+      63
+    ],
+    "action": "DoNothing",
+    "next": [
+      "Weekly.baidi.AwaitTarget"
+    ],
+    "focus": {
+      "Node.Action.Starting": "在马岭召满九位侠客，找水婳选「好。」。车队到场后跟随罗芬，开启武学助手和侠客开战，显示任务追踪。"
+    },
+    "timeout": 300000
+  },
+  "Weekly.baidi.AwaitTarget": {
+    "recognition": "OCR",
+    "action": "DoNothing",
+    "roi": [
+      675,
+      2,
+      415,
+      49
+    ],
+    "expected": "^罗芬\\s*(?:[0-9]+)\\s*尺$",
+    "timeout": 300000,
+    "next": [
+      "Weekly.baidi.Resume"
+    ]
+  },
+  "Weekly.baidi.Resume": {
+    "recognition": "DirectHit",
+    "action": "DoNothing",
+    "next": [
+      "Weekly.baidi.Observe"
+    ]
+  },
+  "Weekly.baidi.Observe": {
+    "recognition": "DirectHit",
+    "action": "Custom",
+    "next": [
+      "Weekly.baidi.Cleared"
+    ],
+    "custom_action": "BJX_DUNGEON_ENCOUNTER",
+    "custom_action_param": {
+      "encounter_op": "DungeonVictory",
+      "encounter": {
+        "boss": "罗芬",
+        "areas": [
+          "马岭"
+        ],
+        "cleared": 0,
+        "total": 8,
+        "combat_seconds": 900
+      },
+      "pack_label": "白帝江关 · 罗芬开战后续打",
+      "weekly_route": true
+    }
+  },
+  "Weekly.baidi.Cleared": {
+    "recognition": "OCR",
+    "expected": "通关进度\\s*1\\s*/\\s*8",
+    "roi": [
+      75,
+      156,
+      260,
+      63
+    ],
+    "action": "DoNothing",
+    "next": [
+      "Weekly.baidi.Exit"
+    ]
+  },
+  "Weekly.baidi.Exit": {
+    "recognition": "DirectHit",
+    "action": "Custom",
+    "custom_action": "BJX_DUNGEON_ENCOUNTER",
+    "custom_action_param": {
+      "encounter_op": "DungeonExitQuota",
+      "encounter": {
+        "dungeon": "白帝江关",
+        "areas": [
+          "马岭"
+        ],
+        "total": 8
+      },
+      "pack_label": "白帝江关 · 罗芬",
+      "weekly_route": true,
+      "has_loot_summary": true,
+      "weekly_stage": "Weekly.baidi.Enter"
+    },
+    "next": [
+      "Weekly.Advance"
+    ]
+  },
+  "Weekly.baidi.AlreadyCleared": {
+    "recognition": "OCR",
+    "action": "DoNothing",
+    "roi": [
+      75,
+      156,
+      260,
+      63
+    ],
+    "expected": "通关进度\\s*(?:1|2|3|4|5|6|7|8)\\s*/\\s*8(?!\\d)",
+    "next": [
+      "Weekly.baidi.Exit"
+    ]
+  },
+  "Weekly.yizhiku-wujingyuan.Enter": {
+    "recognition": "DirectHit",
+    "action": "Custom",
+    "custom_action": "BJX_DUNGEON_ENCOUNTER",
+    "custom_action_param": {
+      "encounter_op": "DungeonEnter",
+      "encounter": {
+        "dungeon": "一之窟",
+        "areas": [
+          "涅槃窟",
+          "湿樂窟",
+          "温樂窟",
+          "涅樂窟",
+          "梭梭林营地",
+          "一之窟",
+          "宝光岩",
+          "行苦窟",
+          "无常窟",
+          "真如洞"
+        ],
+        "total": 9
+      },
+      "pack_label": "一之窟 · 伍靖远",
+      "weekly_route": true,
+      "has_loot_summary": true,
+      "resume_chests": {
+        "7": "伍靖远"
+      }
+    },
+    "next": [
+      "Weekly.yizhiku-wujingyuan.AlreadyCleared",
+      "Weekly.yizhiku-wujingyuan.CheckStage"
+    ]
+  },
+  "Weekly.yizhiku-wujingyuan.CheckStage": {
+    "recognition": "OCR",
+    "expected": "通关进度\\s*6\\s*/\\s*9",
+    "roi": [
+      75,
+      156,
+      260,
+      63
+    ],
+    "action": "DoNothing",
+    "next": [
+      "Weekly.yizhiku-wujingyuan.AwaitTarget"
+    ],
+    "focus": {
+      "Node.Action.Starting": "召齐侠客，骑乘寻路靠近伍靖远，下马，跟随至脚下。"
+    },
+    "timeout": 300000
+  },
+  "Weekly.yizhiku-wujingyuan.AwaitTarget": {
+    "recognition": "OCR",
+    "action": "DoNothing",
+    "roi": [
+      675,
+      2,
+      415,
+      49
+    ],
+    "expected": "^伍靖远\\s*(?:[0-4])\\s*尺$",
+    "timeout": 300000,
+    "next": [
+      "Weekly.yizhiku-wujingyuan.Wujingyuan"
+    ]
+  },
+  "Weekly.yizhiku-wujingyuan.Wujingyuan": {
+    "recognition": "DirectHit",
+    "action": "Custom",
+    "next": [
+      "Weekly.yizhiku-wujingyuan.Exit"
+    ],
+    "custom_action": "BJX_DUNGEON_ENCOUNTER",
+    "custom_action_param": {
+      "encounter_op": "DungeonBoss",
+      "encounter": {
+        "boss": "伍靖远",
+        "areas": [
+          "涅槃窟",
+          "湿樂窟",
+          "温樂窟",
+          "涅樂窟"
+        ],
+        "cleared": 6,
+        "total": 9,
+        "approach": "in_place",
+        "mode": "stationary"
+      },
+      "pack_label": "一之窟 · 伍靖远近身续打",
+      "weekly_route": true
+    }
+  },
+  "Weekly.yizhiku-wujingyuan.Exit": {
+    "recognition": "DirectHit",
+    "action": "Custom",
+    "custom_action": "BJX_DUNGEON_ENCOUNTER",
+    "custom_action_param": {
+      "encounter_op": "DungeonExitQuota",
+      "encounter": {
+        "dungeon": "一之窟",
+        "areas": [
+          "涅槃窟",
+          "湿樂窟",
+          "温樂窟",
+          "涅樂窟",
+          "梭梭林营地",
+          "一之窟",
+          "宝光岩",
+          "行苦窟",
+          "无常窟",
+          "真如洞"
+        ],
+        "total": 9
+      },
+      "pack_label": "一之窟 · 伍靖远",
+      "weekly_route": true,
+      "has_loot_summary": true,
+      "weekly_stage": "Weekly.yizhiku-wujingyuan.Enter"
+    },
+    "next": [
+      "Weekly.Advance"
+    ]
+  },
+  "Weekly.yizhiku-wujingyuan.AlreadyCleared": {
+    "recognition": "OCR",
+    "action": "DoNothing",
+    "roi": [
+      75,
+      156,
+      260,
+      63
+    ],
+    "expected": "通关进度\\s*(?:7|8|9)\\s*/\\s*9(?!\\d)",
+    "next": [
+      "Weekly.yizhiku-wujingyuan.Exit"
+    ]
+  },
+  "Weekly.langfeng-tangzui.Enter": {
+    "recognition": "DirectHit",
+    "action": "Custom",
+    "custom_action": "BJX_DUNGEON_ENCOUNTER",
+    "custom_action_param": {
+      "encounter_op": "DungeonEnter",
+      "encounter": {
+        "dungeon": "阆风悬城",
+        "areas": [
+          "阆风悬城一层",
+          "沧月湖",
+          "九风台"
+        ],
+        "total": 7
+      },
+      "pack_label": "阆风悬城 · 唐醉",
+      "weekly_route": true,
+      "has_loot_summary": true,
+      "resume_chests": {
+        "4": "唐醉"
+      }
+    },
+    "next": [
+      "Weekly.langfeng-tangzui.AlreadyCleared",
+      "Weekly.langfeng-tangzui.CheckStage"
+    ]
+  },
+  "Weekly.langfeng-tangzui.CheckStage": {
+    "recognition": "OCR",
+    "expected": "通关进度\\s*3\\s*/\\s*7",
+    "roi": [
+      75,
+      156,
+      260,
+      63
+    ],
+    "action": "DoNothing",
+    "next": [
+      "Weekly.langfeng-tangzui.AwaitTarget"
+    ],
+    "focus": {
+      "Node.Action.Starting": "召齐侠客，越过九风台石板，等唐无影开门。下马，跟随唐醉到脚下。"
+    },
+    "timeout": 300000
+  },
+  "Weekly.langfeng-tangzui.AwaitTarget": {
+    "recognition": "OCR",
+    "action": "DoNothing",
+    "roi": [
+      675,
+      2,
+      415,
+      49
+    ],
+    "expected": "^唐醉\\s*(?:[0-4])\\s*尺$",
+    "timeout": 300000,
+    "next": [
+      "Weekly.langfeng-tangzui.Tangzui"
+    ]
+  },
+  "Weekly.langfeng-tangzui.Tangzui": {
+    "recognition": "DirectHit",
+    "action": "Custom",
+    "next": [
+      "Weekly.langfeng-tangzui.Exit"
+    ],
+    "custom_action": "BJX_DUNGEON_ENCOUNTER",
+    "custom_action_param": {
+      "encounter_op": "DungeonBoss",
+      "encounter": {
+        "boss": "唐醉",
+        "areas": [
+          "阆风悬城一层"
+        ],
+        "cleared": 3,
+        "total": 7,
+        "approach": "in_place",
+        "mode": "stationary"
+      },
+      "pack_label": "阆风悬城 · 唐醉近身续打",
+      "weekly_route": true
+    }
+  },
+  "Weekly.langfeng-tangzui.Exit": {
+    "recognition": "DirectHit",
+    "action": "Custom",
+    "custom_action": "BJX_DUNGEON_ENCOUNTER",
+    "custom_action_param": {
+      "encounter_op": "DungeonExitQuota",
+      "encounter": {
+        "dungeon": "阆风悬城",
+        "areas": [
+          "阆风悬城一层",
+          "沧月湖",
+          "九风台"
+        ],
+        "total": 7
+      },
+      "pack_label": "阆风悬城 · 唐醉",
+      "weekly_route": true,
+      "has_loot_summary": true,
+      "weekly_stage": "Weekly.langfeng-tangzui.Enter"
+    },
+    "next": [
+      "Weekly.Advance"
+    ]
+  },
+  "Weekly.langfeng-tangzui.AlreadyCleared": {
+    "recognition": "OCR",
+    "action": "DoNothing",
+    "roi": [
+      75,
+      156,
+      260,
+      63
+    ],
+    "expected": "通关进度\\s*(?:4|5|6|7)\\s*/\\s*7(?!\\d)",
+    "next": [
+      "Weekly.langfeng-tangzui.Exit"
+    ]
+  },
+  "Weekly.juming.Enter": {
+    "recognition": "DirectHit",
+    "action": "Custom",
+    "custom_action": "BJX_DUNGEON_ENCOUNTER",
+    "custom_action_param": {
+      "encounter_op": "DungeonEnter",
+      "encounter": {
+        "dungeon": "尘归海·巨冥湾",
+        "areas": [
+          "汐月滩"
+        ],
+        "total": 6
+      },
+      "pack_label": "巨冥湾 · 钱宗龙",
+      "weekly_route": true,
+      "has_loot_summary": true,
+      "resume_chests": {
+        "1": "钱宗龙"
+      }
+    },
+    "next": [
+      "Weekly.juming.AlreadyCleared",
+      "Weekly.juming.Start"
+    ]
+  },
+  "Weekly.juming.Start": {
+    "recognition": "DirectHit",
+    "action": "DoNothing",
+    "next": [
+      "Weekly.juming.BeforeQian",
+      "Weekly.juming.AfterQian"
+    ]
+  },
+  "Weekly.juming.AfterQian": {
+    "recognition": "OCR",
+    "expected": "通关进度\\s*1\\s*/\\s*6",
+    "roi": [
+      75,
+      156,
+      260,
+      63
+    ],
+    "action": "DoNothing",
+    "next": [
+      "Weekly.juming.Exit"
+    ]
+  },
+  "Weekly.juming.Exit": {
+    "recognition": "DirectHit",
+    "action": "Custom",
+    "custom_action": "BJX_DUNGEON_ENCOUNTER",
+    "custom_action_param": {
+      "encounter_op": "DungeonExitQuota",
+      "encounter": {
+        "dungeon": "尘归海·巨冥湾",
+        "areas": [
+          "汐月滩"
+        ],
+        "total": 6
+      },
+      "pack_label": "巨冥湾 · 钱宗龙",
+      "weekly_route": true,
+      "has_loot_summary": true,
+      "weekly_stage": "Weekly.juming.Enter"
+    },
+    "next": [
+      "Weekly.Advance"
+    ]
+  },
+  "Weekly.juming.BeforeQian": {
+    "recognition": "OCR",
+    "expected": "通关进度\\s*0\\s*/\\s*6",
+    "roi": [
+      75,
+      156,
+      260,
+      63
+    ],
+    "action": "DoNothing",
+    "next": [
+      "Weekly.juming.AwaitTarget"
+    ],
+    "focus": {
+      "Node.Action.Starting": "在汐月滩召满九位侠客，下马，跟随钱宗龙到脚下。"
+    },
+    "timeout": 300000
+  },
+  "Weekly.juming.AwaitTarget": {
+    "recognition": "OCR",
+    "action": "DoNothing",
+    "roi": [
+      675,
+      2,
+      415,
+      49
+    ],
+    "expected": "^钱宗龙\\s*(?:[0-4])\\s*尺$",
+    "timeout": 300000,
+    "next": [
+      "Weekly.juming.Qian"
+    ]
+  },
+  "Weekly.juming.Qian": {
+    "recognition": "DirectHit",
+    "action": "Custom",
+    "next": [
+      "Weekly.juming.AfterQian"
+    ],
+    "custom_action": "BJX_DUNGEON_ENCOUNTER",
+    "custom_action_param": {
+      "encounter_op": "DungeonBoss",
+      "encounter": {
+        "boss": "钱宗龙",
+        "areas": [
+          "汐月滩"
+        ],
+        "cleared": 0,
+        "total": 6,
+        "approach": "in_place",
+        "mode": "stationary"
+      },
+      "pack_label": "巨冥湾 · 钱宗龙刷点",
+      "weekly_route": true
+    }
+  },
+  "Weekly.juming.AlreadyCleared": {
+    "recognition": "OCR",
+    "action": "DoNothing",
+    "roi": [
+      75,
+      156,
+      260,
+      63
+    ],
+    "expected": "通关进度\\s*(?:1|2|3|4|5|6)\\s*/\\s*6(?!\\d)",
+    "next": [
+      "Weekly.juming.Exit"
+    ]
+  },
+  "Weekly.yizhiku.Enter": {
+    "recognition": "DirectHit",
+    "action": "Custom",
+    "custom_action": "BJX_DUNGEON_ENCOUNTER",
+    "custom_action_param": {
+      "encounter_op": "DungeonEnter",
+      "encounter": {
+        "dungeon": "一之窟",
+        "areas": [
+          "梭梭林营地",
+          "一之窟",
+          "宝光岩",
+          "行苦窟",
+          "无常窟",
+          "涅槃窟",
+          "湿樂窟",
+          "真如洞"
+        ],
+        "total": 9
+      },
+      "pack_label": "一之窟 · 前三",
+      "weekly_route": true,
+      "has_loot_summary": true,
+      "requires_auto_walk": true,
+      "resume_chests": {
+        "6": "宋泉",
+        "4": "韦柔丝",
+        "1": "骆耀阳"
+      }
+    },
+    "next": [
+      "Weekly.yizhiku.AlreadyCleared",
+      "Weekly.yizhiku.Resume"
+    ]
+  },
+  "Weekly.yizhiku.Resume": {
+    "recognition": "DirectHit",
+    "action": "DoNothing",
+    "timeout": 10000,
+    "next": [
+      "Weekly.yizhiku.StartFirst",
+      "Weekly.yizhiku.FirstStory",
+      "Weekly.yizhiku.BeforeGate",
+      "Weekly.yizhiku.AtGate",
+      "Weekly.yizhiku.BeforeVault",
+      "Weekly.yizhiku.AtVault",
+      "Weekly.yizhiku.AfterSongquan"
+    ]
+  },
+  "Weekly.yizhiku.AfterSongquan": {
+    "recognition": "OCR",
+    "expected": "通关进度\\s*6\\s*/\\s*9",
+    "roi": [
+      75,
+      156,
+      260,
+      63
+    ],
+    "action": "DoNothing",
+    "focus": {
+      "Node.Action.Succeeded": "一之窟 6/9，已留在本内。上马寻路到涅槃窟伍靖远身边，下马并确认九位侠客齐全，再启动「伍靖远近身续打」。本周只打前三可启动「分段退本查币」。"
+    },
+    "next": [
+      "Weekly.yizhiku.Exit"
+    ]
+  },
+  "Weekly.yizhiku.Exit": {
+    "recognition": "DirectHit",
+    "action": "Custom",
+    "custom_action": "BJX_DUNGEON_ENCOUNTER",
+    "custom_action_param": {
+      "encounter_op": "DungeonExitQuota",
+      "encounter": {
+        "dungeon": "一之窟",
+        "areas": [
+          "梭梭林营地",
+          "一之窟",
+          "宝光岩",
+          "行苦窟",
+          "无常窟",
+          "涅槃窟",
+          "湿樂窟",
+          "真如洞"
+        ],
+        "total": 9
+      },
+      "pack_label": "一之窟 · 前三",
+      "weekly_route": true,
+      "has_loot_summary": true,
+      "weekly_stage": "Weekly.yizhiku.Enter"
+    },
+    "next": [
+      "Weekly.Advance"
+    ]
+  },
+  "Weekly.yizhiku.AtVault": {
+    "recognition": "OCR",
+    "expected": "通关进度\\s*5\\s*/\\s*9",
+    "roi": [
+      75,
+      156,
+      260,
+      63
+    ],
+    "action": "DoNothing",
+    "next": [
+      "Weekly.yizhiku.Songquan"
+    ]
+  },
+  "Weekly.yizhiku.Songquan": {
+    "recognition": "DirectHit",
+    "action": "Custom",
+    "next": [
+      "Weekly.yizhiku.AfterSongquan"
+    ],
+    "custom_action": "BJX_DUNGEON_ENCOUNTER",
+    "custom_action_param": {
+      "encounter_op": "DungeonBoss",
+      "encounter": {
+        "ride_path": true,
+        "boss": "宋泉",
+        "areas": [
+          "涅槃窟",
+          "湿樂窟",
+          "真如洞"
+        ],
+        "cleared": 5,
+        "total": 9,
+        "mode": "orbit",
+        "orbit_start": "on_engage",
+        "stop_key": "W",
+        "prepare_party": true,
+        "travel_seconds": 180
+      },
+      "pack_label": "一之窟 · 骆耀阳、韦柔丝与宋泉",
+      "weekly_route": true
+    }
+  },
+  "Weekly.yizhiku.BeforeVault": {
+    "recognition": "OCR",
+    "expected": "通关进度\\s*4\\s*/\\s*9",
+    "roi": [
+      75,
+      156,
+      260,
+      63
+    ],
+    "action": "DoNothing",
+    "next": [
+      "Weekly.yizhiku.GoToVault"
+    ]
+  },
+  "Weekly.yizhiku.GoToVault": {
+    "recognition": "DirectHit",
+    "action": "Custom",
+    "next": [
+      "Weekly.yizhiku.WaitForVault"
+    ],
+    "custom_action": "BJX_DUNGEON_ENCOUNTER",
+    "custom_action_param": {
+      "encounter_op": "DungeonPath",
+      "encounter": {
+        "ride_path": true,
+        "areas": [
+          "无常窟",
+          "涅槃窟",
+          "湿樂窟"
+        ],
+        "cleared": 4,
+        "total": 9,
+        "prepare_party": true
+      },
+      "pack_label": "一之窟 · 骆耀阳、韦柔丝与宋泉"
+    }
+  },
+  "Weekly.yizhiku.WaitForVault": {
+    "recognition": "DirectHit",
+    "action": "DoNothing",
+    "timeout": 180000,
+    "next": [
+      "Weekly.yizhiku.AtVault"
+    ]
+  },
+  "Weekly.yizhiku.AtGate": {
+    "recognition": "OCR",
+    "expected": "通关进度\\s*3\\s*/\\s*9",
+    "roi": [
+      75,
+      156,
+      260,
+      63
+    ],
+    "action": "DoNothing",
+    "next": [
+      "Weekly.yizhiku.Weirousi"
+    ]
+  },
+  "Weekly.yizhiku.Weirousi": {
+    "recognition": "DirectHit",
+    "action": "Custom",
+    "next": [
+      "Weekly.yizhiku.BeforeVault"
+    ],
+    "custom_action": "BJX_DUNGEON_ENCOUNTER",
+    "custom_action_param": {
+      "encounter_op": "DungeonBoss",
+      "encounter": {
+        "ride_path": true,
+        "boss": "韦柔丝",
+        "areas": [
+          "一之窟",
+          "行苦窟",
+          "无常窟"
+        ],
+        "cleared": 3,
+        "total": 9,
+        "mode": "orbit",
+        "orbit_start": "on_engage",
+        "stop_key": "W",
+        "prepare_party": true,
+        "travel_seconds": 180
+      },
+      "pack_label": "一之窟 · 骆耀阳、韦柔丝与宋泉",
+      "weekly_route": true,
+      "weekly_quota_exit": "Weekly.yizhiku.Exit"
+    }
+  },
+  "Weekly.yizhiku.BeforeGate": {
+    "recognition": "OCR",
+    "expected": "通关进度\\s*2\\s*/\\s*9",
+    "roi": [
+      75,
+      156,
+      260,
+      63
+    ],
+    "action": "DoNothing",
+    "next": [
+      "Weekly.yizhiku.GoToGate"
+    ]
+  },
+  "Weekly.yizhiku.GoToGate": {
+    "recognition": "DirectHit",
+    "action": "Custom",
+    "next": [
+      "Weekly.yizhiku.WaitForGate"
+    ],
+    "custom_action": "BJX_DUNGEON_ENCOUNTER",
+    "custom_action_param": {
+      "encounter_op": "DungeonPath",
+      "encounter": {
+        "ride_path": true,
+        "areas": [
+          "行苦窟",
+          "无常窟"
+        ],
+        "cleared": 2,
+        "total": 9,
+        "prepare_party": true
+      },
+      "pack_label": "一之窟 · 骆耀阳、韦柔丝与宋泉"
+    }
+  },
+  "Weekly.yizhiku.WaitForGate": {
+    "recognition": "DirectHit",
+    "action": "DoNothing",
+    "timeout": 180000,
+    "next": [
+      "Weekly.yizhiku.AtGate"
+    ]
+  },
+  "Weekly.yizhiku.FirstStory": {
+    "recognition": "OCR",
+    "expected": "通关进度\\s*1\\s*/\\s*9",
+    "roi": [
+      75,
+      156,
+      260,
+      63
+    ],
+    "action": "DoNothing",
+    "timeout": 180000,
+    "next": [
+      "Weekly.yizhiku.BeforeGate"
+    ]
+  },
+  "Weekly.yizhiku.StartFirst": {
+    "recognition": "OCR",
+    "expected": "通关进度\\s*0\\s*/\\s*9",
+    "roi": [
+      75,
+      156,
+      260,
+      63
+    ],
+    "action": "DoNothing",
+    "next": [
+      "Weekly.yizhiku.FirstPath"
+    ]
+  },
+  "Weekly.yizhiku.FirstPath": {
+    "recognition": "DirectHit",
+    "action": "Custom",
+    "next": [
+      "Weekly.yizhiku.WaitAtLift"
+    ],
+    "custom_action": "BJX_DUNGEON_ENCOUNTER",
+    "custom_action_param": {
+      "encounter_op": "DungeonPath",
+      "encounter": {
+        "ride_path": true,
+        "travel_seconds": 240,
+        "areas": [
+          "梭梭林营地",
+          "一之窟",
+          "宝光岩",
+          "行苦窟"
+        ],
+        "cleared": 0,
+        "total": 9,
+        "prepare_party": true
+      },
+      "pack_label": "一之窟 · 骆耀阳、韦柔丝与宋泉",
+      "near_boss_node": "BJXMarket.yizhiku-solo.Luoyaoyang",
+      "near_boss_name": "骆耀阳",
+      "near_boss_areas": [
+        "行苦窟"
+      ],
+      "near_default_next": [
+        "BJXMarket.yizhiku-solo.WaitAtLift"
+      ]
+    }
+  },
+  "Weekly.yizhiku.WaitAtLift": {
+    "recognition": "DirectHit",
+    "action": "DoNothing",
+    "next": [
+      "Weekly.yizhiku.OpenMap"
+    ]
+  },
+  "Weekly.yizhiku.OpenMap": {
+    "recognition": "OCR",
+    "expected": "通关进度\\s*0\\s*/\\s*9",
+    "roi": [
+      75,
+      156,
+      260,
+      63
+    ],
+    "action": "Click",
+    "target": [
+      1768,
+      90,
+      24,
+      24
+    ],
+    "next": [
+      "Weekly.yizhiku.FirstMapMarker"
+    ]
+  },
+  "Weekly.yizhiku.FirstMapMarker": {
+    "recognition": "OCR",
+    "expected": "常用神行地图",
+    "roi": [
+      1540,
+      83,
+      375,
+      108
+    ],
+    "action": "Click",
+    "target": [
+      1117,
+      593,
+      16,
+      16
+    ],
+    "next": [
+      "Weekly.yizhiku.CheckLuoyaoyang",
+      "Weekly.yizhiku.CheckLuoyaoyangRight"
+    ]
+  },
+  "Weekly.yizhiku.CheckLuoyaoyangRight": {
+    "recognition": "OCR",
+    "expected": "^1\\s*[-－]\\s*骆耀阳$",
+    "roi": [
+      1185,
+      510,
+      450,
+      103
+    ],
+    "action": "DoNothing",
+    "next": [
+      "Weekly.yizhiku.RouteToLuoyaoyangRight",
+      "Weekly.yizhiku.ContinueLuoyaoyangRouteRight"
+    ]
+  },
+  "Weekly.yizhiku.ContinueLuoyaoyangRouteRight": {
+    "recognition": "OCR",
+    "expected": "^取消寻路$",
+    "roi": [
+      1401,
+      600,
+      216,
+      95
+    ],
+    "action": "Click",
+    "target": [
+      1843,
+      38,
+      7,
+      7
+    ],
+    "next": [
+      "Weekly.yizhiku.Luoyaoyang"
+    ]
+  },
+  "Weekly.yizhiku.Luoyaoyang": {
+    "recognition": "DirectHit",
+    "action": "Custom",
+    "next": [
+      "Weekly.yizhiku.FirstStory",
+      "Weekly.yizhiku.BeforeGate"
+    ],
+    "custom_action": "BJX_DUNGEON_ENCOUNTER",
+    "custom_action_param": {
+      "encounter_op": "DungeonBoss",
+      "encounter": {
+        "boss": "骆耀阳",
+        "areas": [
+          "行苦窟"
+        ],
+        "cleared": 0,
+        "total": 9,
+        "approach": "in_place",
+        "mode": "stationary",
+        "travel_seconds": 180
+      },
+      "pack_label": "一之窟 · 骆耀阳、韦柔丝与宋泉",
+      "weekly_route": true,
+      "weekly_quota_exit": "Weekly.yizhiku.Exit"
+    }
+  },
+  "Weekly.yizhiku.RouteToLuoyaoyangRight": {
+    "recognition": "OCR",
+    "expected": "^自动寻路$",
+    "roi": [
+      1401,
+      600,
+      216,
+      95
+    ],
+    "action": "Click",
+    "next": [
+      "Weekly.yizhiku.Luoyaoyang"
+    ]
+  },
+  "Weekly.yizhiku.CheckLuoyaoyang": {
+    "recognition": "OCR",
+    "expected": "^1\\s*[-－]\\s*骆耀阳$",
+    "roi": [
+      615,
+      510,
+      450,
+      103
+    ],
+    "action": "DoNothing",
+    "next": [
+      "Weekly.yizhiku.RouteToLuoyaoyang",
+      "Weekly.yizhiku.ContinueLuoyaoyangRoute"
+    ]
+  },
+  "Weekly.yizhiku.ContinueLuoyaoyangRoute": {
+    "recognition": "OCR",
+    "expected": "^取消寻路$",
+    "roi": [
+      831,
+      600,
+      216,
+      95
+    ],
+    "action": "Click",
+    "target": [
+      1843,
+      38,
+      7,
+      7
+    ],
+    "next": [
+      "Weekly.yizhiku.Luoyaoyang"
+    ]
+  },
+  "Weekly.yizhiku.RouteToLuoyaoyang": {
+    "recognition": "OCR",
+    "expected": "^自动寻路$",
+    "roi": [
+      831,
+      600,
+      216,
+      95
+    ],
+    "action": "Click",
+    "next": [
+      "Weekly.yizhiku.Luoyaoyang"
+    ]
+  },
+  "Weekly.yizhiku.AlreadyCleared": {
+    "recognition": "OCR",
+    "action": "DoNothing",
+    "roi": [
+      75,
+      156,
+      260,
+      63
+    ],
+    "expected": "通关进度\\s*(?:6|7|8|9)\\s*/\\s*9(?!\\d)",
+    "next": [
+      "Weekly.yizhiku.Exit"
+    ]
+  },
+  "Weekly.taijigong.Enter": {
+    "recognition": "DirectHit",
+    "action": "Custom",
+    "custom_action": "BJX_DUNGEON_ENCOUNTER",
+    "custom_action_param": {
+      "encounter_op": "DungeonEnter",
+      "encounter": {
+        "dungeon": "太极宫",
+        "areas": [
+          "万春殿",
+          "太极宫",
+          "两仪殿前",
+          "甘露门",
+          "甘露殿前"
+        ],
+        "total": 6
+      },
+      "pack_label": "太极宫 · 前三",
+      "weekly_route": true,
+      "has_loot_summary": true,
+      "resume_chests": {
+        "3": "侯青",
+        "2": "许灵素",
+        "1": "邢廷恩"
+      }
+    },
+    "next": [
+      "Weekly.taijigong.AlreadyCleared",
+      "Weekly.taijigong.BeforeMa",
+      "Weekly.taijigong.AfterXing",
+      "Weekly.taijigong.AfterXu",
+      "Weekly.taijigong.ReadXuSuffix",
+      "Weekly.taijigong.AfterHou"
+    ]
+  },
+  "Weekly.taijigong.AfterHou": {
+    "recognition": "OCR",
+    "expected": "通关进度\\s*3\\s*/\\s*6",
+    "roi": [
+      75,
+      156,
+      260,
+      63
+    ],
+    "action": "DoNothing",
+    "next": [
+      "Weekly.taijigong.Exit"
+    ]
+  },
+  "Weekly.taijigong.Exit": {
+    "recognition": "DirectHit",
+    "action": "Custom",
+    "custom_action": "BJX_DUNGEON_ENCOUNTER",
+    "custom_action_param": {
+      "encounter_op": "DungeonExitQuota",
+      "encounter": {
+        "dungeon": "太极宫",
+        "areas": [
+          "万春殿",
+          "太极宫",
+          "两仪殿前",
+          "甘露门",
+          "甘露殿前"
+        ],
+        "total": 6
+      },
+      "pack_label": "太极宫 · 前三",
+      "weekly_route": true,
+      "has_loot_summary": true,
+      "weekly_stage": "Weekly.taijigong.Enter"
+    },
+    "next": [
+      "Weekly.Advance"
+    ]
+  },
+  "Weekly.taijigong.ReadXuSuffix": {
+    "recognition": "OCR",
+    "expected": "^[￥¥]?\\s*通关进度\\s*276$",
+    "roi": [
+      75,
+      156,
+      260,
+      63
+    ],
+    "action": "DoNothing",
+    "next": [
+      "Weekly.taijigong.XuFraction"
+    ]
+  },
+  "Weekly.taijigong.XuFraction": {
+    "recognition": "OCR",
+    "expected": "^进度\\s*[:：]?\\s*2\\s*/\\s*6$",
+    "roi": [
+      175,
+      169,
+      102,
+      39
+    ],
+    "action": "DoNothing",
+    "next": [
+      "Weekly.taijigong.InHouFight",
+      "Weekly.taijigong.AfterXuConfirmed"
+    ]
+  },
+  "Weekly.taijigong.AfterXuConfirmed": {
+    "recognition": "DirectHit",
+    "action": "Custom",
+    "next": [
+      "Weekly.taijigong.Houqing"
+    ],
+    "custom_action": "BJX_DUNGEON_ENCOUNTER",
+    "custom_action_param": {
+      "encounter_op": "DungeonPath",
+      "encounter": {
+        "areas": [
+          "甘露门",
+          "甘露殿前",
+          "甘露殿"
+        ],
+        "cleared": 2,
+        "total": 6,
+        "prepare_party": true
+      },
+      "pack_label": "太极宫 · 自动前三"
+    }
+  },
+  "Weekly.taijigong.Houqing": {
+    "recognition": "DirectHit",
+    "action": "Custom",
+    "next": [
+      "Weekly.taijigong.AfterHou"
+    ],
+    "custom_action": "BJX_DUNGEON_ENCOUNTER",
+    "custom_action_param": {
+      "encounter_op": "DungeonVictory",
+      "encounter": {
+        "boss": "侯青",
+        "areas": [
+          "甘露门",
+          "甘露殿前",
+          "甘露殿"
+        ],
+        "cleared": 2,
+        "total": 6,
+        "approach": "liang_dialogue"
+      },
+      "pack_label": "太极宫 · 自动前三",
+      "weekly_route": true
+    }
+  },
+  "Weekly.taijigong.InHouFight": {
+    "recognition": "OCR",
+    "expected": "^侯青\\s*[0-8]\\s*尺$",
+    "roi": [
+      675,
+      2,
+      415,
+      49
+    ],
+    "action": "DoNothing",
+    "next": [
+      "Weekly.taijigong.Houqing"
+    ]
+  },
+  "Weekly.taijigong.AfterXu": {
+    "recognition": "OCR",
+    "expected": "通关进度\\s*2\\s*/\\s*6",
+    "roi": [
+      75,
+      156,
+      260,
+      63
+    ],
+    "action": "DoNothing",
+    "next": [
+      "Weekly.taijigong.InHouFight",
+      "Weekly.taijigong.AfterXuConfirmed"
+    ]
+  },
+  "Weekly.taijigong.AfterXing": {
+    "recognition": "OCR",
+    "expected": "通关进度\\s*1\\s*/\\s*6",
+    "roi": [
+      75,
+      156,
+      260,
+      63
+    ],
+    "action": "DoNothing",
+    "next": [
+      "Weekly.taijigong.PathToGanlu"
+    ]
+  },
+  "Weekly.taijigong.PathToGanlu": {
+    "recognition": "DirectHit",
+    "action": "Custom",
+    "next": [
+      "Weekly.taijigong.XuLingsu"
+    ],
+    "custom_action": "BJX_DUNGEON_ENCOUNTER",
+    "custom_action_param": {
+      "encounter_op": "DungeonPath",
+      "encounter": {
+        "areas": [
+          "两仪殿前",
+          "甘露门"
+        ],
+        "cleared": 1,
+        "total": 6,
+        "prepare_party": true
+      },
+      "pack_label": "太极宫 · 自动前三"
+    }
+  },
+  "Weekly.taijigong.XuLingsu": {
+    "recognition": "DirectHit",
+    "action": "Custom",
+    "next": [
+      "Weekly.taijigong.AfterXu",
+      "Weekly.taijigong.ReadXuSuffix"
+    ],
+    "custom_action": "BJX_DUNGEON_ENCOUNTER",
+    "custom_action_param": {
+      "encounter_op": "DungeonBoss",
+      "encounter": {
+        "boss": "许灵素",
+        "areas": [
+          "甘露门"
+        ],
+        "cleared": 1,
+        "total": 6,
+        "mode": "stationary",
+        "approach": "in_place",
+        "travel_seconds": 180
+      },
+      "pack_label": "太极宫 · 自动前三",
+      "weekly_route": true,
+      "weekly_quota_exit": "Weekly.taijigong.Exit"
+    }
+  },
+  "Weekly.taijigong.BeforeMa": {
+    "recognition": "OCR",
+    "expected": "通关进度\\s*0\\s*/\\s*6",
+    "roi": [
+      75,
+      156,
+      260,
+      63
+    ],
+    "action": "DoNothing",
+    "next": [
+      "Weekly.taijigong.MaYingjun"
+    ]
+  },
+  "Weekly.taijigong.MaYingjun": {
+    "recognition": "DirectHit",
+    "action": "Custom",
+    "next": [
+      "Weekly.taijigong.AfterXing"
+    ],
+    "custom_action": "BJX_DUNGEON_ENCOUNTER",
+    "custom_action_param": {
+      "encounter_op": "DungeonBoss",
+      "encounter": {
+        "boss": "马英俊",
+        "chest_owner": "邢廷恩",
+        "areas": [
+          "万春殿",
+          "太极宫",
+          "两仪殿前"
+        ],
+        "cleared": 0,
+        "total": 6,
+        "mode": "stationary",
+        "prepare_party": true,
+        "travel_seconds": 180
+      },
+      "pack_label": "太极宫 · 自动前三",
+      "weekly_route": true,
+      "weekly_quota_exit": "Weekly.taijigong.Exit"
+    }
+  },
+  "Weekly.taijigong.AlreadyCleared": {
+    "recognition": "OCR",
+    "action": "DoNothing",
+    "roi": [
+      75,
+      156,
+      260,
+      63
+    ],
+    "expected": "通关进度\\s*(?:3|4|5|6)\\s*/\\s*6(?!\\d)",
+    "next": [
+      "Weekly.taijigong.Exit"
+    ]
+  },
+  "Weekly.jiulao-zhong-cen.Enter": {
+    "recognition": "DirectHit",
+    "action": "Custom",
+    "custom_action": "BJX_DUNGEON_ENCOUNTER",
+    "custom_action_param": {
+      "encounter_op": "DungeonEnter",
+      "encounter": {
+        "dungeon": "九老洞",
+        "areas": [
+          "后天八象",
+          "暗道密室",
+          "九老洞",
+          "开阳",
+          "天权"
+        ],
+        "total": 6
+      },
+      "pack_label": "九老洞 · 前三",
+      "weekly_route": true,
+      "has_loot_summary": true,
+      "resume_chests": {
+        "3": "岑伤",
+        "2": "钟不归",
+        "1": "魏华"
+      }
+    },
+    "next": [
+      "Weekly.jiulao-zhong-cen.AlreadyCleared",
+      "Weekly.jiulao-zhong-cen.BeforeWei",
+      "Weekly.jiulao-zhong-cen.BeforeZhong",
+      "Weekly.jiulao-zhong-cen.BeforeCen",
+      "Weekly.jiulao-zhong-cen.AfterCen"
+    ]
+  },
+  "Weekly.jiulao-zhong-cen.AfterCen": {
+    "recognition": "OCR",
+    "expected": "通关进度\\s*3\\s*/\\s*6",
+    "roi": [
+      75,
+      156,
+      260,
+      63
+    ],
+    "action": "DoNothing",
+    "next": [
+      "Weekly.jiulao-zhong-cen.Exit"
+    ]
+  },
+  "Weekly.jiulao-zhong-cen.Exit": {
+    "recognition": "DirectHit",
+    "action": "Custom",
+    "custom_action": "BJX_DUNGEON_ENCOUNTER",
+    "custom_action_param": {
+      "encounter_op": "DungeonExitQuota",
+      "encounter": {
+        "dungeon": "九老洞",
+        "areas": [
+          "后天八象",
+          "暗道密室",
+          "九老洞",
+          "开阳",
+          "天权"
+        ],
+        "total": 6
+      },
+      "pack_label": "九老洞 · 前三",
+      "weekly_route": true,
+      "has_loot_summary": true,
+      "weekly_stage": "Weekly.jiulao-zhong-cen.Enter"
+    },
+    "next": [
+      "Weekly.Advance"
+    ]
+  },
+  "Weekly.jiulao-zhong-cen.BeforeCen": {
+    "recognition": "OCR",
+    "expected": "通关进度\\s*2\\s*/\\s*6",
+    "roi": [
+      75,
+      156,
+      260,
+      63
+    ],
+    "action": "DoNothing",
+    "next": [
+      "Weekly.jiulao-zhong-cen.CenNear",
+      "Weekly.jiulao-zhong-cen.CenOpenMap"
+    ]
+  },
+  "Weekly.jiulao-zhong-cen.CenOpenMap": {
+    "recognition": "OCR",
+    "expected": [
+      "^后天八象$",
+      "^暗道密室$",
+      "^九老洞$",
+      "^开阳$",
+      "^天权$"
+    ],
+    "roi": [
+      1700,
+      145,
+      170,
+      55
+    ],
+    "action": "Click",
+    "target": [
+      1768,
+      90,
+      24,
+      24
+    ],
+    "next": [
+      "Weekly.jiulao-zhong-cen.CenMarker"
+    ]
+  },
+  "Weekly.jiulao-zhong-cen.CenMarker": {
+    "recognition": "OCR",
+    "expected": "^九老洞$",
+    "roi": [
+      16,
+      32,
+      222,
+      320
+    ],
+    "action": "Click",
+    "target": [
+      954,
+      504,
+      9,
+      9
+    ],
+    "next": [
+      "Weekly.jiulao-zhong-cen.CenMapName"
+    ]
+  },
+  "Weekly.jiulao-zhong-cen.CenMapName": {
+    "recognition": "OCR",
+    "expected": "^3\\s*[-－]\\s*岑伤$",
+    "roi": [
+      1020,
+      402,
+      435,
+      100
+    ],
+    "action": "DoNothing",
+    "next": [
+      "Weekly.jiulao-zhong-cen.CenRoute"
+    ]
+  },
+  "Weekly.jiulao-zhong-cen.CenRoute": {
+    "recognition": "OCR",
+    "expected": "^自动寻路$",
+    "roi": [
+      1260,
+      488,
+      220,
+      105
+    ],
+    "action": "Click",
+    "timeout": 300000,
+    "next": [
+      "Weekly.jiulao-zhong-cen.CenArea"
+    ]
+  },
+  "Weekly.jiulao-zhong-cen.CenArea": {
+    "recognition": "OCR",
+    "expected": "^天权$",
+    "roi": [
+      1700,
+      145,
+      170,
+      55
+    ],
+    "action": "DoNothing",
+    "next": [
+      "Weekly.jiulao-zhong-cen.Cen"
+    ]
+  },
+  "Weekly.jiulao-zhong-cen.Cen": {
+    "recognition": "DirectHit",
+    "action": "Custom",
+    "next": [
+      "Weekly.jiulao-zhong-cen.AfterCen"
+    ],
+    "custom_action": "BJX_DUNGEON_ENCOUNTER",
+    "custom_action_param": {
+      "encounter_op": "DungeonBoss",
+      "encounter": {
+        "boss": "岑伤",
+        "areas": [
+          "天权"
+        ],
+        "cleared": 2,
+        "total": 6,
+        "approach": "in_place",
+        "mode": "stationary",
+        "travel_seconds": 180,
+        "prepare_party": true
+      },
+      "pack_label": "九老洞前三 · 魏华、钟不归与岑伤",
+      "weekly_route": true
+    }
+  },
+  "Weekly.jiulao-zhong-cen.CenNear": {
+    "recognition": "OCR",
+    "expected": "^岑伤\\s*(?:[0-9]|1[0-9]|2[0-5])\\s*尺$",
+    "roi": [
+      675,
+      2,
+      415,
+      49
+    ],
+    "action": "DoNothing",
+    "next": [
+      "Weekly.jiulao-zhong-cen.CenArea"
+    ]
+  },
+  "Weekly.jiulao-zhong-cen.BeforeZhong": {
+    "recognition": "OCR",
+    "expected": "通关进度\\s*1\\s*/\\s*6",
+    "roi": [
+      75,
+      156,
+      260,
+      63
+    ],
+    "action": "DoNothing",
+    "next": [
+      "Weekly.jiulao-zhong-cen.Zhong"
+    ]
+  },
+  "Weekly.jiulao-zhong-cen.Zhong": {
+    "recognition": "DirectHit",
+    "action": "Custom",
+    "next": [
+      "Weekly.jiulao-zhong-cen.BeforeCen"
+    ],
+    "custom_action": "BJX_DUNGEON_ENCOUNTER",
+    "custom_action_param": {
+      "encounter_op": "DungeonBoss",
+      "encounter": {
+        "boss": "钟不归",
+        "areas": [
+          "后天八象",
+          "暗道密室",
+          "九老洞",
+          "开阳",
+          "天权"
+        ],
+        "cleared": 1,
+        "total": 6,
+        "approach": "next",
+        "mode": "rear",
+        "prepare_party": true,
+        "travel_seconds": 240
+      },
+      "pack_label": "九老洞前三 · 魏华、钟不归与岑伤",
+      "weekly_route": true,
+      "weekly_quota_exit": "Weekly.jiulao-zhong-cen.Exit"
+    }
+  },
+  "Weekly.jiulao-zhong-cen.BeforeWei": {
+    "recognition": "OCR",
+    "expected": "通关进度\\s*0\\s*/\\s*6",
+    "roi": [
+      75,
+      156,
+      260,
+      63
+    ],
+    "action": "DoNothing",
+    "next": [
+      "Weekly.jiulao-zhong-cen.WeiArea",
+      "Weekly.jiulao-zhong-cen.PathToRubble"
+    ]
+  },
+  "Weekly.jiulao-zhong-cen.PathToRubble": {
+    "recognition": "DirectHit",
+    "action": "Custom",
+    "next": [
+      "Weekly.jiulao-zhong-cen.WeiWait"
+    ],
+    "custom_action": "BJX_DUNGEON_ENCOUNTER",
+    "custom_action_param": {
+      "encounter_op": "DungeonPath",
+      "encounter": {
+        "areas": [
+          "后天八象",
+          "暗道密室",
+          "九老洞"
+        ],
+        "cleared": 0,
+        "total": 6,
+        "prepare_party": true
+      },
+      "pack_label": "九老洞前三 · 魏华、钟不归与岑伤"
+    }
+  },
+  "Weekly.jiulao-zhong-cen.WeiWait": {
+    "recognition": "DirectHit",
+    "action": "DoNothing",
+    "post_delay": 60000,
+    "next": [
+      "Weekly.jiulao-zhong-cen.WeiArea",
+      "Weekly.jiulao-zhong-cen.WeiOpen"
+    ]
+  },
+  "Weekly.jiulao-zhong-cen.WeiOpen": {
+    "recognition": "OCR",
+    "expected": "通关进度\\s*0\\s*/\\s*6",
+    "roi": [
+      75,
+      156,
+      260,
+      63
+    ],
+    "action": "Click",
+    "target": [
+      1768,
+      90,
+      24,
+      24
+    ],
+    "next": [
+      "Weekly.jiulao-zhong-cen.WeiMarker"
+    ]
+  },
+  "Weekly.jiulao-zhong-cen.WeiMarker": {
+    "recognition": "OCR",
+    "expected": "^九老洞$",
+    "roi": [
+      16,
+      32,
+      222,
+      320
+    ],
+    "action": "Click",
+    "target": [
+      780,
+      703,
+      16,
+      16
+    ],
+    "next": [
+      "Weekly.jiulao-zhong-cen.WeiChoiceList",
+      "Weekly.jiulao-zhong-cen.WeiName"
+    ]
+  },
+  "Weekly.jiulao-zhong-cen.WeiName": {
+    "recognition": "OCR",
+    "expected": "1\\s*[-－]\\s*魏华",
+    "roi": [
+      900,
+      606,
+      205,
+      94
+    ],
+    "action": "DoNothing",
+    "next": [
+      "Weekly.jiulao-zhong-cen.WeiRoute"
+    ]
+  },
+  "Weekly.jiulao-zhong-cen.WeiRoute": {
+    "recognition": "OCR",
+    "expected": "^自动寻路$",
+    "roi": [
+      1080,
+      695,
+      225,
+      95
+    ],
+    "action": "Click",
+    "next": [
+      "Weekly.jiulao-zhong-cen.WeiWaitArea"
+    ]
+  },
+  "Weekly.jiulao-zhong-cen.WeiWaitArea": {
+    "recognition": "DirectHit",
+    "action": "DoNothing",
+    "post_delay": 25000,
+    "timeout": 180000,
+    "next": [
+      "Weekly.jiulao-zhong-cen.WeiArea",
+      "Weekly.jiulao-zhong-cen.WeiResumePath"
+    ]
+  },
+  "Weekly.jiulao-zhong-cen.WeiResumePath": {
+    "recognition": "DirectHit",
+    "action": "Custom",
+    "next": [
+      "Weekly.jiulao-zhong-cen.WeiResumeWait"
+    ],
+    "custom_action": "BJX_DUNGEON_ENCOUNTER",
+    "custom_action_param": {
+      "encounter_op": "DungeonPath",
+      "encounter": {
+        "areas": [
+          "后天八象",
+          "九老洞",
+          "暗道密室"
+        ],
+        "cleared": 0,
+        "total": 6
+      },
+      "pack_label": "九老洞前三 · 魏华、钟不归与岑伤"
+    }
+  },
+  "Weekly.jiulao-zhong-cen.WeiResumeWait": {
+    "recognition": "DirectHit",
+    "action": "DoNothing",
+    "timeout": 180000,
+    "next": [
+      "Weekly.jiulao-zhong-cen.WeiArea"
+    ]
+  },
+  "Weekly.jiulao-zhong-cen.WeiArea": {
+    "recognition": "OCR",
+    "expected": "^暗道密室$",
+    "roi": [
+      1700,
+      145,
+      170,
+      55
+    ],
+    "action": "DoNothing",
+    "timeout": 180000,
+    "next": [
+      "Weekly.jiulao-zhong-cen.WeiSelected",
+      "Weekly.jiulao-zhong-cen.WeiSplitName",
+      "Weekly.jiulao-zhong-cen.Wei"
+    ]
+  },
+  "Weekly.jiulao-zhong-cen.Wei": {
+    "recognition": "DirectHit",
+    "action": "Custom",
+    "next": [
+      "Weekly.jiulao-zhong-cen.BeforeZhong"
+    ],
+    "custom_action": "BJX_DUNGEON_ENCOUNTER",
+    "custom_action_param": {
+      "encounter_op": "DungeonBoss",
+      "encounter": {
+        "boss": "魏华",
+        "areas": [
+          "暗道密室"
+        ],
+        "cleared": 0,
+        "total": 6,
+        "approach": "in_place",
+        "mode": "stationary",
+        "mode_without_mu": "rear",
+        "prepare_party": true,
+        "travel_seconds": 180
+      },
+      "pack_label": "九老洞前三 · 魏华、钟不归与岑伤",
+      "weekly_route": true,
+      "weekly_quota_exit": "Weekly.jiulao-zhong-cen.Exit"
+    }
+  },
+  "Weekly.jiulao-zhong-cen.WeiSplitName": {
+    "recognition": "OCR",
+    "expected": "^魏华$",
+    "roi": [
+      675,
+      2,
+      415,
+      49
+    ],
+    "action": "DoNothing",
+    "next": [
+      "Weekly.jiulao-zhong-cen.WeiSplitDistance",
+      "Weekly.jiulao-zhong-cen.Wei"
+    ]
+  },
+  "Weekly.jiulao-zhong-cen.WeiSplitDistance": {
+    "recognition": "OCR",
+    "expected": "^(?:[0-9]|[12][0-9]|30)\\s*尺$",
+    "roi": [
+      675,
+      2,
+      415,
+      49
+    ],
+    "action": "Click",
+    "target": [
+      870,
+      48,
+      22,
+      16
+    ],
+    "next": [
+      "Weekly.jiulao-zhong-cen.WeiMenu"
+    ]
+  },
+  "Weekly.jiulao-zhong-cen.WeiMenu": {
+    "recognition": "OCR",
+    "expected": "^魏华$",
+    "roi": [
+      705,
+      130,
+      340,
+      75
+    ],
+    "action": "DoNothing",
+    "next": [
+      "Weekly.jiulao-zhong-cen.WeiFollow"
+    ]
+  },
+  "Weekly.jiulao-zhong-cen.WeiFollow": {
+    "recognition": "OCR",
+    "expected": "^跟随$",
+    "roi": [
+      611,
+      197,
+      241,
+      80
+    ],
+    "action": "Click",
+    "next": [
+      "Weekly.jiulao-zhong-cen.Wei"
+    ]
+  },
+  "Weekly.jiulao-zhong-cen.WeiSelected": {
+    "recognition": "OCR",
+    "expected": "^魏华\\s*(?:[0-9]|[12][0-9]|30)\\s*尺$",
+    "roi": [
+      675,
+      2,
+      415,
+      49
+    ],
+    "action": "Click",
+    "target": [
+      870,
+      48,
+      22,
+      16
+    ],
+    "next": [
+      "Weekly.jiulao-zhong-cen.WeiMenu"
+    ]
+  },
+  "Weekly.jiulao-zhong-cen.WeiChoiceList": {
+    "recognition": "OCR",
+    "expected": "^上次重伤地点$",
+    "roi": [
+      900,
+      755,
+      320,
+      70
+    ],
+    "action": "DoNothing",
+    "next": [
+      "Weekly.jiulao-zhong-cen.WeiChoiceBoss"
+    ]
+  },
+  "Weekly.jiulao-zhong-cen.WeiChoiceBoss": {
+    "recognition": "OCR",
+    "expected": "^1\\s*[-－]\\s*魏华$",
+    "roi": [
+      900,
+      680,
+      205,
+      65
+    ],
+    "action": "Click",
+    "next": [
+      "Weekly.jiulao-zhong-cen.WeiName"
+    ]
+  },
+  "Weekly.jiulao-zhong-cen.AlreadyCleared": {
+    "recognition": "OCR",
+    "action": "DoNothing",
+    "roi": [
+      75,
+      156,
+      260,
+      63
+    ],
+    "expected": "通关进度\\s*(?:3|4|5|6)\\s*/\\s*6(?!\\d)",
+    "next": [
+      "Weekly.jiulao-zhong-cen.Exit"
+    ]
+  },
+  "Weekly.luoyang.Enter": {
+    "recognition": "DirectHit",
+    "action": "Custom",
+    "custom_action": "BJX_DUNGEON_ENCOUNTER",
+    "custom_action_param": {
+      "encounter_op": "DungeonEnter",
+      "encounter": {
+        "dungeon": "洛阳之战",
+        "areas": [
+          "洛阳之战",
+          "承圣门"
+        ],
+        "total": 5
+      },
+      "pack_label": "洛阳之战 · 前二",
+      "weekly_route": true,
+      "has_loot_summary": true,
+      "resume_chests": {
+        "2": "田承嗣",
+        "1": "突利和顺"
+      }
+    },
+    "next": [
+      "Weekly.luoyang.AlreadyCleared",
+      "Weekly.luoyang.BeforeTuli",
+      "Weekly.luoyang.BeforeTian",
+      "Weekly.luoyang.AlreadyFinished"
+    ]
+  },
+  "Weekly.luoyang.AlreadyFinished": {
+    "recognition": "OCR",
+    "expected": "通关进度\\s*2\\s*/\\s*5",
+    "roi": [
+      75,
+      156,
+      260,
+      63
+    ],
+    "action": "DoNothing",
+    "next": [
+      "Weekly.luoyang.Exit"
+    ]
+  },
+  "Weekly.luoyang.Exit": {
+    "recognition": "DirectHit",
+    "action": "Custom",
+    "custom_action": "BJX_DUNGEON_ENCOUNTER",
+    "custom_action_param": {
+      "encounter_op": "DungeonExitQuota",
+      "encounter": {
+        "dungeon": "洛阳之战",
+        "areas": [
+          "洛阳之战",
+          "承圣门"
+        ],
+        "total": 5
+      },
+      "pack_label": "洛阳之战 · 前二",
+      "weekly_route": true,
+      "has_loot_summary": true,
+      "weekly_stage": "Weekly.luoyang.Enter"
+    },
+    "next": [
+      "Weekly.Advance"
+    ]
+  },
+  "Weekly.luoyang.BeforeTian": {
+    "recognition": "OCR",
+    "expected": "通关进度\\s*1\\s*/\\s*5",
+    "roi": [
+      75,
+      156,
+      260,
+      63
+    ],
+    "action": "DoNothing",
+    "next": [
+      "Weekly.luoyang.TianAtGate",
+      "Weekly.luoyang.PathToTian"
+    ]
+  },
+  "Weekly.luoyang.PathToTian": {
+    "recognition": "DirectHit",
+    "action": "Custom",
+    "next": [
+      "Weekly.luoyang.WaitForGate"
+    ],
+    "custom_action": "BJX_DUNGEON_ENCOUNTER",
+    "custom_action_param": {
+      "encounter_op": "DungeonPath",
+      "encounter": {
+        "areas": [
+          "洛阳之战",
+          "承圣门"
+        ],
+        "cleared": 1,
+        "total": 5,
+        "prepare_party": true
+      },
+      "pack_label": "洛阳之战前二 · 突利和顺与田承嗣"
+    }
+  },
+  "Weekly.luoyang.WaitForGate": {
+    "recognition": "DirectHit",
+    "action": "DoNothing",
+    "timeout": 180000,
+    "next": [
+      "Weekly.luoyang.TianAtGate"
+    ]
+  },
+  "Weekly.luoyang.TianAtGate": {
+    "recognition": "OCR",
+    "expected": "^承圣门$",
+    "roi": [
+      1695,
+      147,
+      183,
+      46
+    ],
+    "action": "DoNothing",
+    "timeout": 180000,
+    "next": [
+      "Weekly.luoyang.Tian"
+    ]
+  },
+  "Weekly.luoyang.Tian": {
+    "recognition": "DirectHit",
+    "action": "Custom",
+    "next": [
+      "Weekly.luoyang.TwoCleared"
+    ],
+    "custom_action": "BJX_DUNGEON_ENCOUNTER",
+    "custom_action_param": {
+      "encounter_op": "DungeonBoss",
+      "encounter": {
+        "boss": "田承嗣",
+        "areas": [
+          "承圣门"
+        ],
+        "cleared": 1,
+        "total": 5,
+        "prepare_party": true,
+        "approach": "follow_in_place",
+        "mode": "stationary",
+        "travel_seconds": 180,
+        "combat_seconds": 900
+      },
+      "pack_label": "洛阳之战前二 · 突利和顺与田承嗣",
+      "weekly_route": true
+    }
+  },
+  "Weekly.luoyang.TwoCleared": {
+    "recognition": "OCR",
+    "expected": "通关进度\\s*2\\s*/\\s*5",
+    "roi": [
+      75,
+      156,
+      260,
+      63
+    ],
+    "action": "DoNothing",
+    "next": [
+      "Weekly.luoyang.Exit"
+    ]
+  },
+  "Weekly.luoyang.BeforeTuli": {
+    "recognition": "OCR",
+    "expected": "通关进度\\s*0\\s*/\\s*5",
+    "roi": [
+      75,
+      156,
+      260,
+      63
+    ],
+    "action": "DoNothing",
+    "next": [
+      "Weekly.luoyang.Tuli"
+    ]
+  },
+  "Weekly.luoyang.Tuli": {
+    "recognition": "DirectHit",
+    "action": "Custom",
+    "next": [
+      "Weekly.luoyang.BeforeTian"
+    ],
+    "custom_action": "BJX_DUNGEON_ENCOUNTER",
+    "custom_action_param": {
+      "encounter_op": "DungeonBoss",
+      "encounter": {
+        "boss": "突利和顺",
+        "areas": [
+          "洛阳之战"
+        ],
+        "cleared": 0,
+        "total": 5,
+        "prepare_party": true,
+        "mode": "ranged_15",
+        "approach": "next",
+        "travel_seconds": 180,
+        "combat_seconds": 900
+      },
+      "pack_label": "洛阳之战前二 · 突利和顺与田承嗣",
+      "weekly_route": true,
+      "weekly_quota_exit": "Weekly.luoyang.Exit"
+    }
+  },
+  "Weekly.luoyang.AlreadyCleared": {
+    "recognition": "OCR",
+    "action": "DoNothing",
+    "roi": [
+      75,
+      156,
+      260,
+      63
+    ],
+    "expected": "通关进度\\s*(?:2|3|4|5)\\s*/\\s*5(?!\\d)",
+    "next": [
+      "Weekly.luoyang.Exit"
+    ]
+  },
+  "Weekly.damo.Enter": {
+    "recognition": "DirectHit",
+    "action": "Custom",
+    "custom_action": "BJX_DUNGEON_ENCOUNTER",
+    "custom_action_param": {
+      "encounter_op": "DungeonEnter",
+      "encounter": {
+        "dungeon": "达摩洞",
+        "areas": [
+          "人道"
+        ],
+        "total": 6
+      },
+      "pack_label": "达摩洞 · 余晖",
+      "weekly_route": true,
+      "has_loot_summary": true,
+      "resume_chests": {
+        "1": "余晖"
+      }
+    },
+    "next": [
+      "Weekly.damo.AlreadyCleared",
+      "Weekly.damo.BeforeYu",
+      "Weekly.damo.AfterYu"
+    ]
+  },
+  "Weekly.damo.AfterYu": {
+    "recognition": "OCR",
+    "expected": "通关进度\\s*1\\s*/\\s*6",
+    "roi": [
+      75,
+      156,
+      260,
+      63
+    ],
+    "action": "DoNothing",
+    "next": [
+      "Weekly.damo.Exit"
+    ]
+  },
+  "Weekly.damo.Exit": {
+    "recognition": "DirectHit",
+    "action": "Custom",
+    "custom_action": "BJX_DUNGEON_ENCOUNTER",
+    "custom_action_param": {
+      "encounter_op": "DungeonExitQuota",
+      "encounter": {
+        "dungeon": "达摩洞",
+        "areas": [
+          "人道"
+        ],
+        "total": 6
+      },
+      "pack_label": "达摩洞 · 余晖",
+      "weekly_route": true,
+      "has_loot_summary": true,
+      "weekly_stage": "Weekly.damo.Enter"
+    },
+    "next": [
+      "Weekly.Advance"
+    ]
+  },
+  "Weekly.damo.BeforeYu": {
+    "recognition": "OCR",
+    "expected": "通关进度\\s*0\\s*/\\s*6",
+    "roi": [
+      75,
+      156,
+      260,
+      63
+    ],
+    "action": "DoNothing",
+    "next": [
+      "Weekly.damo.YuHui"
+    ]
+  },
+  "Weekly.damo.YuHui": {
+    "recognition": "DirectHit",
+    "action": "Custom",
+    "next": [
+      "Weekly.damo.AfterYu"
+    ],
+    "custom_action": "BJX_DUNGEON_ENCOUNTER",
+    "custom_action_param": {
+      "encounter_op": "DungeonBoss",
+      "encounter": {
+        "boss": "余晖",
+        "areas": [
+          "人道"
+        ],
+        "cleared": 0,
+        "total": 6,
+        "mode": "stationary",
+        "prepare_party": true,
+        "travel_seconds": 300
+      },
+      "pack_label": "达摩洞老一 · 余晖",
+      "weekly_route": true
+    }
+  },
+  "Weekly.damo.AlreadyCleared": {
+    "recognition": "OCR",
+    "action": "DoNothing",
+    "roi": [
+      75,
+      156,
+      260,
+      63
+    ],
+    "expected": "通关进度\\s*(?:1|2|3|4|5|6)\\s*/\\s*6(?!\\d)",
+    "next": [
+      "Weekly.damo.Exit"
+    ]
+  },
+  "Weekly.leiyu.Enter": {
+    "recognition": "DirectHit",
+    "action": "Custom",
+    "custom_action": "BJX_TEN_SOLO",
+    "custom_action_param": {
+      "weekly_stage": "Weekly.leiyu.Enter",
+      "weekly_route": true,
+      "retry_limit": 2
+    },
+    "next": [
+      "Weekly.Advance"
+    ]
+  },
+  "Weekly.aolong.Enter": {
+    "recognition": "DirectHit",
+    "action": "Custom",
+    "custom_action": "BJX_DUNGEON_ENCOUNTER",
+    "custom_action_param": {
+      "encounter_op": "DungeonEnter",
+      "encounter": {
+        "dungeon": "敖龙岛",
+        "areas": [
+          "沉沙滩",
+          "汇灵池",
+          "静踪道"
+        ],
+        "total": 6
+      },
+      "pack_label": "敖龙岛 · 前三",
+      "weekly_route": true,
+      "has_loot_summary": true,
+      "resume_chests": {
+        "1": "铁黎",
+        "2": "陈徽",
+        "3": "藤原武裔"
+      }
+    },
+    "next": [
+      "Weekly.aolong.AlreadyCleared",
+      "Weekly.aolong.Tieli"
+    ]
+  },
+  "Weekly.aolong.Tieli": {
+    "recognition": "DirectHit",
+    "action": "Custom",
+    "next": [
+      "Weekly.aolong.Chenhui"
+    ],
+    "custom_action": "BJX_DUNGEON_ENCOUNTER",
+    "custom_action_param": {
+      "encounter_op": "DungeonBoss",
+      "encounter": {
+        "boss": "铁黎",
+        "areas": [
+          "沉沙滩",
+          "汇灵池",
+          "静踪道"
+        ],
+        "cleared": 0,
+        "total": 6,
+        "mode": "stationary",
+        "prepare_party": true
+      },
+      "pack_label": "敖龙岛前三 · 站桩",
+      "weekly_route": true,
+      "weekly_quota_exit": "Weekly.aolong.Exit"
+    }
+  },
+  "Weekly.aolong.Chenhui": {
+    "recognition": "DirectHit",
+    "action": "Custom",
+    "next": [
+      "Weekly.aolong.Fujiwara"
+    ],
+    "custom_action": "BJX_DUNGEON_ENCOUNTER",
+    "custom_action_param": {
+      "encounter_op": "DungeonBoss",
+      "encounter": {
+        "boss": "陈徽",
+        "areas": [
+          "沉沙滩",
+          "汇灵池",
+          "静踪道"
+        ],
+        "cleared": 1,
+        "total": 6,
+        "mode": "stationary",
+        "prepare_party": true
+      },
+      "pack_label": "敖龙岛前三 · 站桩",
+      "weekly_route": true,
+      "weekly_quota_exit": "Weekly.aolong.Exit"
+    }
+  },
+  "Weekly.aolong.Fujiwara": {
+    "recognition": "DirectHit",
+    "action": "Custom",
+    "next": [
+      "Weekly.aolong.Exit"
+    ],
+    "custom_action": "BJX_DUNGEON_ENCOUNTER",
+    "custom_action_param": {
+      "encounter_op": "DungeonBoss",
+      "encounter": {
+        "boss": "藤原武裔",
+        "areas": [
+          "沉沙滩",
+          "汇灵池",
+          "静踪道"
+        ],
+        "cleared": 2,
+        "total": 6,
+        "mode": "stationary",
+        "prepare_party": true
+      },
+      "pack_label": "敖龙岛前三 · 站桩",
+      "weekly_route": true
+    }
+  },
+  "Weekly.aolong.Exit": {
+    "recognition": "DirectHit",
+    "action": "Custom",
+    "custom_action": "BJX_DUNGEON_ENCOUNTER",
+    "custom_action_param": {
+      "encounter_op": "DungeonExitQuota",
+      "encounter": {
+        "dungeon": "敖龙岛",
+        "areas": [
+          "沉沙滩",
+          "汇灵池",
+          "静踪道"
+        ],
+        "total": 6
+      },
+      "pack_label": "敖龙岛 · 前三",
+      "weekly_route": true,
+      "has_loot_summary": true,
+      "weekly_stage": "Weekly.aolong.Enter"
+    },
+    "next": [
+      "Weekly.Advance"
+    ]
+  },
+  "Weekly.aolong.AlreadyCleared": {
+    "recognition": "OCR",
+    "action": "DoNothing",
+    "roi": [
+      75,
+      156,
+      260,
+      63
+    ],
+    "expected": "通关进度\\s*(?:3|4|5|6)\\s*/\\s*6(?!\\d)",
+    "next": [
+      "Weekly.aolong.Exit"
+    ]
+  },
+  "Weekly.gongyue.Enter": {
+    "recognition": "DirectHit",
+    "action": "Custom",
+    "custom_action": "BJX_DUNGEON_ENCOUNTER",
+    "custom_action_param": {
+      "encounter_op": "DungeonEnter",
+      "encounter": {
+        "dungeon": "会战弓月城",
+        "areas": [
+          "踏实力大营",
+          "伊水漫滩",
+          "逍遥境"
+        ],
+        "total": 6
+      },
+      "pack_label": "会战弓月城 · 前二",
+      "weekly_route": true,
+      "has_loot_summary": true,
+      "resume_chests": {
+        "2": "竭勒",
+        "1": "巴图仁钦"
+      }
+    },
+    "next": [
+      "Weekly.gongyue.AlreadyCleared",
+      "Weekly.gongyue.BeforeBatu",
+      "Weekly.gongyue.BeforeJiele",
+      "Weekly.gongyue.AfterJiele"
+    ]
+  },
+  "Weekly.gongyue.AfterJiele": {
+    "recognition": "OCR",
+    "expected": "通关进度\\s*2\\s*/\\s*6",
+    "roi": [
+      75,
+      156,
+      260,
+      63
+    ],
+    "action": "DoNothing",
+    "next": [
+      "Weekly.gongyue.Exit"
+    ]
+  },
+  "Weekly.gongyue.Exit": {
+    "recognition": "DirectHit",
+    "action": "Custom",
+    "custom_action": "BJX_DUNGEON_ENCOUNTER",
+    "custom_action_param": {
+      "encounter_op": "DungeonExitQuota",
+      "encounter": {
+        "dungeon": "会战弓月城",
+        "areas": [
+          "踏实力大营",
+          "伊水漫滩",
+          "逍遥境"
+        ],
+        "total": 6
+      },
+      "pack_label": "会战弓月城 · 前二",
+      "weekly_route": true,
+      "has_loot_summary": true,
+      "weekly_stage": "Weekly.gongyue.Enter"
+    },
+    "next": [
+      "Weekly.Advance"
+    ]
+  },
+  "Weekly.gongyue.BeforeJiele": {
+    "recognition": "OCR",
+    "expected": "通关进度\\s*1\\s*/\\s*6",
+    "roi": [
+      75,
+      156,
+      260,
+      63
+    ],
+    "action": "DoNothing",
+    "next": [
+      "Weekly.gongyue.PathToRiver"
+    ]
+  },
+  "Weekly.gongyue.PathToRiver": {
+    "recognition": "DirectHit",
+    "action": "Custom",
+    "next": [
+      "Weekly.gongyue.Jiele"
+    ],
+    "custom_action": "BJX_DUNGEON_ENCOUNTER",
+    "custom_action_param": {
+      "encounter_op": "DungeonPath",
+      "encounter": {
+        "areas": [
+          "踏实力大营",
+          "伊水漫滩"
+        ],
+        "cleared": 1,
+        "total": 6,
+        "prepare_party": true
+      },
+      "pack_label": "会战弓月城前二 · 站桩"
+    }
+  },
+  "Weekly.gongyue.Jiele": {
+    "recognition": "DirectHit",
+    "action": "Custom",
+    "next": [
+      "Weekly.gongyue.AfterJiele"
+    ],
+    "custom_action": "BJX_DUNGEON_ENCOUNTER",
+    "custom_action_param": {
+      "encounter_op": "DungeonBoss",
+      "encounter": {
+        "boss": "竭勒",
+        "areas": [
+          "伊水漫滩"
+        ],
+        "cleared": 1,
+        "total": 6,
+        "approach": "in_place",
+        "mode": "stationary",
+        "travel_seconds": 180
+      },
+      "pack_label": "会战弓月城前二 · 站桩",
+      "weekly_route": true
+    }
+  },
+  "Weekly.gongyue.BeforeBatu": {
+    "recognition": "OCR",
+    "expected": "通关进度\\s*0\\s*/\\s*6",
+    "roi": [
+      75,
+      156,
+      260,
+      63
+    ],
+    "action": "DoNothing",
+    "next": [
+      "Weekly.gongyue.Batu"
+    ]
+  },
+  "Weekly.gongyue.Batu": {
+    "recognition": "DirectHit",
+    "action": "Custom",
+    "next": [
+      "Weekly.gongyue.BeforeJiele"
+    ],
+    "custom_action": "BJX_DUNGEON_ENCOUNTER",
+    "custom_action_param": {
+      "encounter_op": "DungeonBoss",
+      "encounter": {
+        "boss": "巴图仁钦",
+        "areas": [
+          "踏实力大营"
+        ],
+        "cleared": 0,
+        "total": 6,
+        "mode": "stationary",
+        "prepare_party": true,
+        "travel_seconds": 180
+      },
+      "pack_label": "会战弓月城前二 · 站桩",
+      "weekly_route": true,
+      "weekly_quota_exit": "Weekly.gongyue.Exit"
+    }
+  },
+  "Weekly.gongyue.AlreadyCleared": {
+    "recognition": "OCR",
+    "action": "DoNothing",
+    "roi": [
+      75,
+      156,
+      260,
+      63
+    ],
+    "expected": "通关进度\\s*(?:2|3|4|5|6)\\s*/\\s*6(?!\\d)",
+    "next": [
+      "Weekly.gongyue.Exit"
+    ]
+  },
+  "Weekly.langfeng.Enter": {
+    "recognition": "DirectHit",
+    "action": "Custom",
+    "custom_action": "BJX_DUNGEON_ENCOUNTER",
+    "custom_action_param": {
+      "encounter_op": "DungeonEnter",
+      "encounter": {
+        "dungeon": "阆风悬城",
+        "areas": [
+          "沧月湖",
+          "九风台"
+        ],
+        "total": 7
+      },
+      "pack_label": "阆风悬城 · 笑妆娘",
+      "weekly_route": true,
+      "has_loot_summary": true,
+      "resume_chests": {
+        "3": "笑妆娘"
+      }
+    },
+    "next": [
+      "Weekly.langfeng.AlreadyCleared",
+      "Weekly.langfeng.BeforeXiao"
+    ]
+  },
+  "Weekly.langfeng.BeforeXiao": {
+    "recognition": "OCR",
+    "expected": "通关进度\\s*2\\s*/\\s*7",
+    "roi": [
+      75,
+      156,
+      260,
+      63
+    ],
+    "action": "DoNothing",
+    "next": [
+      "Weekly.langfeng.Xiaozhuangniang"
+    ]
+  },
+  "Weekly.langfeng.Xiaozhuangniang": {
+    "recognition": "DirectHit",
+    "action": "Custom",
+    "next": [
+      "Weekly.langfeng.Stay"
+    ],
+    "custom_action": "BJX_DUNGEON_ENCOUNTER",
+    "custom_action_param": {
+      "encounter_op": "DungeonBoss",
+      "encounter": {
+        "boss": "笑妆娘",
+        "areas": [
+          "沧月湖",
+          "九风台"
+        ],
+        "cleared": 2,
+        "total": 7,
+        "mode": "stationary",
+        "prepare_party": true,
+        "travel_seconds": 180
+      },
+      "pack_label": "阆风悬城 · 笑妆娘",
+      "weekly_route": true
+    }
+  },
+  "Weekly.langfeng.Stay": {
+    "recognition": "OCR",
+    "expected": "通关进度\\s*3\\s*/\\s*7",
+    "roi": [
+      75,
+      156,
+      260,
+      63
+    ],
+    "action": "DoNothing",
+    "focus": {
+      "Node.Action.Succeeded": "阆风悬城 3/7，已留在九风台。骑乘越过石板，进入一层，等唐无影开门，寻路并跟随至唐醉身边、下马，启动「唐醉近身续打」。只打笑妆娘可启动「分段退本查币」。"
+    },
+    "next": [
+      "Weekly.langfeng.Exit"
+    ]
+  },
+  "Weekly.langfeng.Exit": {
+    "recognition": "DirectHit",
+    "action": "Custom",
+    "custom_action": "BJX_DUNGEON_ENCOUNTER",
+    "custom_action_param": {
+      "encounter_op": "DungeonExitQuota",
+      "encounter": {
+        "dungeon": "阆风悬城",
+        "areas": [
+          "沧月湖",
+          "九风台"
+        ],
+        "total": 7
+      },
+      "pack_label": "阆风悬城 · 笑妆娘",
+      "weekly_route": true,
+      "has_loot_summary": true,
+      "weekly_stage": "Weekly.langfeng.Enter"
+    },
+    "next": [
+      "Weekly.Advance"
+    ]
+  },
+  "Weekly.langfeng.AlreadyCleared": {
+    "recognition": "OCR",
+    "action": "DoNothing",
+    "roi": [
+      75,
+      156,
+      260,
+      63
+    ],
+    "expected": "通关进度\\s*(?:3|4|5|6|7)\\s*/\\s*7(?!\\d)",
+    "next": [
+      "Weekly.langfeng.Exit"
+    ]
+  },
+  "Weekly.lenglong.Enter": {
+    "recognition": "DirectHit",
+    "action": "Custom",
+    "custom_action": "BJX_DUNGEON_ENCOUNTER",
+    "custom_action_param": {
+      "encounter_op": "DungeonEnter",
+      "encounter": {
+        "dungeon": "冷龙峰",
+        "areas": [
+          "哈伊瓦之森"
+        ],
+        "total": 5
+      },
+      "pack_label": "冷龙峰 · 葛木寒",
+      "weekly_route": true,
+      "has_loot_summary": true,
+      "resume_chests": {
+        "1": "葛木寒"
+      }
+    },
+    "next": [
+      "Weekly.lenglong.AlreadyCleared",
+      "Weekly.lenglong.BeforeGe",
+      "Weekly.lenglong.AfterGe"
+    ]
+  },
+  "Weekly.lenglong.AfterGe": {
+    "recognition": "OCR",
+    "expected": "通关进度\\s*1\\s*/\\s*5",
+    "roi": [
+      75,
+      156,
+      260,
+      63
+    ],
+    "action": "DoNothing",
+    "next": [
+      "Weekly.lenglong.Exit"
+    ]
+  },
+  "Weekly.lenglong.Exit": {
+    "recognition": "DirectHit",
+    "action": "Custom",
+    "custom_action": "BJX_DUNGEON_ENCOUNTER",
+    "custom_action_param": {
+      "encounter_op": "DungeonExitQuota",
+      "encounter": {
+        "dungeon": "冷龙峰",
+        "areas": [
+          "哈伊瓦之森"
+        ],
+        "total": 5
+      },
+      "pack_label": "冷龙峰 · 葛木寒",
+      "weekly_route": true,
+      "has_loot_summary": true,
+      "weekly_stage": "Weekly.lenglong.Enter"
+    },
+    "next": [
+      "Weekly.Advance"
+    ]
+  },
+  "Weekly.lenglong.BeforeGe": {
+    "recognition": "OCR",
+    "expected": "通关进度\\s*0\\s*/\\s*5",
+    "roi": [
+      75,
+      156,
+      260,
+      63
+    ],
+    "action": "DoNothing",
+    "next": [
+      "Weekly.lenglong.GeMuhan"
+    ]
+  },
+  "Weekly.lenglong.GeMuhan": {
+    "recognition": "DirectHit",
+    "action": "Custom",
+    "next": [
+      "Weekly.lenglong.AfterGe"
+    ],
+    "custom_action": "BJX_DUNGEON_ENCOUNTER",
+    "custom_action_param": {
+      "encounter_op": "DungeonBoss",
+      "encounter": {
+        "boss": "葛木寒",
+        "areas": [
+          "哈伊瓦之森"
+        ],
+        "cleared": 0,
+        "total": 5,
+        "mode": "stationary",
+        "prepare_party": true,
+        "travel_seconds": 120
+      },
+      "pack_label": "冷龙峰老一 · 葛木寒",
+      "weekly_route": true
+    }
+  },
+  "Weekly.lenglong.AlreadyCleared": {
+    "recognition": "OCR",
+    "action": "DoNothing",
+    "roi": [
+      75,
+      156,
+      260,
+      63
+    ],
+    "expected": "通关进度\\s*(?:1|2|3|4|5)\\s*/\\s*5(?!\\d)",
+    "next": [
+      "Weekly.lenglong.Exit"
+    ]
+  },
+  "Weekly.huangxue.BeforeKang": {
+    "recognition": "OCR",
+    "expected": "通关进度\\s*0\\s*/\\s*5",
+    "roi": [
+      75,
+      156,
+      260,
+      63
+    ],
+    "action": "DoNothing",
+    "next": [
+      "Weekly.huangxue.KangYi"
+    ]
+  },
+  "Weekly.huangxue.KangYi": {
+    "recognition": "DirectHit",
+    "action": "Custom",
+    "next": [
+      "Weekly.huangxue.AfterKang"
+    ],
+    "custom_action": "BJX_DUNGEON_ENCOUNTER",
+    "custom_action_param": {
+      "encounter_op": "DungeonBoss",
+      "encounter": {
+        "boss": "康疑",
+        "areas": [
+          "荒血路"
+        ],
+        "cleared": 0,
+        "total": 5,
+        "mode": "stationary",
+        "prepare_party": true,
+        "travel_seconds": 300
+      },
+      "pack_label": "冰火岛·荒血路老一 · 康疑",
+      "weekly_route": true
+    }
+  },
+  "Weekly.huangxue.AlreadyCleared": {
+    "recognition": "OCR",
+    "action": "DoNothing",
+    "roi": [
+      75,
+      156,
+      260,
+      63
+    ],
+    "expected": "通关进度\\s*(?:1|2|3|4|5)\\s*/\\s*5(?!\\d)",
+    "next": [
+      "Weekly.huangxue.Exit"
+    ]
+  }
+}

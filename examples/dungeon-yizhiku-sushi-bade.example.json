@@ -1,0 +1,217 @@
+{
+  "schema_version": 1,
+  "id": "yizhiku-sushi-bade",
+  "name": "一之窟后两位 · 苏什与芭德",
+  "version": "1.2",
+  "author": "BJX",
+  "description": "十人普通一之窟后两位均已实机单刷，可从7/9或8/9接续。苏什战中穿过沙葬腿红带，宽矩形点名时挂扶摇、预计结算前1.75秒起跳。黄沙震荡出圈，被击退后跟回首领。8/9关闭本人助手、满队过蛇路，开怪前重伤可免费回营重跑。若已在4尺内且芭德满血无仇恨，先跟随；25尺内令原队坦克先手，确认坦克接怪并跟至4尺内才开本人助手。接近及战中被吹开均可重新跟随。9/9领取个人宝箱，退本查额并汇总两位掉落。转场骑乘点头像下寻路，到首领前确认下马。苏什规避空档跟随。",
+  "entry": "Enter",
+  "pipeline": {
+    "Enter": {
+      "recognition": "DirectHit",
+      "action": "DungeonEnter",
+      "encounter": {
+        "dungeon": "一之窟",
+        "areas": [
+          "一之窟",
+          "梭梭林营地",
+          "宝光岩",
+          "行苦窟",
+          "无常窟",
+          "真如洞",
+          "涅槃窟",
+          "湿樂窟",
+          "温樂窟",
+          "涅樂窟",
+          "七宝台",
+          "故城楼"
+        ],
+        "total": 9
+      },
+      "next": [
+        "BeforeSushi",
+        "BeforeBade",
+        "AlreadyCleared",
+        "NeedsEarlierBosses"
+      ]
+    },
+    "BeforeSushi": {
+      "recognition": "OCR",
+      "expected": "通关进度\\s*7\\s*/\\s*9",
+      "roi": [
+        113,
+        165,
+        161,
+        46
+      ],
+      "action": "DoNothing",
+      "next": [
+        "Sushi"
+      ]
+    },
+    "Sushi": {
+      "recognition": "DirectHit",
+      "action": "DungeonBoss",
+      "encounter": {
+        "boss": "苏什",
+        "areas": [
+          "一之窟",
+          "梭梭林营地",
+          "宝光岩",
+          "行苦窟",
+          "无常窟",
+          "真如洞",
+          "涅槃窟",
+          "湿樂窟",
+          "温樂窟",
+          "涅樂窟",
+          "七宝台",
+          "故城楼"
+        ],
+        "cleared": 7,
+        "total": 9,
+        "approach": "next",
+        "mode": "stationary",
+        "prepare_party": true,
+        "travel_seconds": 480,
+        "ride_path": true
+      },
+      "next": [
+        "BeforeBade"
+      ]
+    },
+    "BeforeBade": {
+      "recognition": "OCR",
+      "expected": "通关进度\\s*8\\s*/\\s*9",
+      "roi": [
+        75,
+        156,
+        260,
+        63
+      ],
+      "action": "DoNothing",
+      "next": [
+        "Bade"
+      ]
+    },
+    "Bade": {
+      "recognition": "DirectHit",
+      "action": "DungeonBoss",
+      "encounter": {
+        "boss": "芭德",
+        "areas": [
+          "一之窟",
+          "梭梭林营地",
+          "宝光岩",
+          "行苦窟",
+          "无常窟",
+          "真如洞",
+          "涅槃窟",
+          "湿樂窟",
+          "温樂窟",
+          "涅樂窟",
+          "七宝台",
+          "故城楼"
+        ],
+        "cleared": 8,
+        "total": 9,
+        "approach": "follow_next",
+        "retry_travel_death": true,
+        "mode": "stationary",
+        "prepare_party": true,
+        "travel_seconds": 480,
+        "ride_path": true
+      },
+      "next": [
+        "AllCleared"
+      ]
+    },
+    "AllCleared": {
+      "recognition": "OCR",
+      "expected": "通关进度\\s*9\\s*/\\s*9",
+      "roi": [
+        75,
+        156,
+        260,
+        63
+      ],
+      "action": "DoNothing",
+      "next": [
+        "Exit"
+      ]
+    },
+    "Exit": {
+      "recognition": "DirectHit",
+      "action": "DungeonExitQuota",
+      "encounter": {
+        "dungeon": "一之窟",
+        "areas": [
+          "一之窟",
+          "梭梭林营地",
+          "宝光岩",
+          "行苦窟",
+          "无常窟",
+          "真如洞",
+          "涅槃窟",
+          "湿樂窟",
+          "温樂窟",
+          "涅樂窟",
+          "七宝台",
+          "故城楼"
+        ],
+        "total": 9
+      }
+    },
+    "AlreadyCleared": {
+      "recognition": "OCR",
+      "expected": "通关进度\\s*9\\s*/\\s*9",
+      "roi": [
+        75,
+        156,
+        260,
+        63
+      ],
+      "action": "DoNothing",
+      "next": [
+        "ExitRecovered"
+      ]
+    },
+    "ExitRecovered": {
+      "recognition": "DirectHit",
+      "action": "DungeonExitQuota",
+      "encounter": {
+        "dungeon": "一之窟",
+        "areas": [
+          "一之窟",
+          "梭梭林营地",
+          "宝光岩",
+          "行苦窟",
+          "无常窟",
+          "真如洞",
+          "涅槃窟",
+          "湿樂窟",
+          "温樂窟",
+          "涅樂窟",
+          "七宝台",
+          "故城楼"
+        ],
+        "total": 9,
+        "only_after_recovery": true
+      }
+    },
+    "NeedsEarlierBosses": {
+      "recognition": "OCR",
+      "expected": "通关进度\\s*[0-6]\\s*/\\s*9",
+      "roi": [
+        75,
+        156,
+        260,
+        63
+      ],
+      "action": "DoNothing",
+      "focus": {
+        "Node.Action.Succeeded": "苏什从7/9开始。请先完成此前首领和剧情，当前角色留在副本内。"
+      }
+    }
+  }
+}

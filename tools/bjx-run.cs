@@ -5,12 +5,16 @@ using System.Text;
 
 internal static class Program
 {
+    [STAThread]
     private static int Main(string[] args)
     {
         if (args == null || args.Length == 0)
         {
             return 0;
         }
+
+        if (args.Length == 2 && args[0] == "--loot-history")
+            return BjxDungeonLootWindow.Open(args[1]);
 
         string executable = PowerShellRuntime.Require7();
         if (executable == null) return 2;

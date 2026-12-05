@@ -1,55 +1,68 @@
-# 在隔离目录里运行实际计时脚本；替换按键类，禁止启动延时子进程。
+# 模拟绑定窗口和前台窗口，不向真实应用发键。
 $ErrorActionPreference = 'Stop'
-$projectRoot = Split-Path $PSScriptRoot -Parent
-$sandboxRoot = Join-Path $projectRoot ('debug/royale-timer-test/' + [guid]::NewGuid().ToString('n'))
-$sandboxTools = Join-Path $sandboxRoot 'tools'
-$stateFile = Join-Path $sandboxRoot 'debug/royale-shift-c.txt'
-New-Item -ItemType Directory -Path $sandboxTools -Force | Out-Null
-New-Item -ItemType Directory -Path (Split-Path $stateFile -Parent) -Force | Out-Null
-$source = Get-Content -LiteralPath (Join-Path $PSScriptRoot 'royale-shift-c.ps1') -Raw
-$script = Join-Path $sandboxTools 'royale-shift-c.ps1'
-Set-Content -LiteralPath $script -Value $source -Encoding utf8
-Set-Content -LiteralPath (Join-Path $sandboxTools 'bjx-log.ps1') -Value 'function Write-BjxLog([string] $Message) { }' -Encoding utf8
+$sandbox = Join-Path ([IO.Path]::GetTempPath()) ('bjx-royale-timer-' + [guid]::NewGuid().ToString('N'))
+New-Item -ItemType Directory -Path $sandbox | Out-Null
+$source = @'
+using System;
 
-function Invoke-CimMethod {
-    throw 'FAIL: mark 启动了脱离任务的延时子进程，任务结束后仍可能按键'
-}
+internal static class RoyaleShiftCases
+{
+    private static void Check(bool condition, string message)
+    {
+        if (!condition) throw new Exception(message);
+    }
 
-Add-Type @'
-public static class BjxKeys {
-    public static bool Foreground = true;
-    public static int PressCount = 0;
-    public static bool GameIsForeground() { return Foreground; }
-    public static void ShiftC() { PressCount++; }
+    private static BjxGameProcessInfo Game(long window, long started)
+    {
+        return new BjxGameProcessInfo {
+            Window = new IntPtr(window), ProcessId = 100, StartedUtcTicks = started,
+            SessionId = 1, Executable = @"C:\JX3\bin\vk_mb\bin64_m\JX3ClientX3DX64.exe"
+        };
+    }
+
+    private static int Main()
+    {
+        var timer = new RoyaleShiftTimer();
+        var game = Game(200, 1000);
+        var bound = game;
+        IntPtr foreground = game.Window;
+        int presses = 0, attempts = 0;
+        Func<BjxGameProcessInfo> read = delegate { return bound; };
+        Func<IntPtr, bool> send = delegate(IntPtr target) {
+            attempts++;
+            Check(target == game.Window, "only the original HWND can receive the chord");
+            if (foreground != target) return false;
+            presses++;
+            return true;
+        };
+
+        Check(!timer.TrySend(12, 600000, read, send), "require a confirmed entry");
+        timer.Mark(12, game, 100);
+        Check(!timer.TrySend(12, 600099, read, send), "do not send before ten minutes");
+        Check(!timer.TrySend(13, 600100, read, send), "another task cannot use this entry");
+        bound = Game(201, 1000);
+        Check(!timer.TrySend(12, 600100, read, send), "do not use a newly bound HWND");
+        bound = Game(200, 1001);
+        Check(!timer.TrySend(12, 600100, read, send) && attempts == 0, "do not use reused HWND or PID");
+        bound = game;
+        foreground = new IntPtr(201);
+        Check(!timer.TrySend(12, 600100, read, send) && presses == 0, "another game in foreground must not receive keys");
+        foreground = game.Window;
+        Check(timer.TrySend(12, 600101, read, send) && presses == 1, "recover the opportunity when the original window returns");
+        Check(!timer.TrySend(12, 600102, read, send) && presses == 1, "at most once per round");
+        timer.Mark(12, game, 700000);
+        Check(!timer.TrySend(12, 1299999, read, send), "rearm only after ten minutes in the next round");
+        Check(timer.TrySend(12, 1300000, read, send) && presses == 2, "next round can send its own chord");
+        Console.WriteLine("PASS: 10 royale timer assertions");
+        return 0;
+    }
 }
 '@
-
-function Assert-Equal($Actual, $Expected, [string] $Message) {
-    if ($Actual -ne $Expected) { throw "FAIL: $Message (actual=$Actual, expected=$Expected)" }
-}
-
-& $script mark
-Assert-Equal (Test-Path -LiteralPath $stateFile) $true 'mark 应记录本局时间'
-Assert-Equal ([BjxKeys]::PressCount) 0 '进局时不能立刻按 Shift+C'
-$state = (Get-Content -LiteralPath $stateFile -Raw).Trim() -split '\s+'
-$past = [DateTimeOffset]::UtcNow.ToUnixTimeMilliseconds() - 601000
-Set-Content -LiteralPath $stateFile -Value "$($state[0]) $past 0" -Encoding utf8
-& $script check
-Assert-Equal ([BjxKeys]::PressCount) 1 '超过十分钟、游戏在前台时应按一次'
-& $script check
-Assert-Equal ([BjxKeys]::PressCount) 1 '同一局不能重复按'
-
-& $script mark
-& $script check
-Assert-Equal ([BjxKeys]::PressCount) 1 '下一局应重新计时'
-$state = (Get-Content -LiteralPath $stateFile -Raw).Trim() -split '\s+'
-Set-Content -LiteralPath $stateFile -Value "$($state[0]) $past 0" -Encoding utf8
-[BjxKeys]::Foreground = $false
-& $script check
-Assert-Equal ([BjxKeys]::PressCount) 1 '游戏不在前台时不能给其他窗口按键'
-[BjxKeys]::Foreground = $true
-& $script check
-Assert-Equal ([BjxKeys]::PressCount) 2 '回到前台后可补按一次'
-& $script wait 'legacy-token'
-Assert-Equal ([BjxKeys]::PressCount) 2 '旧 wait 模式不能再延时按键'
-Write-Output 'PASS: 无延时子进程；十分钟后按一次；新局重计时；非前台不按；旧 wait 不按'
+$helper = Join-Path $sandbox 'RoyaleShiftCases.cs'
+[IO.File]::WriteAllText($helper, $source, [Text.UTF8Encoding]::new($false))
+$compiler = Join-Path $env:WINDIR 'Microsoft.NET/Framework64/v4.0.30319/csc.exe'
+$program = Join-Path $sandbox 'RoyaleShiftCases.exe'
+& $compiler /nologo /target:exe /platform:x64 /langversion:5 /codepage:65001 ('/out:' + $program) $helper (Join-Path $PSScriptRoot 'bjx-royale-shift.cs') (Join-Path $PSScriptRoot 'bjx-game-process.cs')
+if ($LASTEXITCODE -ne 0) { throw 'Royale timer test compilation failed' }
+& $program
+if ($LASTEXITCODE -ne 0) { throw 'Royale timer test failed' }

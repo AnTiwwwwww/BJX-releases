@@ -1,0 +1,15 @@
+{
+    "schema_version": 1,
+    "id": "example-local-check",
+    "name": "示例功能",
+    "version": "1.0.0",
+    "author": "BJX",
+    "description": "导入后可在功能市场启用。此示例确认任务入口可运行，不发送键鼠。",
+    "entry": "Start",
+    "pipeline": {
+        "Start": {
+            "recognition": "DirectHit",
+            "action": "DoNothing"
+        }
+    }
+}

@@ -1,0 +1,137 @@
+{
+  "schema_version": 1,
+  "id": "luoyang-first-two",
+  "name": "洛阳之战前二 · 突利和顺与田承嗣",
+  "version": "1.1",
+  "author": "BJX",
+  "description": "十人普通单人洛阳之战，使用无界输出心法和左上头像布局。可从户外或本内0/5、1/5接续。脚本核满员、寻路并选中突利和顺，令侠客开战，自动控制武学助手与移动，优先调到15尺、在14–16尺内微调，让侠客持续输出。老二点实名血条跟随，开启武学助手近身击败。两关通过后退本核额并汇总本轮掉落。启动前已2/5时，仅本次实际补领并确认遗留物品才退本核额，否则留本。",
+  "entry": "Enter",
+  "pipeline": {
+    "Enter": {
+      "recognition": "DirectHit",
+      "action": "DungeonEnter",
+      "encounter": {
+        "dungeon": "洛阳之战",
+        "areas": [
+          "洛阳之战",
+          "承圣门"
+        ],
+        "total": 5
+      },
+      "next": ["BeforeTuli", "BeforeTian", "AlreadyFinished"]
+    },
+    "BeforeTuli": {
+      "recognition": "OCR",
+      "expected": "通关进度\\s*0\\s*/\\s*5",
+      "roi": [75, 156, 260, 63],
+      "action": "DoNothing",
+      "next": ["Tuli"]
+    },
+    "Tuli": {
+      "recognition": "DirectHit",
+      "action": "DungeonBoss",
+      "encounter": {
+        "boss": "突利和顺",
+        "areas": [
+          "洛阳之战"
+        ],
+        "cleared": 0,
+        "total": 5,
+        "prepare_party": true,
+        "mode": "ranged_15",
+        "approach": "next",
+        "travel_seconds": 180,
+        "combat_seconds": 900
+      },
+      "next": ["BeforeTian"]
+    },
+    "BeforeTian": {
+      "recognition": "OCR",
+      "expected": "通关进度\\s*1\\s*/\\s*5",
+      "roi": [75, 156, 260, 63],
+      "action": "DoNothing",
+      "next": ["TianAtGate", "PathToTian"]
+    },
+    "PathToTian": {
+      "recognition": "DirectHit",
+      "action": "DungeonPath",
+      "encounter": {
+        "areas": [
+          "洛阳之战",
+          "承圣门"
+        ],
+        "cleared": 1,
+        "total": 5,
+        "prepare_party": true
+      },
+      "next": ["WaitForGate"]
+    },
+    "WaitForGate": {
+      "recognition": "DirectHit",
+      "action": "DoNothing",
+      "timeout": 180000,
+      "next": ["TianAtGate"]
+    },
+    "TianAtGate": {
+      "recognition": "OCR",
+      "expected": "^承圣门$",
+      "roi": [1695, 147, 183, 46],
+      "action": "DoNothing",
+      "timeout": 180000,
+      "next": ["Tian"]
+    },
+    "Tian": {
+      "recognition": "DirectHit",
+      "action": "DungeonBoss",
+      "encounter": {
+        "boss": "田承嗣",
+        "areas": [
+          "承圣门"
+        ],
+        "cleared": 1,
+        "total": 5,
+        "prepare_party": true,
+        "approach": "follow_in_place",
+        "mode": "stationary",
+        "travel_seconds": 180,
+        "combat_seconds": 900
+      },
+      "next": ["TwoCleared"]
+    },
+    "TwoCleared": {
+      "recognition": "OCR",
+      "expected": "通关进度\\s*2\\s*/\\s*5",
+      "roi": [75, 156, 260, 63],
+      "action": "DoNothing",
+      "next": ["Exit"]
+    },
+    "Exit": {
+      "recognition": "DirectHit",
+      "action": "DungeonExitQuota",
+      "encounter": {
+        "dungeon": "洛阳之战",
+        "areas": [
+          "承圣门"
+        ],
+        "total": 5
+      }
+    },
+    "AlreadyFinished": {
+      "recognition": "OCR",
+      "expected": "通关进度\\s*2\\s*/\\s*5",
+      "roi": [75, 156, 260, 63],
+      "action": "DoNothing",
+      "next": ["ExitRecovered"]
+    },
+    "ExitRecovered": {
+      "recognition": "DirectHit",
+      "action": "DungeonExitQuota",
+      "encounter": {
+        "dungeon": "洛阳之战",
+        "areas": ["洛阳之战", "承圣门"],
+        "total": 5,
+        "only_after_recovery": true
+      }
+    }
+  }
+}

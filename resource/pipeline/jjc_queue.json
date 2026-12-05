@@ -1,0 +1,336 @@
+{
+    "JJC 2对2匹配": {
+        "recognition": "DirectHit",
+        "action": "Custom",
+        "custom_action": "BJX_REQUIRE_GAME_WINDOW",
+        "focus": {
+            "Node.Action.Starting": "BJX 正在检查当前连接的无界窗口",
+            "Node.PipelineNode.Failed": "BJX 无法确认窗口或主界面"
+        },
+        "rate_limit": 400,
+        "timeout": 6000,
+        "next": ["JJC 打开菜单"]
+    },
+    "JJC 打开菜单": {
+        "recognition": "And",
+        "all_of": ["JJC 主界面花萼楼", "JJC 主界面菜单"],
+        "box_index": 1,
+        "action": "Click",
+        "post_delay": 450,
+        "rate_limit": 400,
+        "timeout": 6000,
+        "focus": { "Node.PipelineNode.Failed": "BJX 未能打开右上菜单或确认竞技入口" },
+        "next": ["JJC 打开竞技"]
+    },
+    "JJC 主界面花萼楼": {
+        "recognition": "OCR",
+        "expected": "花萼楼$",
+        "roi": [1300, 60, 100, 38]
+    },
+    "JJC 主界面菜单": {
+        "recognition": "OCR",
+        "expected": "^菜单$",
+        "roi": [1847, 62, 70, 34]
+    },
+    "JJC 打开竞技": {
+        "recognition": "And",
+        "all_of": [
+            { "recognition": "OCR", "expected": "^秘境$", "roi": [1646, 628, 128, 48] },
+            { "recognition": "OCR", "expected": "^竞技$", "roi": [1353, 628, 128, 48] }
+        ],
+        "box_index": 1,
+        "action": "Click",
+        "post_delay": 450,
+        "rate_limit": 400,
+        "timeout": 6000,
+        "focus": { "Node.PipelineNode.Failed": "BJX 未能打开竞技页或确认名剑大会卡片" },
+        "next": ["JJC 打开名剑大会"]
+    },
+    "JJC 打开名剑大会": {
+        "recognition": "And",
+        "all_of": [
+            { "recognition": "OCR", "expected": "^大侠之路$", "roi": [41, 11, 212, 65] },
+            { "recognition": "OCR", "expected": "^名剑大会$", "roi": [389, 305, 55, 165] }
+        ],
+        "box_index": 1,
+        "action": "Click",
+        "post_delay": 450,
+        "rate_limit": 400,
+        "timeout": 6000,
+        "focus": { "Node.PipelineNode.Failed": "BJX 未能打开名剑大会或确认 2对2 页签" },
+        "next": ["JJC 确认已排队", "JJC 选择2对2"]
+    },
+    "JJC 名剑大会标题": {
+        "recognition": "OCR",
+        "expected": "^名剑大会$",
+        "roi": [42, 13, 200, 61]
+    },
+    "JJC 选择2对2": {
+        "recognition": "And",
+        "all_of": [
+            "JJC 名剑大会标题",
+            { "recognition": "OCR", "expected": "^2对2$", "roi": [310, 1003, 110, 51] }
+        ],
+        "box_index": 1,
+        "action": "Click",
+        "post_delay": 450,
+        "rate_limit": 400,
+        "timeout": 6000,
+        "focus": { "Node.PipelineNode.Failed": "BJX 无法确认 2对2、名剑币剩余额度或所选匹配按钮" },
+        "next": ["JJC 确认已排队", "JJC 确认本周额度已用完", "JJC 提交匹配"]
+    },
+    "JJC 2对2标题": {
+        "recognition": "OCR",
+        "expected": "^2对2$",
+        "roi": [573, 6, 237, 112]
+    },
+    "JJC 本周名剑币标签": {
+        "recognition": "OCR",
+        "expected": "^本周还可获得名剑币[：:]?$",
+        "roi": [478, 681, 291, 47]
+    },
+    "JJC 确认本周额度已用完": {
+        "recognition": "And",
+        "all_of": [
+            "JJC 名剑大会标题",
+            "JJC 2对2标题",
+            "JJC 本周名剑币标签",
+            { "recognition": "OCR", "expected": "^0$", "roi": [769, 682, 107, 46] }
+        ],
+        "action": "ClickKey",
+        "key": 27,
+        "pre_delay": 0,
+        "post_delay": 450,
+        "rate_limit": 400,
+        "timeout": 6000,
+        "focus": {
+            "Node.Action.Succeeded": "BJX 本周还可获得名剑币为 0，已按 Esc 关闭名剑大会",
+            "Node.PipelineNode.Failed": "BJX 关闭名剑大会后未确认回到主界面"
+        },
+        "next": ["JJC 额度用完后确认主界面"]
+    },
+    "JJC 额度用完后确认主界面": {
+        "recognition": "And",
+        "all_of": ["JJC 主界面花萼楼", "JJC 主界面菜单"],
+        "action": "DoNothing",
+        "focus": { "Node.Action.Succeeded": "BJX 名剑币额度已用完，已回到主界面并结束 JJC 任务" }
+    },
+    "JJC 所选匹配按钮": {
+        "recognition": "OCR",
+        "expected": "^跨服匹配$",
+        "roi": [1642, 800, 221, 61]
+    },
+    "JJC 提交匹配": {
+        "recognition": "And",
+        "all_of": [
+            "JJC 名剑大会标题",
+            "JJC 2对2标题",
+            "JJC 本周名剑币标签",
+            { "recognition": "OCR", "expected": "^[1-9][0-9]*$", "roi": [769, 682, 107, 46] },
+            "JJC 所选匹配按钮"
+        ],
+        "box_index": 4,
+        "action": "Click",
+        "pre_delay": 0,
+        "post_delay": 400,
+        "rate_limit": 350,
+        "timeout": 60000,
+        "focus": {
+            "Node.Action.Starting": "BJX 已确认 2对2 和名剑币剩余额度，提交所选匹配",
+            "Node.PipelineNode.Failed": "BJX 提交后未能确认排队、匹配成功或入场"
+        },
+        "next": ["JJC 确认进入比赛", "JJC 确认已排队", "JJC 确认准备中", "JJC 确认比赛开始"]
+    },
+    "JJC 排队标记": {
+        "recognition": "Or",
+        "any_of": [
+            { "recognition": "OCR", "expected": "^取消匹配$", "roi": [1460, 886, 330, 61] },
+            { "recognition": "OCR", "expected": "预计排队", "roi": [1430, 735, 416, 66] }
+        ]
+    },
+    "JJC 确认已排队": {
+        "recognition": "And",
+        "all_of": ["JJC 名剑大会标题", "JJC 2对2标题", "JJC 排队标记"],
+        "action": "DoNothing",
+        "rate_limit": 500,
+        "timeout": -1,
+        "focus": { "Node.Action.Succeeded": "BJX 已确认名剑大会 2对2 正在排队，等待比赛开始" },
+        "next": ["JJC 离开名剑大会", "JJC 结算下一步", "JJC 确认进入比赛", "JJC 确认准备中", "JJC 确认比赛开始"]
+    },
+    "JJC 确认进入比赛": {
+        "recognition": "And",
+        "all_of": [
+            { "recognition": "OCR", "expected": "^名剑大会匹配成功$", "roi": [760, 413, 400, 69], "only_rec": true, "threshold": 0.8 },
+            { "recognition": "OCR", "expected": "^确认进入$", "roi": [1184, 778, 223, 60], "only_rec": true, "threshold": 0.8 }
+        ],
+        "box_index": 1,
+        "action": "Click",
+        "pre_delay": 0,
+        "post_delay": 450,
+        "rate_limit": 500,
+        "timeout": -1,
+        "focus": { "Node.Action.Succeeded": "BJX 已点击确认进入，等待名剑大会入场" },
+        "next": ["JJC 离开名剑大会", "JJC 结算下一步", "JJC 确认准备中", "JJC 确认比赛开始", "JJC 确认已排队"]
+    },
+    "JJC 场内比分条": {
+        "recognition": "And",
+        "all_of": [
+            { "recognition": "OCR", "expected": "^对$", "roi": [1389, 8, 43, 37], "only_rec": true, "threshold": 0.8 },
+            "JJC 我方标记"
+        ]
+    },
+    "JJC 我方标记": {
+        "recognition": "Or",
+        "any_of": [
+            { "recognition": "OCR", "expected": "^我方?$", "roi": [1312, 6, 27, 42], "only_rec": true, "threshold": 0.75 },
+            { "recognition": "OCR", "expected": "^我方?$", "roi": [1476, 8, 27, 41], "only_rec": true, "threshold": 0.65 }
+        ]
+    },
+    "JJC 确认准备中": {
+        "recognition": "And",
+        "all_of": [
+            "JJC 场内比分条",
+            { "recognition": "OCR", "expected": "^准备中$", "roi": [1517, 8, 100, 36], "only_rec": true, "threshold": 0.8 }
+        ],
+        "action": "DoNothing",
+        "rate_limit": 500,
+        "timeout": -1,
+        "focus": { "Node.Action.Succeeded": "BJX 已入场，准备中，等待比赛计时" },
+        "next": ["JJC 离开名剑大会", "JJC 结算下一步", "JJC 确认比赛开始"]
+    },
+    "JJC 比赛计时": {
+        "recognition": "And",
+        "all_of": [
+            "JJC 场内比分条",
+            { "recognition": "OCR", "expected": "^(?!0{1,2}[:：]00$)[0-9]{1,2}[:：][0-5][0-9]$", "roi": [1547, 8, 68, 31], "only_rec": true, "threshold": 0.8 }
+        ]
+    },
+    "JJC 确认比赛开始": {
+        "recognition": "And",
+        "all_of": ["JJC 比赛计时"],
+        "action": "DoNothing",
+        "rate_limit": 400,
+        "timeout": 6000,
+        "focus": { "Node.Action.Succeeded": "BJX 已确认 2对2 开赛，识别第一个目标图标" },
+        "next": ["JJC 离开名剑大会", "JJC 结算下一步", "JJC 选择第一个目标"],
+        "on_error": ["JJC 跟随未确认"]
+    },
+    "JJC 选择第一个目标": {
+        "recognition": "And",
+        "all_of": [
+            "JJC 比赛计时",
+            { "recognition": "OCR", "expected": "^\\[A\\s*\\+\\s*1\\]$", "roi": [794, 918, 75, 30], "only_rec": true, "threshold": 0.8 }
+        ],
+        "action": "Click",
+        "target": [828, 888],
+        "pre_delay": 0,
+        "post_delay": 350,
+        "rate_limit": 400,
+        "timeout": 6000,
+        "next": ["JJC 离开名剑大会", "JJC 结算下一步", "JJC 打开目标名片"],
+        "on_error": ["JJC 跟随未确认"]
+    },
+    "JJC 打开目标名片": {
+        "recognition": "And",
+        "all_of": [
+            "JJC 比赛计时",
+            { "recognition": "OCR", "expected": "^[0-9]+[/／][0-9]+$", "roi": [834, 43, 172, 28], "only_rec": true, "threshold": 0.8 }
+        ],
+        "action": "Click",
+        "target": [763, 60],
+        "pre_delay": 0,
+        "post_delay": 350,
+        "rate_limit": 400,
+        "timeout": 6000,
+        "next": ["JJC 离开名剑大会", "JJC 结算下一步", "JJC 名片更多"],
+        "on_error": ["JJC 跟随未确认"]
+    },
+    "JJC 名片更多": {
+        "recognition": "And",
+        "all_of": [
+            "JJC 比赛计时",
+            { "recognition": "OCR", "expected": "^空间$", "roi": [1064, 233, 60, 36], "only_rec": true, "threshold": 0.8 },
+            { "recognition": "OCR", "expected": "^更多$", "roi": [1068, 149, 52, 35], "only_rec": true, "threshold": 0.8 }
+        ],
+        "box_index": 2,
+        "action": "Click",
+        "pre_delay": 0,
+        "post_delay": 350,
+        "rate_limit": 400,
+        "timeout": 6000,
+        "next": ["JJC 离开名剑大会", "JJC 结算下一步", "JJC 跟随目标"],
+        "on_error": ["JJC 跟随未确认"]
+    },
+    "JJC 跟随目标": {
+        "recognition": "And",
+        "all_of": [
+            "JJC 比赛计时",
+            { "recognition": "OCR", "expected": "^查看装备$", "roi": [942, 400, 140, 45], "only_rec": true, "threshold": 0.8 },
+            { "recognition": "OCR", "expected": "^跟随$", "roi": [752, 637, 84, 41], "only_rec": true, "threshold": 0.8 }
+        ],
+        "box_index": 2,
+        "action": "Click",
+        "pre_delay": 0,
+        "rate_limit": 500,
+        "timeout": -1,
+        "focus": { "Node.Action.Succeeded": "BJX 已点击跟随，等待赛后结算" },
+        "next": ["JJC 离开名剑大会", "JJC 结算下一步"],
+        "on_error": ["JJC 跟随未确认"]
+    },
+    "JJC 跟随未确认": {
+        "recognition": "DirectHit",
+        "action": "DoNothing",
+        "rate_limit": 500,
+        "timeout": -1,
+        "focus": { "Node.Action.Succeeded": "BJX 未能确认本局跟随操作，等待赛后结算" },
+        "next": ["JJC 离开名剑大会", "JJC 结算下一步"]
+    },
+    "JJC 结算下一步": {
+        "recognition": "And",
+        "all_of": [
+            { "recognition": "OCR", "expected": "^全场最佳$", "roi": [866, 207, 190, 57], "only_rec": true, "threshold": 0.8 },
+            { "recognition": "OCR", "expected": "^下一步$", "roi": [1664, 979, 152, 59], "only_rec": true, "threshold": 0.8 }
+        ],
+        "box_index": 1,
+        "action": "Click",
+        "pre_delay": 0,
+        "post_delay": 450,
+        "rate_limit": 500,
+        "timeout": -1,
+        "focus": { "Node.Action.Starting": "BJX 确认全场最佳页，点击下一步" },
+        "next": ["JJC 离开名剑大会", "JJC 确认返回主界面"]
+    },
+    "JJC 离开名剑大会": {
+        "recognition": "And",
+        "all_of": [
+            { "recognition": "OCR", "expected": "^结算$", "roi": [159, 232, 87, 53], "only_rec": true, "threshold": 0.8 },
+            { "recognition": "OCR", "expected": "^离开名剑大会$", "roi": [1626, 981, 233, 57], "only_rec": true, "threshold": 0.8 }
+        ],
+        "box_index": 1,
+        "action": "Click",
+        "pre_delay": 0,
+        "post_delay": 450,
+        "rate_limit": 500,
+        "timeout": -1,
+        "focus": { "Node.Action.Succeeded": "BJX 已点击离开名剑大会，等待加载并确认回到主界面" },
+        "next": ["JJC 确认返回主界面"]
+    },
+    "JJC 确认返回主界面": {
+        "recognition": "And",
+        "all_of": ["JJC 主界面花萼楼", "JJC 主界面菜单"],
+        "action": "DoNothing",
+        "focus": { "Node.Action.Succeeded": "BJX 已确认离开名剑大会并回到主界面，本局完成" },
+        "next": ["JJC 再排一局", "JJC 已打满所选局数"]
+    },
+    "JJC 再排一局": {
+        "recognition": "DirectHit",
+        "action": "DoNothing",
+        "focus": { "Node.Action.Succeeded": "BJX 准备下一局，重新检查窗口和名剑币剩余额度" },
+        "next": ["JJC 2对2匹配"]
+    },
+    "JJC 已打满所选局数": {
+        "recognition": "DirectHit",
+        "action": "DoNothing",
+        "focus": { "Node.Action.Succeeded": "BJX JJC 已打满所选局数" }
+    }
+}

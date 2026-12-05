@@ -91,14 +91,49 @@ try {
     Copy-Item -LiteralPath (Join-Path $runtimeRoot 'build-receipt.json') -Destination (Join-Path $packageRoot 'third-party/MXU/BJX-build-receipt.json')
     & (Join-Path $packageRoot 'tools/build.ps1') -OutputDirectory (Join-Path $packageRoot 'tools') | Out-Null
 
+    foreach ($required in @(
+        'maafw/MaaAgentServer.dll', 'maafw/MaaAgentClient.dll',
+        'tools/bjx-accounts.cs', 'tools/bjx-game-process.cs', 'tools/bjx-login-flow.cs', 'tools/bjx-royale-shift.cs',
+        'tools/bjx-login-maa.cs', 'tools/bjx-hud-preparation.cs', 'tools/mas-instance-reports.json', 'tools/bjx-session-actions.cs', 'tools/after-run.ps1',
+        'tools/bjx-signin-flow.cs', 'tools/bjx-signin-vision.cs', 'tools/bjx-signin-maa.cs',
+        'tools/test-signin-flow.ps1', 'tools/test-signin-vision.py', 'resource/pipeline/sign_in.json',
+        'docs/sign-in.md', 'docs/multi-account-plan.md', 'docs/validation/sign-in-20261113.md',
+        'tools/test-accounts.ps1', 'tools/test-game-process.ps1', 'tools/test-login-flow.ps1',
+        'tools/test-window-dpi.ps1', 'tools/test-window-check.ps1',
+        'tools/test-royale-main.py', 'tools/test-royale-replay.py', 'docs/validation/window-start-stop-20261116.md',
+        'tools/test-after-run.ps1', 'tools/test-account-session-runtime.py',
+        'tools/bjx-server-check.cs', 'tools/test-server-check.ps1', 'tools/test-server-check-runtime.py',
+        'resource/pipeline/server_check.json', 'docs/server-check.md', 'docs/validation/server-check-20261112.md',
+        'resource/pipeline/account_session.json', 'resource/pipeline/after_run.json',
+        'accounts.example.csv', 'examples/game.example.json', 'docs/account-session.md',
+        'docs/validation/account-session-20261112.md'
+    )) {
+        if (-not (Test-Path -LiteralPath (Join-Path $packageRoot $required) -PathType Leaf)) {
+            throw "内测包缺少账号会话功能或隔离验证文件：$required"
+        }
+    }
+
     $startHere = @'
 BJX {VERSION} 内测
 
 完整解压后，先阅读 docs/beta-testing.md，再打开 mxu.exe。
 需要 Windows x64、PowerShell 7（加入 PATH）及 Microsoft Edge WebView2 Runtime。
 
-只测试「单人吃鸡刷币」和按需使用的「定时开始」。其余任务均未完成。
-吃鸡运行前请手动切换至旗舰心法；窗口客户区 1920×1080，界面缩放 100%。
+十人普通秘境单刷已内置。在 BJX 主窗口选择运行配置，点「添加任务」，搜索副本或首领名并勾选。个人修改过的同 ID 脚本优先使用。
+每份示例的起点、已验证的首领和需手动接续的步骤见 scripts/README.md。同页说明如何修改、校验、导出并分享副本 JSON。
+十人单刷使用无界输出心法、左上角人物头像布局。按所选示例的说明核对侠客阵容与快捷按钮。
+
+常规内测项目：「单人吃鸡刷币」和按需使用的「定时开始」。
+新增「启动无界」「登录账号」「切换账号」「关闭无界」已通过本机验证，可参加内测。
+花萼楼「签到」支持每日抽签和已采集的免费活动按钮；使用前阅读 docs/sign-in.md 与其中的验收范围。
+已实际完成不同账号登录→换号→正常关闭；记录见 docs/validation/account-session-20261112.md。
+请先阅读 docs/account-session.md；首次使用观察全过程，两账号一轮不代表全部环境或长期无人值守已验证。
+启动无界可以单独勾选，在连接窗口之前执行，也先于普通定时开始。
+登录与换号从自己本机 accounts.csv 指定行读取；验证码、扫码或首次协议确认须手动完成。
+独立关闭默认正常关闭并等待15秒，明确识别退出弹窗后最多确认一次。
+超时强制结束和运行结束后操作入口仅有隔离测试，仍待真实场景验证。
+其余标注「未完成」的任务及副本模板不作为内测可用功能。
+请将窗口客户区设为 1920×1080，界面缩放设为 100%。BJX 在提交个人匹配前会切换并核实旗舰输出心法。
 吃鸡截止时间默认为任务启动日期的次日凌晨 01:30。
 
 第三方许可见 THIRD_PARTY_NOTICES.md、licenses/ 和 third-party/。
@@ -121,7 +156,21 @@ BJX {VERSION} 内测
         kind='BJX-beta-windows-x64'
         version=$interface.version
         created_at_utc=[DateTime]::UtcNow.ToString('o')
-        beta_tasks=@('单人吃鸡刷币', '定时开始')
+        beta_tasks=@('单人吃鸡刷币', '定时开始', '启动无界', '登录账号', '切换账号', '关闭无界', '签到')
+        bundled_dungeon_catalog='scripts/dungeon-catalog.json'
+        bundled_dungeon_tasks=(Get-Content -LiteralPath (Join-Path $packageRoot 'scripts/dungeon-catalog.json') -Raw | ConvertFrom-Json -Depth 40).task.Count
+        sign_in_acceptance='local-beta-verified'
+        sign_in_validation_document='docs/validation/sign-in-20261113.md'
+        sign_in_acceptance_note='本机原生每日抽签及延迟奖励弹窗、其他活动领取、通知扫描和重复运行已分别验证。感恩回馈和月度充消按要求只查看不领取；新人一键签到真实点击、其他分辨率、新增活动和长期无人值守仍需分别验收。'
+        account_session_tasks=@('启动无界', '登录账号', '切换账号', '关闭无界')
+        account_session_acceptance='local-beta-verified'
+        account_session_verified_at='2026-11-12T12:26:34+08:00'
+        account_session_validation_document='docs/validation/account-session-20261112.md'
+        account_session_acceptance_note='本机启动、不同账号登录/换号及正常关闭已验证，可内测；真实测试使用 BJX Agent 与 Maa，未进行 MXU GUI 点击验收。两账号一轮不代表其他分辨率、实际验证码或长期无人值守已验证。'
+        account_session_isolated_only=@('超时强制关闭', '运行结束后操作入口')
+        server_check='automatic representative-server guard before startup and each game task; no account-server input'
+        server_check_validation_document='docs/validation/server-check-20261112.md'
+        server_check_mail_validation='mock SMTP only; real maintenance delivery not observed'
         prerequisites=@('Windows x64', 'PowerShell 7 on PATH', 'Microsoft Edge WebView2 Runtime')
         dependency_assets=$dependencies.assets
         patched_runtime=$runtimeReceipt

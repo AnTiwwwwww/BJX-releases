@@ -3,9 +3,12 @@ param([string] $OutputFile = '')
 $ErrorActionPreference = 'Stop'
 $projectRoot = Split-Path $PSScriptRoot -Parent
 $readme = Get-Content -LiteralPath (Join-Path $projectRoot 'README.md') -Raw
-$diagramLink = [regex]::Match($readme, '\]\((\.archify/[^/)]+)/bjx-royale-route\.html\)')
-if (-not $diagramLink.Success) { throw 'README 中没有当前路线图入口，不能确定公开的图版本。' }
-$publicDiagram = $diagramLink.Groups[1].Value
+$diagramLinks = [regex]::Matches($readme, '\]\((\.archify/[^/)]+)/(bjx-(?:royale|session|jjc|key-cycle|tea|desktop)-route\.html|weekly-points\.html)\)')
+if (-not $diagramLinks.Count) { throw 'README 中没有当前路线图入口，不能确定公开的图版本。' }
+$publicDiagrams = [ordered]@{}
+foreach ($link in $diagramLinks) {
+    $publicDiagrams[$link.Groups[1].Value] = $link.Groups[2].Value
+}
 if (-not $OutputFile) { $OutputFile = Join-Path $projectRoot ('export/BJX-source-' + (Get-Date -Format 'yyyyMMdd-HHmmss') + '.zip') }
 $outputPath = [IO.Path]::GetFullPath($OutputFile)
 if (Test-Path -LiteralPath $outputPath) { throw '输出文件已存在，请换用新文件名。' }
@@ -15,17 +18,28 @@ $stage = Join-Path $outputParent ('.source-' + [guid]::NewGuid().ToString('n'))
 New-Item -ItemType Directory -Path $stage | Out-Null
 
 function Test-PublicPath([string] $Relative) {
-    if ($Relative.StartsWith('.archify/') -and -not $Relative.StartsWith($publicDiagram + '/')) { return $false }
+    if ($Relative -in @('docs/validation/weekly-quota-node-timings-20261204.md',
+                        'docs/validation/weekly-quota-node-timings-20261205.md')) { return $false }
+    if ($Relative.StartsWith('.archify/')) {
+        $diagram = '.archify/' + $Relative.Split('/')[1]
+        if (-not $publicDiagrams.Contains($diagram)) { return $false }
+    }
     if ($Relative -match '(?i)(^|/)(\.git|source-snapshot)(/|$)' -or
         $Relative -match '(?i)\.local\.' -or
         $Relative -match '\.(delivery|finalize|finalize-summary|browser-check|visual-check)\.json$') { return $false }
-    if ($Relative -in @('.gitignore', '.gitattributes', 'AGENTS.md', 'GLOSSARY.md', 'LICENSE', 'README.md', 'THIRD_PARTY_NOTICES.md', 'interface.json', 'accounts.example.csv')) { return $true }
+    if ($Relative -match '^\.archify/[^/]+/visual-check/[^/]+\.(png|jpe?g)$') {
+        return $Relative -match '\.visual-check\.\d+x\d+\.(dark|light)\.png$'
+    }
+    if ($Relative -in @('.gitignore', '.gitattributes', 'AGENTS.md', 'GLOSSARY.md', 'LICENSE', 'README.md', 'THIRD_PARTY_NOTICES.md', 'interface.json', 'accounts.example.csv', '角色记录.cmd', 'BJX设置.cmd')) { return $true }
     if ($Relative -match '^\.github/workflows/[^/]+\.yml$') { return $true }
     if ($Relative -match '^integrations/mxu/[^/]+\.(md|json|patch)$') { return $true }
+    if ($Relative -in @('integrations/mas/instance-reports.patch', 'tools/mas-instance-reports.json')) { return $true }
     if ($Relative -match '^docs/.+\.(md|json)$|^licenses/[^/]+\.txt$|^examples/[^/]+\.json$|^tools/[^/]+\.(ps1|py|cs)$') { return $true }
-    if ($Relative -match '^resource/pipeline/[^/]+\.json$|^resource/(image|model)/\.gitkeep$') { return $true }
-    if ($Relative -match '^scripts/(README\.md|imported\.json|_template/.+\.json)$|^tests/fixtures/royale/README\.md$') { return $true }
-    if ($Relative -match '^\.archify/[^/]+/(README\.md|\.gitignore|candidate\.json|validation\.json|source-snapshot\.bundle|bjx-royale-route\.html|(?:visual-check|review-2)/[^/]+\.(png|html)|visual-check/manual-review\.json)$') { return $true }
+    if ($Relative -match '^resource/pipeline/[^/]+\.json$|^resource/(image|model)/\.gitkeep$' -or $Relative -eq 'resource/image/dungeon-mounted-hud.png') { return $true }
+    if ($Relative -in @('records/index.html', 'records/style.css', 'records/app.mjs', 'records/model.mjs', 'records/bridge.mjs',
+        'records/settings.html', 'records/settings.css', 'records/settings.mjs')) { return $true }
+    if ($Relative -match '^scripts/(README\.md|imported\.json|weekly-points/(?:pack|order)\.json|_template/.+\.json)$|^tests/fixtures/royale/README\.md$') { return $true }
+    if ($Relative -match '^\.archify/[^/]+/(README\.md|\.gitignore|candidate\.json|validation\.json|manual-review\.json|source-snapshot\.bundle|weekly-points\.html|preview\.png|bjx-(?:royale|session|jjc|key-cycle|tea|desktop)-route\.html|(?:visual-check|review|review-2|manual-preview)/[^/]+\.(png|html)|visual-check/manual-review\.json)$') { return $true }
     return $false
 }
 
@@ -40,7 +54,7 @@ $secretPatterns = @(
 try {
     $files = @()
     $files += Get-ChildItem -LiteralPath $projectRoot -File -Force
-    foreach ($folder in @('docs', 'licenses', 'examples', 'tools', 'resource', 'scripts', 'tests/fixtures/royale', '.archify', '.github', 'integrations')) {
+    foreach ($folder in @('docs', 'licenses', 'examples', 'tools', 'resource', 'records', 'scripts', 'tests/fixtures/royale', '.archify', '.github', 'integrations')) {
         $path = Join-Path $projectRoot $folder
         if (Test-Path -LiteralPath $path) { $files += Get-ChildItem -LiteralPath $path -Recurse -File -Force }
     }
@@ -60,7 +74,23 @@ try {
         Copy-Item -LiteralPath $file.FullName -Destination $target
         $manifest += [ordered]@{ path=$relative; bytes=$file.Length; sha256=(Get-FileHash -LiteralPath $target -Algorithm SHA256).Hash.ToLowerInvariant() }
     }
-    foreach ($required in (@('README.md', 'LICENSE', 'THIRD_PARTY_NOTICES.md', 'interface.json', 'tools/build.ps1', 'docs/installation.md') + @(($publicDiagram + '/candidate.json'), ($publicDiagram + '/bjx-royale-route.html'), ($publicDiagram + '/validation.json')))) {
+    # Compile only the public example packs already copied into this staging directory.
+    & (Join-Path $stage 'tools/build-dungeon-catalog.ps1') -ProjectRoot $stage | Out-Null
+    $catalogPath = 'scripts/dungeon-catalog.json'
+    $catalogFile = Get-Item -LiteralPath (Join-Path $stage $catalogPath)
+    $manifest += [ordered]@{ path=$catalogPath; bytes=$catalogFile.Length; sha256=(Get-FileHash -LiteralPath $catalogFile.FullName -Algorithm SHA256).Hash.ToLowerInvariant() }
+    $requiredFiles = @('README.md', 'LICENSE', 'THIRD_PARTY_NOTICES.md', 'interface.json', 'tools/build.ps1', 'docs/installation.md',
+        '角色记录.cmd', 'tools/character-records.ps1', 'records/index.html', 'records/style.css', 'records/app.mjs', 'records/model.mjs', 'records/bridge.mjs',
+        'BJX设置.cmd', 'records/settings.html', 'records/settings.css', 'records/settings.mjs',
+        'tools/bjx-notifications.ps1', 'tools/bjx-feature-market.ps1', 'tools/build-dungeon-catalog.ps1', 'scripts/dungeon-catalog.json', 'examples/market-feature.example.json')
+    foreach ($diagram in $publicDiagrams.GetEnumerator()) {
+        $requiredFiles += @(
+            "$($diagram.Key)/candidate.json"
+            "$($diagram.Key)/$($diagram.Value)"
+            "$($diagram.Key)/validation.json"
+        )
+    }
+    foreach ($required in $requiredFiles) {
         if (-not (Test-Path -LiteralPath (Join-Path $stage $required))) { throw "源码包缺少必需文件：$required" }
     }
     [ordered]@{

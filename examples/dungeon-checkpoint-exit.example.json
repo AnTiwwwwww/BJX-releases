@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "id": "dungeon-checkpoint-exit",
+  "name": "分段退本查币",
+  "version": "1.0",
+  "author": "BJX",
+  "description": "在本内任务追踪页单独运行。一之窟宋泉6/9、阆风悬城笑妆娘3/7，或太极宫侯青3/6。核实进度及小地图，退本后打开背包读取侠行点。太极宫可在甘露殿前、甘露殿或万春殿营地退出，角色重伤时先回营地。",
+  "entry": "CheckStage",
+  "pipeline": {
+    "CheckStage": {
+      "recognition": "DirectHit", "action": "DoNothing", "timeout": 6000,
+      "next": ["AfterSongquan", "AfterXiao", "AfterHouqing"]
+    },
+    "AfterSongquan": {
+      "recognition": "OCR", "expected": "通关进度\\s*6\\s*/\\s*9", "roi": [75, 156, 260, 63],
+      "action": "DoNothing", "next": ["ExitYizhiku"]
+    },
+    "AfterXiao": {
+      "recognition": "OCR", "expected": "通关进度\\s*3\\s*/\\s*7", "roi": [75, 156, 260, 63],
+      "action": "DoNothing", "next": ["ExitLangfeng"]
+    },
+    "AfterHouqing": {
+      "recognition": "OCR", "expected": "通关进度\\s*3\\s*/\\s*6", "roi": [75, 156, 260, 63],
+      "action": "DoNothing", "next": ["ExitTaiji"]
+    },
+    "ExitYizhiku": {
+      "recognition": "DirectHit", "action": "DungeonExitQuota",
+      "encounter": { "dungeon": "一之窟", "areas": ["真如洞", "涅槃窟", "湿樂窟"], "total": 9 }
+    },
+    "ExitLangfeng": {
+      "recognition": "DirectHit", "action": "DungeonExitQuota",
+      "encounter": { "dungeon": "阆风悬城", "areas": ["九风台"], "total": 7 }
+    },
+    "ExitTaiji": {
+      "recognition": "DirectHit", "action": "DungeonExitQuota",
+      "encounter": { "dungeon": "太极宫", "areas": ["甘露殿前", "甘露殿", "万春殿"], "total": 6 }
+    }
+  }
+}

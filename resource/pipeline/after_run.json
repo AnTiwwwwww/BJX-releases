@@ -12,6 +12,7 @@
         "timeout": 10000,
         "next": [
             "结束后关闭BJX",
+            "结束后关闭无界",
             "结束后操作返回"
         ]
     },
@@ -28,5 +29,13 @@
     "结束后操作返回": {
         "recognition": "DirectHit",
         "action": "DoNothing"
+    },
+    "结束后关闭无界": {
+        "enabled": false,
+        "recognition": "DirectHit",
+        "action": "Custom",
+        "custom_action": "BJX_CLOSE_GAME",
+        "custom_action_param": { "force": false, "timeout_seconds": 15 },
+        "target": [0, 0, 1, 1]
     }
 }

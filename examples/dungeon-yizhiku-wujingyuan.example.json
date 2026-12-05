@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "id": "yizhiku-wujingyuan",
+  "name": "一之窟 · 伍靖远近身续打",
+  "version": "1.0",
+  "author": "BJX",
+  "description": "用于十人普通单人一之窟6/9。备好九位侠客，到涅槃窟伍靖远身边、下马，确认可选中首领。切无界输出心法，从任务追踪页启动。核实满员后站桩，击杀到7/9退本查币。远处骑乘接近由玩家完成。",
+  "entry": "CheckStage",
+  "pipeline": {
+    "CheckStage": {
+      "recognition": "OCR", "expected": "通关进度\\s*6\\s*/\\s*9", "roi": [75, 156, 260, 63],
+      "action": "DoNothing", "next": ["Wujingyuan"]
+    },
+    "Wujingyuan": {
+      "recognition": "DirectHit", "action": "DungeonBoss",
+      "encounter": {
+        "boss": "伍靖远", "areas": ["涅槃窟", "湿樂窟", "温樂窟", "涅樂窟"], "cleared": 6, "total": 9,
+        "approach": "in_place", "mode": "stationary"
+      },
+      "next": ["Exit"]
+    },
+    "Exit": {
+      "recognition": "DirectHit", "action": "DungeonExitQuota",
+      "encounter": { "dungeon": "一之窟", "areas": ["涅槃窟", "湿樂窟", "温樂窟", "涅樂窟"], "total": 9 }
+    }
+  }
+}

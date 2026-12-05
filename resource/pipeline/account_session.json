@@ -1,0 +1,26 @@
+{
+    "登录账号": {
+        "focus": { "Node.Action.Starting": "BJX 正在核实账号、区服与角色；验证码请手动处理" },
+        "recognition": "DirectHit",
+        "action": "Custom",
+        "custom_action": "BJX_ACCOUNT_LOGIN",
+        "custom_action_param": { "row": 1, "timeout_seconds": 180, "verification_seconds": 300 },
+        "target": [0, 0, 1, 1]
+    },
+    "切换账号": {
+        "focus": { "Node.Action.Starting": "BJX 正在切换至账号表指定行；失败会停止整次运行" },
+        "recognition": "DirectHit",
+        "action": "Custom",
+        "custom_action": "BJX_ACCOUNT_LOGIN",
+        "custom_action_param": { "row": 1, "timeout_seconds": 180, "verification_seconds": 300 },
+        "target": [0, 0, 1, 1]
+    },
+    "关闭无界": {
+        "focus": { "Node.Action.Starting": "BJX 正在关闭当前连接的无界，并等待进程退出" },
+        "recognition": "DirectHit",
+        "action": "Custom",
+        "custom_action": "BJX_CLOSE_GAME",
+        "custom_action_param": { "force": false, "timeout_seconds": 15 },
+        "target": [0, 0, 1, 1]
+    }
+}

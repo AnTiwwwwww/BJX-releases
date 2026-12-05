@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "id": "taijigong-houqing",
+  "name": "太极宫 · 侯青场内续打",
+  "version": "1.0",
+  "author": "BJX",
+  "description": "十人普通单人太极宫2/6。满员，在甘露殿前与梁天火对话开战。进方形战区中央并停步，武学助手已开启，选中正在掉血的侯青，显示任务追踪页后启动。只观察首领血量和进度，3/6后留本。",
+  "entry": "InArena",
+  "pipeline": {
+    "InArena": {
+      "recognition": "OCR", "expected": "通关进度\\s*2\\s*/\\s*6", "roi": [75, 156, 260, 63],
+      "action": "DoNothing", "next": ["ObserveHouqing"]
+    },
+    "ObserveHouqing": {
+      "recognition": "DirectHit", "action": "DungeonVictory",
+      "encounter": { "boss": "侯青", "areas": ["甘露殿前"], "cleared": 2, "total": 6 },
+      "next": ["AfterHouqing"]
+    },
+    "AfterHouqing": {
+      "recognition": "OCR", "expected": "通关进度\\s*3\\s*/\\s*6", "roi": [75, 156, 260, 63],
+      "action": "DoNothing",
+      "focus": { "Node.Action.Succeeded": "已确认侯青掉血和太极宫3/6。本包在此结束。可从甘露殿前、甘露殿或万春殿营地运行「分段退本查币」。" }
+    }
+  }
+}

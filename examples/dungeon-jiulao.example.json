@@ -1,0 +1,170 @@
+{
+  "schema_version": 1,
+  "id": "jiulao-solo",
+  "name": "九老洞 · 魏华",
+  "version": "1.1",
+  "author": "BJX",
+  "description": "从户外或后天八象0/6开始，切无界输出心法、左上头像。核队后原生寻路至碎石记号，打开副本地图点1-魏华的自动寻路。停在碎石时再点一次任务寻路。到暗道密室核对实名并跟随至近身，有沐近身站桩、无沐近身站背打魏华，1/6后退出查币。",
+  "entry": "Enter",
+  "pipeline": {
+    "Enter": {
+      "recognition": "DirectHit",
+      "action": "DungeonEnter",
+      "encounter": {"dungeon": "九老洞", "areas": ["后天八象", "暗道密室"], "total": 6},
+      "next": ["BeforeWei", "AfterWei"]
+    },
+    "BeforeWei": {
+      "recognition": "OCR",
+      "expected": "通关进度\\s*0\\s*/\\s*6",
+      "roi": [75, 156, 260, 63],
+      "action": "DoNothing",
+      "next": ["WeiArea", "PathToRubble"]
+    },
+    "PathToRubble": {
+      "recognition": "DirectHit",
+      "action": "DungeonPath",
+      "encounter": {"areas": ["后天八象", "暗道密室"], "cleared": 0, "total": 6, "prepare_party": true},
+      "next": ["WeiWait"]
+    },
+    "WeiWait": {
+      "recognition": "DirectHit",
+      "action": "DoNothing",
+      "post_delay": 60000,
+      "next": ["WeiArea", "WeiOpen"]
+    },
+    "WeiOpen": {
+      "recognition": "OCR",
+      "expected": "通关进度\\s*0\\s*/\\s*6",
+      "roi": [75, 156, 260, 63],
+      "action": "Click",
+      "target": [1768, 90, 24, 24],
+      "next": ["WeiMarker"]
+    },
+    "WeiMarker": {
+      "recognition": "OCR",
+      "expected": "^九老洞$",
+      "roi": [16, 32, 222, 320],
+      "action": "Click",
+      "target": [780, 703, 16, 16],
+      "next": ["WeiChoiceList", "WeiName"]
+    },
+    "WeiChoiceList": {
+      "recognition": "OCR",
+      "expected": "^上次重伤地点$",
+      "roi": [900, 755, 320, 70],
+      "action": "DoNothing",
+      "next": ["WeiChoiceBoss"]
+    },
+    "WeiChoiceBoss": {
+      "recognition": "OCR",
+      "expected": "^1\\s*[-－]\\s*魏华$",
+      "roi": [900, 680, 205, 65],
+      "action": "Click",
+      "next": ["WeiName"]
+    },
+    "WeiName": {
+      "recognition": "OCR",
+      "expected": "1\\s*[-－]\\s*魏华",
+      "roi": [900, 606, 205, 94],
+      "action": "DoNothing",
+      "next": ["WeiRoute"]
+    },
+    "WeiRoute": {
+      "recognition": "OCR",
+      "expected": "^自动寻路$",
+      "roi": [1080, 695, 225, 95],
+      "action": "Click",
+      "next": ["WeiWaitArea"]
+    },
+    "WeiWaitArea": {
+      "recognition": "DirectHit",
+      "action": "DoNothing",
+      "post_delay": 25000,
+      "timeout": 180000,
+      "next": ["WeiArea", "WeiResumePath"]
+    },
+    "WeiArea": {
+      "recognition": "OCR",
+      "expected": "^暗道密室$",
+      "roi": [1700, 145, 170, 55],
+      "action": "DoNothing",
+      "timeout": 180000,
+      "next": ["WeiSelected", "WeiSplitName", "Wei"]
+    },
+    "WeiSelected": {
+      "recognition": "OCR",
+      "expected": "^魏华\\s*(?:[0-9]|[12][0-9]|30)\\s*尺$",
+      "roi": [675, 2, 415, 49],
+      "action": "Click",
+      "target": [870, 48, 22, 16],
+      "next": ["WeiMenu"]
+    },
+    "WeiSplitName": {
+      "recognition": "OCR",
+      "expected": "^魏华$",
+      "roi": [675, 2, 415, 49],
+      "action": "DoNothing",
+      "next": ["WeiSplitDistance", "Wei"]
+    },
+    "WeiSplitDistance": {
+      "recognition": "OCR",
+      "expected": "^(?:[0-9]|[12][0-9]|30)\\s*尺$",
+      "roi": [675, 2, 415, 49],
+      "action": "Click",
+      "target": [870, 48, 22, 16],
+      "next": ["WeiMenu"]
+    },
+    "WeiMenu": {
+      "recognition": "OCR",
+      "expected": "^魏华$",
+      "roi": [705, 130, 340, 75],
+      "action": "DoNothing",
+      "next": ["WeiFollow"]
+    },
+    "WeiFollow": {
+      "recognition": "OCR",
+      "expected": "^跟随$",
+      "roi": [611, 197, 241, 80],
+      "action": "Click",
+      "next": ["Wei"]
+    },
+    "Wei": {
+      "recognition": "DirectHit",
+      "action": "DungeonBoss",
+      "encounter": {"boss": "魏华", "areas": ["暗道密室"], "cleared": 0, "total": 6, "approach": "in_place", "mode": "stationary", "mode_without_mu": "rear", "prepare_party": true, "travel_seconds": 180},
+      "next": ["AfterWei"]
+    },
+    "WeiResumePath": {
+      "recognition": "DirectHit",
+      "action": "DungeonPath",
+      "encounter": {
+        "areas": [
+          "后天八象",
+          "九老洞",
+          "暗道密室"
+        ],
+        "cleared": 0,
+        "total": 6
+      },
+      "next": ["WeiResumeWait"]
+    },
+    "WeiResumeWait": {
+      "recognition": "DirectHit",
+      "action": "DoNothing",
+      "timeout": 180000,
+      "next": ["WeiArea"]
+    },
+    "AfterWei": {
+      "recognition": "OCR",
+      "expected": "通关进度\\s*1\\s*/\\s*6",
+      "roi": [75, 156, 260, 63],
+      "action": "DoNothing",
+      "next": ["Exit"]
+    },
+    "Exit": {
+      "recognition": "DirectHit",
+      "action": "DungeonExitQuota",
+      "encounter": {"dungeon": "九老洞", "areas": ["暗道密室"], "total": 6}
+    }
+  }
+}

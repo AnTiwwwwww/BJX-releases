@@ -83,7 +83,7 @@
             "{ENTRY}",
             "skip"
         ],
-        "timeout": 800,
+        "timeout": 12000,
         "next": [
             "本项失败"
         ]

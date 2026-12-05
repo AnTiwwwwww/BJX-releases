@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "id": "baidi-luofen-observe",
+  "name": "白帝江关 · 罗芬开战后续打",
+  "version": "1.0",
+  "author": "BJX",
+  "description": "十人普通白帝江关首关。先召满九位侠客，去马岭找水婳对话选「好。」。车队抵达后选中罗芬，跟随至近身，确认十人并点击侠客「开战」。角色使用无界输出心法，头像在左上方，助手已开，任务页显示0/8。此时启动，保持站桩，观察罗芬受伤直到1/8，自动退本并查侠行点。胡汤在场外。",
+  "entry": "InFight",
+  "pipeline": {
+    "InFight": {
+      "recognition": "OCR", "expected": "通关进度\\s*0\\s*/\\s*8", "roi": [75, 156, 260, 63],
+      "action": "DoNothing", "next": ["Resume"]
+    },
+    "Resume": {
+      "recognition": "DirectHit", "action": "DungeonEnter",
+      "encounter": { "dungeon": "白帝江关", "areas": ["马岭"], "total": 8 },
+      "next": ["Observe"]
+    },
+    "Observe": {
+      "recognition": "DirectHit", "action": "DungeonVictory",
+      "encounter": { "boss": "罗芬", "areas": ["马岭"], "cleared": 0, "total": 8, "combat_seconds": 900 },
+      "next": ["Cleared"]
+    },
+    "Cleared": {
+      "recognition": "OCR", "expected": "通关进度\\s*1\\s*/\\s*8", "roi": [75, 156, 260, 63],
+      "action": "DoNothing", "next": ["Exit"]
+    },
+    "Exit": {
+      "recognition": "DirectHit", "action": "DungeonExitQuota",
+      "encounter": { "dungeon": "白帝江关", "areas": ["马岭"], "total": 8 }
+    }
+  }
+}

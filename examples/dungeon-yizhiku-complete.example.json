@@ -1,0 +1,602 @@
+{
+  "schema_version": 1,
+  "id": "yizhiku-complete",
+  "name": "一之窟 · 六首领完整挑战",
+  "version": "1.4",
+  "author": "BJX",
+  "description": "十人普通一之窟按 X/9 续打六名首领，允许周额度为零继续。转场骑乘点头像下寻路，确认首领后下马。苏什空档跟随、规避优先，芭德由坦克先开。同进度重伤可回营重试两次。9/9 核实末箱、掉落汇总和退本查额。",
+  "entry": "Enter",
+  "pipeline": {
+    "Enter": {
+      "recognition": "DirectHit",
+      "action": "DungeonEnter",
+      "encounter": {
+        "dungeon": "一之窟",
+        "areas": [
+          "一之窟",
+          "梭梭林营地",
+          "宝光岩",
+          "行苦窟",
+          "无常窟",
+          "真如洞",
+          "涅槃窟",
+          "湿樂窟",
+          "温樂窟",
+          "涅樂窟",
+          "七宝台",
+          "故城楼"
+        ],
+        "total": 9,
+        "allow_zero_weekly": true,
+        "death_retries": 2,
+        "route_origin": "梭梭林营地"
+      },
+      "next": [
+        "Resume"
+      ]
+    },
+    "Resume": {
+      "recognition": "DirectHit",
+      "action": "DoNothing",
+      "timeout": 10000,
+      "next": [
+        "StartFirst",
+        "FirstStory",
+        "BeforeGate",
+        "AtGate",
+        "BeforeVault",
+        "AtVault",
+        "AfterSongquan",
+        "BeforeSushi",
+        "BeforeBade",
+        "AllCleared",
+        "AlreadyCleared"
+      ]
+    },
+    "StartFirst": {
+      "recognition": "OCR",
+      "expected": "通关进度\\s*0\\s*/\\s*9",
+      "roi": [
+        75,
+        156,
+        260,
+        63
+      ],
+      "action": "DoNothing",
+      "next": [
+        "FirstPath"
+      ]
+    },
+    "FirstPath": {
+      "recognition": "DirectHit",
+      "action": "DungeonPath",
+      "encounter": {
+        "areas": [
+          "梭梭林营地",
+          "一之窟",
+          "宝光岩",
+          "行苦窟"
+        ],
+        "cleared": 0,
+        "total": 9,
+        "prepare_party": true,
+        "near_next": "Luoyaoyang",
+        "ride_path": true,
+        "travel_seconds": 240
+      },
+      "next": [
+        "WaitAtLift"
+      ]
+    },
+    "WaitAtLift": {
+      "recognition": "DirectHit",
+      "action": "DoNothing",
+      "next": [
+        "OpenMap"
+      ]
+    },
+    "OpenMap": {
+      "recognition": "OCR",
+      "expected": "通关进度\\s*0\\s*/\\s*9",
+      "roi": [
+        75,
+        156,
+        260,
+        63
+      ],
+      "action": "Click",
+      "target": [
+        1768,
+        90,
+        24,
+        24
+      ],
+      "next": [
+        "FirstMapMarker"
+      ]
+    },
+    "FirstMapMarker": {
+      "recognition": "OCR",
+      "expected": "常用神行地图",
+      "roi": [
+        1540,
+        83,
+        375,
+        108
+      ],
+      "action": "Click",
+      "target": [
+        1117,
+        593,
+        16,
+        16
+      ],
+      "next": [
+        "CheckLuoyaoyang",
+        "CheckLuoyaoyangRight"
+      ]
+    },
+    "CheckLuoyaoyang": {
+      "recognition": "OCR",
+      "expected": "^1\\s*[-－]\\s*骆耀阳$",
+      "roi": [
+        615,
+        510,
+        450,
+        103
+      ],
+      "action": "DoNothing",
+      "next": [
+        "RouteToLuoyaoyang",
+        "ContinueLuoyaoyangRoute"
+      ]
+    },
+    "RouteToLuoyaoyang": {
+      "recognition": "OCR",
+      "expected": "^自动寻路$",
+      "roi": [
+        831,
+        600,
+        216,
+        95
+      ],
+      "action": "Click",
+      "next": [
+        "Luoyaoyang"
+      ]
+    },
+    "ContinueLuoyaoyangRoute": {
+      "recognition": "OCR",
+      "expected": "^取消寻路$",
+      "roi": [
+        831,
+        600,
+        216,
+        95
+      ],
+      "action": "Click",
+      "target": [
+        1843,
+        38,
+        7,
+        7
+      ],
+      "next": [
+        "Luoyaoyang"
+      ]
+    },
+    "CheckLuoyaoyangRight": {
+      "recognition": "OCR",
+      "expected": "^1\\s*[-－]\\s*骆耀阳$",
+      "roi": [
+        1185,
+        510,
+        450,
+        103
+      ],
+      "action": "DoNothing",
+      "next": [
+        "RouteToLuoyaoyangRight",
+        "ContinueLuoyaoyangRouteRight"
+      ]
+    },
+    "RouteToLuoyaoyangRight": {
+      "recognition": "OCR",
+      "expected": "^自动寻路$",
+      "roi": [
+        1401,
+        600,
+        216,
+        95
+      ],
+      "action": "Click",
+      "next": [
+        "Luoyaoyang"
+      ]
+    },
+    "ContinueLuoyaoyangRouteRight": {
+      "recognition": "OCR",
+      "expected": "^取消寻路$",
+      "roi": [
+        1401,
+        600,
+        216,
+        95
+      ],
+      "action": "Click",
+      "target": [
+        1843,
+        38,
+        7,
+        7
+      ],
+      "next": [
+        "Luoyaoyang"
+      ]
+    },
+    "Luoyaoyang": {
+      "recognition": "DirectHit",
+      "action": "DungeonBoss",
+      "encounter": {
+        "boss": "骆耀阳",
+        "areas": [
+          "行苦窟"
+        ],
+        "cleared": 0,
+        "total": 9,
+        "approach": "in_place",
+        "mode": "stationary",
+        "travel_seconds": 180
+      },
+      "next": [
+        "FirstStory",
+        "BeforeGate"
+      ]
+    },
+    "FirstStory": {
+      "recognition": "OCR",
+      "expected": "通关进度\\s*1\\s*/\\s*9",
+      "roi": [
+        75,
+        156,
+        260,
+        63
+      ],
+      "action": "DoNothing",
+      "timeout": 180000,
+      "next": [
+        "BeforeGate"
+      ]
+    },
+    "BeforeGate": {
+      "recognition": "OCR",
+      "expected": "通关进度\\s*2\\s*/\\s*9",
+      "roi": [
+        75,
+        156,
+        260,
+        63
+      ],
+      "action": "DoNothing",
+      "next": [
+        "GoToGate"
+      ]
+    },
+    "GoToGate": {
+      "recognition": "DirectHit",
+      "action": "DungeonPath",
+      "encounter": {
+        "areas": [
+          "行苦窟",
+          "无常窟"
+        ],
+        "cleared": 2,
+        "total": 9,
+        "prepare_party": true,
+        "ride_path": true
+      },
+      "next": [
+        "WaitForGate"
+      ]
+    },
+    "WaitForGate": {
+      "recognition": "DirectHit",
+      "action": "DoNothing",
+      "timeout": 180000,
+      "next": [
+        "AtGate"
+      ]
+    },
+    "AtGate": {
+      "recognition": "OCR",
+      "expected": "通关进度\\s*3\\s*/\\s*9",
+      "roi": [
+        75,
+        156,
+        260,
+        63
+      ],
+      "action": "DoNothing",
+      "next": [
+        "Weirousi"
+      ]
+    },
+    "Weirousi": {
+      "recognition": "DirectHit",
+      "action": "DungeonBoss",
+      "encounter": {
+        "boss": "韦柔丝",
+        "areas": [
+          "一之窟",
+          "行苦窟",
+          "无常窟"
+        ],
+        "cleared": 3,
+        "total": 9,
+        "mode": "orbit",
+        "orbit_start": "on_engage",
+        "stop_key": "W",
+        "prepare_party": true,
+        "travel_seconds": 480,
+        "ride_path": true
+      },
+      "next": [
+        "BeforeVault"
+      ]
+    },
+    "BeforeVault": {
+      "recognition": "OCR",
+      "expected": "通关进度\\s*4\\s*/\\s*9",
+      "roi": [
+        75,
+        156,
+        260,
+        63
+      ],
+      "action": "DoNothing",
+      "next": [
+        "GoToVault"
+      ]
+    },
+    "GoToVault": {
+      "recognition": "DirectHit",
+      "action": "DungeonPath",
+      "encounter": {
+        "areas": [
+          "无常窟",
+          "涅槃窟",
+          "湿樂窟"
+        ],
+        "cleared": 4,
+        "total": 9,
+        "prepare_party": true,
+        "ride_path": true
+      },
+      "next": [
+        "WaitForVault"
+      ]
+    },
+    "WaitForVault": {
+      "recognition": "DirectHit",
+      "action": "DoNothing",
+      "timeout": 180000,
+      "next": [
+        "AtVault"
+      ]
+    },
+    "AtVault": {
+      "recognition": "OCR",
+      "expected": "通关进度\\s*5\\s*/\\s*9",
+      "roi": [
+        75,
+        156,
+        260,
+        63
+      ],
+      "action": "DoNothing",
+      "next": [
+        "Songquan"
+      ]
+    },
+    "Songquan": {
+      "recognition": "DirectHit",
+      "action": "DungeonBoss",
+      "encounter": {
+        "boss": "宋泉",
+        "areas": [
+          "涅槃窟",
+          "湿樂窟",
+          "真如洞"
+        ],
+        "cleared": 5,
+        "total": 9,
+        "mode": "orbit",
+        "orbit_start": "on_engage",
+        "stop_key": "W",
+        "prepare_party": true,
+        "travel_seconds": 480,
+        "ride_path": true
+      },
+      "next": [
+        "AfterSongquan"
+      ]
+    },
+    "AfterSongquan": {
+      "recognition": "OCR",
+      "expected": "通关进度\\s*6\\s*/\\s*9",
+      "roi": [
+        75,
+        156,
+        260,
+        63
+      ],
+      "action": "DoNothing",
+      "next": [
+        "Wujingyuan"
+      ]
+    },
+    "Wujingyuan": {
+      "recognition": "DirectHit",
+      "action": "DungeonBoss",
+      "encounter": {
+        "boss": "伍靖远",
+        "areas": [
+          "涅槃窟",
+          "湿樂窟",
+          "温樂窟",
+          "涅樂窟"
+        ],
+        "cleared": 6,
+        "total": 9,
+        "approach": "mounted_next",
+        "mode": "stationary",
+        "ride_from": "真如洞",
+        "travel_seconds": 480,
+        "prepare_party": true
+      },
+      "next": [
+        "BeforeSushi"
+      ]
+    },
+    "BeforeSushi": {
+      "recognition": "OCR",
+      "expected": "通关进度\\s*7\\s*/\\s*9",
+      "roi": [
+        113,
+        165,
+        161,
+        46
+      ],
+      "action": "DoNothing",
+      "next": [
+        "Sushi"
+      ]
+    },
+    "Sushi": {
+      "recognition": "DirectHit",
+      "action": "DungeonBoss",
+      "encounter": {
+        "boss": "苏什",
+        "areas": [
+          "一之窟",
+          "宝光岩",
+          "行苦窟",
+          "无常窟",
+          "真如洞",
+          "涅槃窟",
+          "湿樂窟",
+          "温樂窟",
+          "涅樂窟",
+          "七宝台",
+          "故城楼"
+        ],
+        "cleared": 7,
+        "total": 9,
+        "approach": "next",
+        "mode": "stationary",
+        "prepare_party": true,
+        "travel_seconds": 480,
+        "ride_path": true
+      },
+      "next": [
+        "BeforeBade"
+      ]
+    },
+    "BeforeBade": {
+      "recognition": "OCR",
+      "expected": "通关进度\\s*8\\s*/\\s*9",
+      "roi": [
+        75,
+        156,
+        260,
+        63
+      ],
+      "action": "DoNothing",
+      "next": [
+        "Bade"
+      ]
+    },
+    "Bade": {
+      "recognition": "DirectHit",
+      "action": "DungeonBoss",
+      "encounter": {
+        "boss": "芭德",
+        "areas": [
+          "一之窟",
+          "宝光岩",
+          "行苦窟",
+          "无常窟",
+          "真如洞",
+          "涅槃窟",
+          "湿樂窟",
+          "温樂窟",
+          "涅樂窟",
+          "七宝台",
+          "故城楼"
+        ],
+        "cleared": 8,
+        "total": 9,
+        "approach": "follow_next",
+        "retry_travel_death": true,
+        "mode": "stationary",
+        "prepare_party": true,
+        "travel_seconds": 480,
+        "ride_path": true
+      },
+      "next": [
+        "AllCleared",
+        "AlreadyCleared"
+      ]
+    },
+    "AllCleared": {
+      "recognition": "OCR",
+      "expected": "通关进度\\s*9\\s*/\\s*9",
+      "roi": [
+        75,
+        156,
+        260,
+        63
+      ],
+      "action": "DoNothing",
+      "next": [
+        "Exit"
+      ]
+    },
+    "Exit": {
+      "recognition": "DirectHit",
+      "action": "DungeonExitQuota",
+      "encounter": {
+        "dungeon": "一之窟",
+        "areas": [
+          "一之窟",
+          "梭梭林营地",
+          "宝光岩",
+          "行苦窟",
+          "无常窟",
+          "真如洞",
+          "涅槃窟",
+          "湿樂窟",
+          "温樂窟",
+          "涅樂窟",
+          "七宝台",
+          "故城楼"
+        ],
+        "total": 9
+      }
+    },
+    "AlreadyCleared": {
+      "recognition": "OCR",
+      "expected": "通关进度\\s*9\\s*/\\s*9",
+      "roi": [
+        91,
+        170,
+        185,
+        39
+      ],
+      "action": "DoNothing",
+      "next": [
+        "Exit"
+      ]
+    }
+  }
+}

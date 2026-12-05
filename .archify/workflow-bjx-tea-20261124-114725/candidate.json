@@ -1,0 +1,601 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "BJX 领茶饼与侠客饮茶",
+    "locale": "zh-CN",
+    "quality_profile": "showcase",
+    "output": ".archify/workflow-bjx-tea-20261124-114725/bjx-tea-route.html",
+    "repository": {
+      "url": "https://github.com/AnTiwwwwww/BJX.git",
+      "revision": "96da4d66607841d92a579e0b6d1ed71415244eea",
+      "link_mode": "local-only"
+    }
+  },
+  "lanes": [
+    {
+      "id": "start",
+      "label": "入口与领取"
+    },
+    {
+      "id": "roster",
+      "label": "识别和选择侠客"
+    },
+    {
+      "id": "drink",
+      "label": "寻访与翻阅"
+    },
+    {
+      "id": "finish",
+      "label": "结束和恢复",
+      "variant": "exception"
+    }
+  ],
+  "mainPath": [
+    "start",
+    "open",
+    "claim",
+    "scan",
+    "choose",
+    "visit",
+    "read",
+    "result",
+    "returned"
+  ],
+  "nodes": [
+    {
+      "id": "start",
+      "lane": "start",
+      "col": 0,
+      "type": "frontend",
+      "label": "添加喝茶饼任务",
+      "sublabel": "默认不勾选，领取和饮茶可分开",
+      "width": 161,
+      "sources": [
+        {
+          "path": "interface.json",
+          "line": 120,
+          "end_line": 129
+        },
+        {
+          "path": "interface.json",
+          "line": 562,
+          "end_line": 619
+        },
+        {
+          "path": "resource/pipeline/tea.json",
+          "line": 1,
+          "end_line": 14
+        }
+      ]
+    },
+    {
+      "id": "open",
+      "lane": "start",
+      "col": 1,
+      "type": "security",
+      "label": "打开红尘侠影",
+      "sublabel": "核对窗口后从菜单进入",
+      "width": 161,
+      "sources": [
+        {
+          "path": "resource/pipeline/tea.json",
+          "line": 1,
+          "end_line": 38
+        },
+        {
+          "path": "tools/bjx-tea.cs",
+          "line": 206,
+          "end_line": 219
+        }
+      ]
+    },
+    {
+      "id": "claim",
+      "lane": "start",
+      "col": 2,
+      "type": "backend",
+      "label": "核对每日茶饼",
+      "sublabel": "勾选才领取，已领即结束检查",
+      "width": 161,
+      "sources": [
+        {
+          "path": "resource/pipeline/tea.json",
+          "line": 39,
+          "end_line": 64
+        },
+        {
+          "path": "tools/bjx-tea.cs",
+          "line": 221,
+          "end_line": 239
+        }
+      ]
+    },
+    {
+      "id": "scan",
+      "lane": "roster",
+      "col": 2,
+      "type": "backend",
+      "label": "扫描筛选名单",
+      "sublabel": "分别扫描活动和喝茶结交",
+      "width": 161,
+      "sources": [
+        {
+          "path": "tools/bjx-tea.cs",
+          "line": 241,
+          "end_line": 257
+        },
+        {
+          "path": "tools/bjx-tea.cs",
+          "line": 289,
+          "end_line": 347
+        },
+        {
+          "path": "tools/bjx-login-maa.cs",
+          "line": 129,
+          "end_line": 139
+        }
+      ]
+    },
+    {
+      "id": "choose",
+      "lane": "roster",
+      "col": 3,
+      "type": "backend",
+      "label": "选择可饮茶侠客",
+      "sublabel": "排除活动和已获得侠客",
+      "width": 161,
+      "sources": [
+        {
+          "path": "tools/bjx-tea.cs",
+          "line": 246,
+          "end_line": 283
+        },
+        {
+          "path": "tools/bjx-tea.cs",
+          "line": 127,
+          "end_line": 150
+        }
+      ]
+    },
+    {
+      "id": "list-only",
+      "lane": "roster",
+      "col": 4,
+      "type": "backend",
+      "label": "回到主界面",
+      "sublabel": "只看名单或没有可选侠客",
+      "width": 161,
+      "sources": [
+        {
+          "path": "resource/pipeline/tea.json",
+          "line": 90,
+          "end_line": 125
+        },
+        {
+          "path": "tools/bjx-tea.cs",
+          "line": 253,
+          "end_line": 268
+        },
+        {
+          "path": "tools/bjx-tea.cs",
+          "line": 466,
+          "end_line": 484
+        }
+      ]
+    },
+    {
+      "id": "visit",
+      "lane": "drink",
+      "col": 3,
+      "type": "backend",
+      "label": "重新核对寻访目标",
+      "sublabel": "详情和寻访页面都核对姓名",
+      "width": 161,
+      "sources": [
+        {
+          "path": "tools/bjx-tea.cs",
+          "line": 269,
+          "end_line": 286
+        },
+        {
+          "path": "tools/bjx-tea.cs",
+          "line": 100,
+          "end_line": 109
+        },
+        {
+          "path": "tools/bjx-tea.cs",
+          "line": 356,
+          "end_line": 373,
+          "label": "两个连续画面核对侠客和免费余额，正余额要求按钮可用"
+        }
+      ]
+    },
+    {
+      "id": "read",
+      "lane": "drink",
+      "col": 4,
+      "type": "backend",
+      "label": "翻阅一次",
+      "sublabel": "两帧余额一致，按钮可用",
+      "width": 161,
+      "sources": [
+        {
+          "path": "tools/bjx-tea.cs",
+          "line": 356,
+          "end_line": 373,
+          "label": "两个连续画面核对侠客和免费余额，正余额要求按钮可用"
+        },
+        {
+          "path": "tools/bjx-login-maa.cs",
+          "line": 140,
+          "end_line": 156,
+          "label": "蓝色与紫色茶饼分区读取"
+        },
+        {
+          "path": "tools/bjx-tea.cs",
+          "line": 401,
+          "end_line": 449,
+          "label": "一次翻阅、严格重试、扣减确认和结识后换人"
+        }
+      ]
+    },
+    {
+      "id": "result",
+      "lane": "drink",
+      "col": 5,
+      "type": "backend",
+      "label": "确认结果和余额",
+      "sublabel": "1.2秒后开始确认，最多12秒",
+      "width": 161,
+      "sources": [
+        {
+          "path": "tools/bjx-tea.cs",
+          "line": 374,
+          "end_line": 400,
+          "label": "等待结果或免费余额减少一枚，记录是否满足重试条件"
+        },
+        {
+          "path": "tools/bjx-tea.cs",
+          "line": 401,
+          "end_line": 449,
+          "label": "一次翻阅、严格重试、扣减确认和结识后换人"
+        },
+        {
+          "path": "tools/bjx-tea.cs",
+          "line": 450,
+          "end_line": 465,
+          "label": "结果弹窗最多尝试关闭三次"
+        }
+      ]
+    },
+    {
+      "id": "returned",
+      "lane": "finish",
+      "col": 5,
+      "type": "backend",
+      "label": "返回主界面",
+      "sublabel": "余额归零或任务结束",
+      "width": 161,
+      "sources": [
+        {
+          "path": "tools/bjx-tea.cs",
+          "line": 466,
+          "end_line": 484,
+          "label": "按识别结果逐层关闭并确认主界面"
+        },
+        {
+          "path": "tools/bjx-tea.cs",
+          "line": 401,
+          "end_line": 449,
+          "label": "一次翻阅、严格重试、扣减确认和结识后换人"
+        }
+      ]
+    },
+    {
+      "id": "recover",
+      "lane": "finish",
+      "col": 2,
+      "type": "security",
+      "label": "截图并报告失败",
+      "sublabel": "尝试回主界面；失败则停止",
+      "width": 161,
+      "sources": [
+        {
+          "path": "resource/pipeline/tea.json",
+          "line": 139,
+          "end_line": 163,
+          "label": "截图并进入失败恢复分支"
+        },
+        {
+          "path": "tools/bjx-tea.cs",
+          "line": 32,
+          "end_line": 49,
+          "label": "恢复成功后仍报告茶饼任务失败"
+        },
+        {
+          "path": "tools/bjx-tea.cs",
+          "line": 466,
+          "end_line": 484,
+          "label": "按识别结果逐层关闭并确认主界面"
+        }
+      ]
+    },
+    {
+      "id": "claim-only",
+      "lane": "start",
+      "col": 3,
+      "width": 161,
+      "type": "backend",
+      "label": "领取后返回",
+      "sublabel": "只勾选领取时结束",
+      "sources": [
+        {
+          "path": "tools/bjx-tea.cs",
+          "line": 466,
+          "end_line": 484,
+          "label": "按识别结果逐层关闭并确认主界面"
+        },
+        {
+          "path": "resource/pipeline/tea.json",
+          "line": 39,
+          "end_line": 64
+        }
+      ]
+    },
+    {
+      "id": "retry",
+      "lane": "drink",
+      "col": 5,
+      "yOffset": -95,
+      "width": 161,
+      "type": "messagebus",
+      "label": "状态未变：重试一次",
+      "sublabel": "紫饼为0、末两帧按钮可用",
+      "sources": [
+        {
+          "path": "tools/bjx-tea.cs",
+          "line": 374,
+          "end_line": 400,
+          "label": "等待结果或免费余额减少一枚，记录是否满足重试条件"
+        },
+        {
+          "path": "tools/bjx-tea.cs",
+          "line": 401,
+          "end_line": 449,
+          "label": "一次翻阅、严格重试、扣减确认和结识后换人"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "id": "options-open",
+      "from": "start",
+      "to": "open",
+      "variant": "default"
+    },
+    {
+      "id": "open-claim",
+      "from": "open",
+      "to": "claim",
+      "variant": "default"
+    },
+    {
+      "id": "after-claim",
+      "from": "claim",
+      "to": "scan",
+      "variant": "default",
+      "label": "饮茶／名单"
+    },
+    {
+      "id": "verified-list",
+      "from": "scan",
+      "to": "choose",
+      "variant": "default"
+    },
+    {
+      "id": "just-list",
+      "from": "choose",
+      "to": "list-only",
+      "variant": "dashed",
+      "role": "branch"
+    },
+    {
+      "id": "chosen",
+      "from": "choose",
+      "to": "visit",
+      "variant": "default"
+    },
+    {
+      "id": "unlocked",
+      "from": "visit",
+      "to": "read",
+      "variant": "default"
+    },
+    {
+      "id": "observation",
+      "from": "read",
+      "to": "result",
+      "variant": "default"
+    },
+    {
+      "id": "has-stock",
+      "from": "result",
+      "to": "read",
+      "variant": "dashed",
+      "label": "仍可翻阅",
+      "role": "return",
+      "fromSide": "bottom",
+      "toSide": "bottom",
+      "route": "bottom-channel"
+    },
+    {
+      "id": "done",
+      "from": "result",
+      "to": "returned",
+      "variant": "default",
+      "fromSide": "right",
+      "toSide": "right",
+      "route": "outside-right"
+    },
+    {
+      "id": "scan-error",
+      "from": "scan",
+      "to": "recover",
+      "variant": "security",
+      "label": "识别失败",
+      "role": "error"
+    },
+    {
+      "id": "claim-done",
+      "from": "claim",
+      "to": "claim-only",
+      "variant": "dashed",
+      "role": "branch"
+    },
+    {
+      "id": "open-error",
+      "from": "open",
+      "to": "recover",
+      "variant": "security",
+      "role": "error",
+      "fromSide": "bottom",
+      "toSide": "left"
+    },
+    {
+      "id": "claim-error",
+      "from": "claim",
+      "to": "recover",
+      "variant": "security",
+      "role": "error"
+    },
+    {
+      "id": "missed-read",
+      "from": "result",
+      "to": "retry",
+      "variant": "default",
+      "role": "branch",
+      "fromSide": "top",
+      "toSide": "bottom"
+    },
+    {
+      "id": "retry-read",
+      "from": "retry",
+      "to": "read",
+      "variant": "dashed",
+      "role": "return",
+      "fromSide": "left",
+      "toSide": "top"
+    },
+    {
+      "id": "unverified-read",
+      "from": "result",
+      "to": "recover",
+      "variant": "security",
+      "role": "error"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "任务选项和排序",
+      "items": [
+        "领取、饮茶和仅识别名单可分别勾选。填写名字时按输入顺序选择，留空从右侧优先。",
+        "详情与寻访都核对姓名。名单中的活动、已获得和身份不明的侠客不翻阅。",
+        "结识后如果还有免费茶饼，按优先顺序检查下一位。免费余额为0则返回主界面。"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "等待、重试和停止",
+      "items": [
+        "普通识别每阶段最多7秒，名单单向最多滑动12次。结果出现后可尝试关闭3次，再核对免费余额。",
+        "连续两帧确认同一侠客、喝茶次数与免费余额，并确认开始翻阅按钮可用。发送点击1.2秒后开始等待结果。",
+        "12秒内始终确认侠客、次数和免费余额未变，紫色余额一直为0，且最后两帧按钮可用时，仅重试一次。一次任务最多发送120次翻阅点击。",
+        "遇登录验证则停止。回城复活按入口允许次数处理。打开、领取、扫描或翻阅失败时截图并尝试返回主界面，同时报告本项失败；回不去时停止队列。"
+      ]
+    }
+  ],
+  "semanticChecks": {
+    "allowedRoots": [
+      "start"
+    ],
+    "allowedTerminals": [
+      "list-only",
+      "claim-only",
+      "returned",
+      "recover"
+    ],
+    "requiredEdges": [
+      {
+        "from": "start",
+        "to": "open"
+      },
+      {
+        "from": "open",
+        "to": "claim"
+      },
+      {
+        "from": "claim",
+        "to": "scan"
+      },
+      {
+        "from": "scan",
+        "to": "choose"
+      },
+      {
+        "from": "choose",
+        "to": "list-only"
+      },
+      {
+        "from": "choose",
+        "to": "visit"
+      },
+      {
+        "from": "visit",
+        "to": "read"
+      },
+      {
+        "from": "read",
+        "to": "result"
+      },
+      {
+        "from": "result",
+        "to": "read"
+      },
+      {
+        "from": "result",
+        "to": "returned"
+      },
+      {
+        "from": "scan",
+        "to": "recover"
+      },
+      {
+        "from": "claim",
+        "to": "claim-only"
+      },
+      {
+        "from": "open",
+        "to": "recover"
+      },
+      {
+        "from": "claim",
+        "to": "recover"
+      },
+      {
+        "from": "result",
+        "to": "retry"
+      },
+      {
+        "from": "retry",
+        "to": "read"
+      },
+      {
+        "from": "result",
+        "to": "recover"
+      }
+    ]
+  }
+}

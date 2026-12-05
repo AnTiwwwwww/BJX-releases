@@ -1,0 +1,761 @@
+{
+  "schema_version": 1,
+  "kind": "redacted-validation-summary",
+  "description": "从原始回执提取的公开摘要，省略本机路径及命令行；不替代原始 Archify 回执。",
+  "diagram_type": "workflow",
+  "tool_version": "3.0.1",
+  "source_revision": "803e6bef4c29640b99406c24d165e2f33052c82f",
+  "specification": {
+    "file": "candidate.json",
+    "bytes": 1231373,
+    "sha256": "ed2d35f084774f60b3f53274deb19e882d57734d8ee9c5efbff3596070dfb525"
+  },
+  "artifact": {
+    "file": "bjx-session-route.html",
+    "bytes": 3364088,
+    "sha256": "d673f456f495e4250867f1e2afd39cacb4fc9091264bea5a8e67c11e706d5900"
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "pass"
+  },
+  "diagnostics": [],
+  "browser_evidence": "pass",
+  "visual_review": "pass",
+  "source_snapshot_sha256": "7aed218654da0b5908ce304cb1098ecd519f244222aaafba153e0bf2dbed062c",
+  "maintenance_20261203": {
+    "previews": {
+      "manual-preview/world-chat.png": "ede352a2756e4cbf19b44d899f2115fef90da0cd810ad1e3212f286afe579dca",
+      "manual-preview/royale-output.png": "4c5b8ad1f04afb74f43b5b9ca860a037c2bceaaef51b87f13304c33c139543cb",
+      "manual-preview/dungeon-qq.png": "023438b2e8cee5b05b755d5cb4ccf592b0d205f70847c50ab47a5c688fb93d62"
+    },
+    "game_session": "maintenance_offline_only",
+    "world_chat": "Three historical 1920x1080 HUD crops: 3/3 expanded chevrons. Inverted/blank and overlay text covered offline.",
+    "martial_arts": "Historical lite-mode page, role and locked badges, constructed flagship selection and unequipped attack negatives; live equip pending.",
+    "royale": "26 native single-frame plus 4 sequential replays; 16 native main-HUD cases.",
+    "dungeon_qq": "Mocked transport: 15 progress updates => zero sends; duplicate finish => one; retry, interruption, other roles, mixed account and manager reports checked. Historical Yunxuehe/Yizhiku five-chest summary replayed.",
+    "deployed_agent_sha256": "27f8339d60bb8154fffd2a2a05d99d4139f17fbbc99e1b8d77d1b5c1fe788a6a"
+  },
+  "desktop_profiles_before_role_merge_20261203": {
+    "reference": "AUTO-MAS 当前启用的角色、任务顺序和选项",
+    "daily": {
+      "profile": "日常 · 五角色签到茶饼",
+      "role_order": [
+        "无花空折",
+        "云雪河",
+        "橘子懒懒",
+        "橘子獭獭",
+        "五包橘子"
+      ],
+      "enabled_tasks": 11,
+      "last_enabled_task": "签到与茶饼 · 五包橘子",
+      "close_game_selected": false
+    },
+    "weekly": {
+      "profile": "周常 · 按角色补跑",
+      "role_order": [
+        "祖银",
+        "云雪河",
+        "橘子懒懒",
+        "橘子獭獭",
+        "五包橘子"
+      ],
+      "enabled_tasks": 11,
+      "last_enabled_task": "刷侠义 · 五包橘子",
+      "close_game_selected": false
+    },
+    "verified_in": "BJX 桌面界面、运行时配置和已保存的配置文件",
+    "game_tasks_started": false,
+    "stage": "同日合并角色任务卡之前的桌面核对",
+    "preview_sha256_at_review": {
+      "manual-preview/local-weekly-roster.png": "67e5c2743b84bf4e4eac6059a8a23bfcb3f3a44d0143224d8a60e26815cc8825",
+      "manual-preview/mas-close.png": "8a0d94775351f07dd5f9ec64b90f3ec82b4ad84e6560566f181045b247ee992f"
+    }
+  },
+  "desktop_profiles_20261203": {
+    "stage": "将角色检查合并到每张业务任务卡后",
+    "daily": {
+      "profile": "日常 · 五角色签到茶饼",
+      "role_order": [
+        "无花空折",
+        "云雪河",
+        "橘子懒懒",
+        "橘子獭獭",
+        "五包橘子"
+      ],
+      "enabled_tasks": 6,
+      "last_enabled_task": "签到与茶饼 · 五包橘子",
+      "close_game_selected": false
+    },
+    "weekly": {
+      "profile": "周常 · 按角色补跑",
+      "role_order": [
+        "祖银",
+        "云雪河",
+        "橘子懒懒",
+        "橘子獭獭",
+        "五包橘子"
+      ],
+      "enabled_tasks": 6,
+      "last_enabled_task": "刷侠义 · 五包橘子",
+      "close_game_selected": false
+    },
+    "verified_in": "BJX 重启后回读运行时任务目录和本机配置，再核对桌面日常、周常两个页签。",
+    "game_tasks_started": false,
+    "mas_scope": "本轮更新 BJX 桌面配置，AUTO-MAS 既有账号快照保留",
+    "previews": {
+      "manual-preview/daily-weekly.png": "086361452c6be270a48d32a7a0cccd1ce9a3d8dfbab0c9bb77131af71e967b61",
+      "manual-preview/periodic-role.png": "2c7aa86d87e4220ffade3c394952a9e98d874265ef313a2fcfeecc12a1e60767",
+      "manual-preview/local-weekly-roster.png": "aebaed671c125b3d02f519966eb5ebdc5ca0354bb753d67c1b346fc943e09647"
+    },
+    "offline_checks": {
+      "login_flow_replays": 144,
+      "account_table_checks": 47,
+      "periodic_plan_tests": 6,
+      "periodic_receipt_checks": "pass",
+      "agent_build": "pass",
+      "window_and_key_cycle_scenarios": 20,
+      "native_session_scenarios": 10
+    },
+    "loaded_role_tasks": 10,
+    "loaded_periodic_login_cards": 0
+  },
+  "weekly_card_detail_20261203": {
+    "scope": "BJX 桌面现有五张周常业务卡的原生只读说明",
+    "enabled_tasks_by_profile": {
+      "日常 · 五角色签到茶饼": 6,
+      "周常 · 按角色补跑": 6
+    },
+    "cave_bosses_in_order": [
+      "骆耀阳",
+      "韦柔丝",
+      "宋泉",
+      "伍靖远",
+      "苏什",
+      "芭德"
+    ],
+    "chivalry_automatic_segments": 11,
+    "chivalry_assisted_segments": 5,
+    "offline_checks": {
+      "periodic_plan_tests": 7,
+      "standard_and_pilot_native_boss_order": "pass"
+    },
+    "installed_config": "五张启用卡回读，四张刷侠义卡说明一致，逐项检查完整段数和首领顺序",
+    "ui_check": "使用与已安装桌面版相同的 11 个前端静态资源，在隔离浏览器展开两类卡片，逐行核对 6 名首领及 16 段路线；详情为只读。",
+    "game_tasks_started": false,
+    "previews": {
+      "manual-preview/weekly-task-detail.png": "361e0a58085760b8cbb04fb2a8918bf0d0108105a99db97ef54878f2eb58676c"
+    }
+  },
+  "daily_cave_live_controls_20261203": {
+    "sources": "当前签到状态机、助手与坐骑识别、原生寻路状态机以及对应回归夹具",
+    "daily_shop": "实际发型九折画面经正式 OCR 和签到状态机重放，核对运营菜单、正文、免费领取及结果反馈。",
+    "cave_assistant": "五包橘子两次宋泉2尺停帧中，低位标签读成助手[M]。橘子獭獭两次伍靖远1尺停帧中，上排标签读成助手[]。四张停帧均经正式位置、同排目标键及剑形识别回放，确认为关闭。",
+    "cave_travel": "橘子獭獭击败宋泉后的两张实图具有完整战斗栏。回放验证三格读数、骑乘标志与下马入口的冲突边界，以及6/9至伍靖远的任务寻路条件。",
+    "previews": {
+      "manual-preview/signin-shop-offer.png": "8477f6ad2c1e1691c92975c8719c11b4ed40d1e8bab64d3692da6fa3cbe66eb8",
+      "manual-preview/cave-assistant-key.png": "fe5fde81da14d1b11d0d439161c7187274aac191e9f361717794b8d748578511",
+      "manual-preview/cave-wujingyuan-route.png": "dfc6623de32044934bf26b38fe95080079ee6094961be5ee949264c2a6e82d7c",
+      "manual-preview/encounter-nirvana-map.png": "8350a6db4f9730c1ba88ca4d7c7f87bc9f719191f75d18343a004f59fb0a908d",
+      "manual-preview/cave-wujingyuan-controls.png": "bb9c13013ab1d6395592be3f5b5685194469e23e2004ec6cff18361084d3f5b5",
+      "manual-preview/cave-song-stopped.png": "197cfbf656bc94db7d7e98c0f3d3509343a3dc4516c4d7318de1e3120f815a80",
+      "manual-preview/cave-song-in-fight.png": "ba03f4f6ccebb329b2241e928bec5060c0adae94060890b8dd87caf7b7b621b6",
+      "manual-preview/encounter-orbit-reenter.png": "31cf78b181c9f5dddb3f4a9b830dd220474ac90b983509bcdec310080fc9ad08",
+      "manual-preview/encounter-combat.png": "3d63e5675a170076b0d7d5cd7953b9b1ea12ed5738c520633dceab6bd41f78bf",
+      "manual-preview/cave-roster-seal.png": "2d74f7c7ff775f2f0962badafb9a02a1f33386cbf802f496a3fea754f74c47a5",
+      "manual-preview/encounter-cross-roster.png": "7cefd5b8037f1f557060a0da5c4c80b7a9e37846c0a4353931450b5a44cefaf4",
+      "manual-preview/signin-activities.png": "b600cd93fd0514aa7c53384e51a88f06bb565057fb63a6c0caefe6be42af47a5",
+      "manual-preview/signin-reward.png": "f52636e6074db4a05bf9d2f71bb94670989f662fdb40d27b1a5b57dc0a8f0c06",
+      "manual-preview/cave-combat-layout.png": "d3439acc2ff0feef884e458e9b2d0c5dc5fa797c7496a2ffc743b7d0f754b77d",
+      "manual-preview/encounter-complete-six.png": "938eda0435187e846bdb32ad456a8b0407a7dfbcb5a82643be1a5ceefb9531a0",
+      "manual-preview/encounter-ride-road.png": "2ad7fe840879831c8f45e39f95a857b840bd9847c5b8fabc3b6e107f500c00da",
+      "manual-preview/encounter-atlas-ride.png": "41fc541620204637e645afdd8b4c8276913cbcb275942162bb4dc7ac86a0fde9",
+      "manual-preview/encounter-bade-assistant.png": "3d907300a8c5bd7f6f26365812bedc20919cfd5719e17e40e90a717dce3bbc93"
+    },
+    "all_readme_links_resolve": true,
+    "cave_travel_verified": "橘子獭獭从6/9接续。14:19:06 核实战斗栏并自动寻路，14:19:21 在伍靖远八尺内再次核实。随后首领1尺停帧暴露上排助手快捷键漏读。",
+    "replay_checks": {
+      "sign_in": 173,
+      "dungeon": 944,
+      "ten_person_formation": 40
+    },
+    "wujingyuan_live_opening": "上下排助手修复后，橘子獭獭在6/9复核原队，14:25:59 原卡下达开战，14:26:11 本人头像双剑确认已进入伍靖远战斗。",
+    "otter_live_finish": "橘子獭獭从6/9冷接续获胜。14:51:18确认芭德击败、9/9；14:52:02确认终场结束，之后两次核实无待领个人物品。14:53:39确认退本和5940剩余额度，14:53:40写入本周回执。",
+    "five_roster": "五包5/9召请后自动重开名册，14:55:36及14:55:39的第四格43级结交沈剑心战力与出战章粘连。第十二格90级同名借用卡未选；邻格的完整斜章不能证实本格。10个正反回放覆盖同卡三读数互证、错尾数、邻卡以及借用卡。",
+    "five_roster_after_restart": "重启后15:02:22从5/9接续，15:02:51直接核实本人及原九位侠客，15:03:04向宋泉发起游戏寻路。此轮沿用了先前提交的九人；战力与斜章三处互证由首轮实图回放验证。",
+    "five_orbit_lost_before_fix": "15:12:17–15:12:24宋泉实名气血836.64万降至820.86万。15:12:26距宋泉4尺，按停步键后15:12:27收到关闭提示。随后的5尺停帧仍有原金锁、金色助手及原队目标茸茸。",
+    "songquan_cold_live": "15:18:15五包橘子从5/9接续，15:18:31核实名、掉血和原队，15:18:57实读6/9，15:19:25确认宋泉击败并继续。冷接仅观察原场战斗。",
+    "songquan_stop_validation": "失锁停步并找回原战斗由停帧及完整状态机回放覆盖。15:18:10增加5/9继续观察期间明确换目标或上限变化即停，此项晚于15:17:56的实机部署。",
+    "five_wujingyuan_departure": "五包15:20:08和15:20:11显示穹隆化生与后撤，15:20:14显示骑乘读条，15:20:16后出现绿底马头与灰色一号技能。修订后的出发入口只校验原人、6/9、路线、页签和可点寻路；坐骑或可用技能留给八尺到场核查。",
+    "five_wujingyuan_live": "部署双布局识别后的五包原卡15:28:44确认已骑乘并前往伍靖远，15:29:04在八尺内确认下马，15:29:23核原十人后令助战开战，15:29:30见本人头像双剑。",
+    "wujingyuan_map": "15:34:43五包处于6/9，距伍靖远2尺，实名血量1527.65/2562.84万。同帧(2倍,半径12)和(3倍,半径11)分别读得涅楽窟，置信度0.78和0.81，两个框的中心位置吻合。",
+    "five_live_finish": "五包橘子从6/9进入伍靖远、苏什、芭德。16:15:18确认芭德击败和9/9，16:16:05确认终场结束，16:17:09与16:17:21两次核对无待领个人物品；16:17:50确认退本、侠行点13730和本周剩余7440，16:17:51生成本周回执。",
+    "receipts_verified": {
+      "week_of": "2026-11-30",
+      "roles": [
+        "橘子獭獭",
+        "五包橘子"
+      ],
+      "source": "两张正式卡片均返回succeeded，两个按角色保存的.done回执均存在。"
+    },
+    "final_deployment": "15:27:32版已包含宋泉停步后明确换首领或上限改变保护。五包通关后16:18:12部署地图双采样版d4e8c56933fa，此项在伍靖远实帧离线验证。"
+  },
+  "publication_20261203": {
+    "source_files_referenced": 106,
+    "source_snapshot_commits": 1,
+    "qq_delivery": "已在模拟通道回放投递失败、恢复与已送达重启，未确认送达时保留账号及管理汇总。"
+  },
+  "daily_promotion_20261204": {
+    "incident": "两次日常登录超时。两张 MAS 失败截图显示同一张双十二海报。旧标题范围的右边界为 550，新标题整框右边界为 574。分框时圆形图标有时并入「点推送5」。",
+    "field_ocr": {
+      "frames": 506,
+      "whole_title": 406,
+      "split_title_with_5": 100,
+      "previous_footer_matches": 0,
+      "corrected_footer_matches": 506,
+      "click_center": [
+        961,
+        993
+      ],
+      "failure_images_sha256": [
+        "03ce4f92f04aeede213acd382098954e391e24d081bcf5d9f2672b338cb2fdac",
+        "6c4a0a654d907b096c7cd43f017966e26403a423ba80c1a8060f38585a9df763"
+      ]
+    },
+    "timing": "首次补跑中，懒懒的页脚在 10:13:31.641 出现，31.649 即收到控制器的点击，32.146 才读到停稳的位置，弹窗持续到超时。最终版本连续识别到相同页脚满 1 秒后使用实读位置点一次。",
+    "regression": {
+      "login": 149,
+      "sign_in": 174,
+      "tea": 13,
+      "native_agent": 10,
+      "hud": 17,
+      "prior_promotion_images": 6,
+      "december_4_failure_images": 2,
+      "both_chat_states_replayed": true
+    },
+    "delivery": {
+      "workspace_agent_sha256": "8db2c23613c980f230ea2f4c766536189cf70a6873ab43def4596b6ddd0d731d",
+      "daily_mas_agent_sha256": "9b8a270021bd3485fa93427ccad01e509ba10c7b9427cede2a5dee87fb657a07",
+      "mas_source_revision": "4eaa8761b5af97b5338609eba8e88a97ad41413a",
+      "mas_sync": "通过托管的来源目录同步，只替换实机对应版本的 Agent。已核对来源和运行副本哈希。"
+    },
+    "previews": {
+      "manual-preview/daily-promotion.png": "01ac2796c81ad59758c2838500190b621d7cca73923c6f2d42099037137bde4f",
+      "manual-preview/encounter-login-instance.png": "b4a73cee80eabc1231e2ca6eb3cc678e3764d03fe2b292d8f7f4217363caa9de",
+      "manual-preview/signin-promotion.png": "ae16e214df5667f4a5841ae8c3e19c98d116e9460e1591c1dd11aff25d40f4cb"
+    },
+    "browser_screens": {
+      "visual-check/bjx-session-route.visual-check.1440x900.dark.png": "6c568dc63455babadeabf72f265dc81d7d217af352417e845354065dbeefdf99",
+      "visual-check/bjx-session-route.visual-check.1440x900.light.png": "80df8bb340a59e332b7b0b9cfaa61077e0e1cf20c020c534354942b50ef8103c",
+      "visual-check/bjx-session-route.visual-check.2048x1320.dark.png": "96bbd52540a17bf780d95d425a71a28b02a5a272db3cb5cb1f8993117ac04975",
+      "visual-check/bjx-session-route.visual-check.2048x1320.light.png": "644c738104529cbd0a04d7aeb42784a954f5df77037559053e7481f7348d132f"
+    },
+    "live_run": {
+      "period": "2026-12-04",
+      "timezone": "Asia/Shanghai",
+      "already_done": 1,
+      "made_up": 4,
+      "completed_daily_receipts": 5,
+      "roles": {
+        "无花空折": {
+          "receipt_time": "09:34:51",
+          "tea_balance_after_use": 0,
+          "confirmed_promotion_dismissals": 1
+        },
+        "云雪河": {
+          "receipt_time": "10:12:48",
+          "tea_balance_after_use": 0,
+          "confirmed_promotion_dismissals": 0
+        },
+        "橘子獭獭": {
+          "receipt_time": "10:16:30",
+          "tea_balance_after_use": 0,
+          "confirmed_promotion_dismissals": 2
+        },
+        "五包橘子": {
+          "receipt_time": "10:19:46",
+          "tea_balance_after_use": 0,
+          "confirmed_promotion_dismissals": 1
+        },
+        "橘子懒懒": {
+          "receipt_time": "10:23:32",
+          "tea_balance_after_use": 0,
+          "confirmed_promotion_dismissals": 0
+        }
+      },
+      "confirmation": "五个角色的签到与茶饼任务均获 MAS 成功回执，日志逐个确认最后一枚免费茶饼从 1 扣到 0。四个补跑角色中实机确认关闭推送三次。最终的单角色重跑成功，期间未弹出推送。",
+      "recorded_timing_replay": {
+        "source": "首次补跑时保存的原始文字框与采集时间",
+        "ocr_frame_count": 19,
+        "first_detection": "10:13:31.641",
+        "first_settled_footer": "10:13:32.146",
+        "opening_recognition_only": {
+          "time": "10:13:31.641",
+          "click_center": [
+            962,
+            991
+          ],
+          "milliseconds_from_first_frame": 0
+        },
+        "final_agent_flow": {
+          "time": "10:13:33.454",
+          "click_center": [
+            961,
+            993
+          ],
+          "milliseconds_from_first_frame": 1813
+        },
+        "live_timing_scope": "用相同实录逐帧对照点击时机，实机第三次推送关闭后，最终单角色重跑未再次弹出推送。"
+      }
+    }
+  },
+  "cave_four_20261204": {
+    "roster": "祖银点选姜棠后，等级边上的绿色预选号进入宽姓名框。新增同窗、同卡、同名同级的两个窄框复读。仍须人数变化一位、绿标符合预期及其他可见卡不变。",
+    "red_green": {
+      "failed_before": true,
+      "passing_assertions": 961,
+      "roster_frames": 8,
+      "old_confirmed": 0,
+      "new_confirmed": 8
+    },
+    "live": {
+      "role": "祖银",
+      "selected_nine": "11:15:58",
+      "party_checked": "11:16:16",
+      "dispatch": "c6dfb8c0-5b85-4e10-a611-eb0d08d764e4"
+    },
+    "bound_portrait": {
+      "role": "橘子獭獭",
+      "location": "主城背包",
+      "field_full_ocr_frames": 22,
+      "white_full_bar_and_tight_crop_source": "同次归档的原尺寸失败截图",
+      "previous_pass": 0,
+      "corrected_pass": 22,
+      "actual_wide": "天一橘子獭獭",
+      "actual_white": "橘子獭獭",
+      "new_agent_sha256": "5a164f3bceccb6dc00a8db52884c2f8f50f1823fe209c2d41563c629c6880d1b",
+      "live_repeat": {
+        "quota_time": "12:18:16",
+        "held": 29150,
+        "remaining": 5940,
+        "scope": "重跑已通过背包、返回主界面并入本。此次背包的四帧整图 OCR 均已读全角色名，金字遮挡补读由首轮归档原图和 22 帧整图记录回放验证。"
+      }
+    },
+    "workspace_agent_sha256": "eca3fc65e9151c022c95a216de183ab728416b20b87607f8e656382f6b7ac88e",
+    "roster_field_agent_sha256": "7dca648f2321b515c0d69a171ce9936e1f290d5b1707e593971b9b5a9a0d797d",
+    "previews": {
+      "manual-preview/cave-roster-name.png": "4256fc96706b34bf0f29a1a941009bbed6daf0ce718f541488b1bba6dd929e7a",
+      "manual-preview/encounter-cross-roster.png": "36a797a935d67b24f2245d61e53ffa6b9b33d87a7a77b6b27712a98889f18b5d",
+      "manual-preview/cave-world-portrait.png": "81d039ab1f5710c5c8c9cc0d4b042baf14774aef3178443d30ce1787798f6c58",
+      "manual-preview/cave-wujingyuan-controls.png": "5a2240eaa04355e658801453a68a624d1dc5cb5488657e46005abd91cab6f899",
+      "manual-preview/cave-wujingyuan-route.png": "c08c71f3da2d21f51079afef4d5169b175d8122786ec86493075a5e319ec3c47",
+      "manual-preview/cave-bade-ending.png": "2f1de379302df423d81d2a2ec755702029bccf58df8d74ef9d26bc716885efe3",
+      "manual-preview/cave-ending-progress.png": "699280e622a2ee4d59b48999a434a3d9d306c350e18f3bb6423b388e1ea0a1a3"
+    },
+    "browser_screens": {
+      "visual-check/bjx-session-route.visual-check.1440x900.dark.png": "b0cce34591f0cd66380a3a2f5afdbdde57908ff76a2add75cfcca0adbfaedef2",
+      "visual-check/bjx-session-route.visual-check.1440x900.light.png": "2b542d38e5c088ed4073a2fe552377cdc55581349f9bef049b1a9ddf7adeeb36",
+      "visual-check/bjx-session-route.visual-check.2048x1320.dark.png": "ea6b6b2ec38e174dee840965eb6ce198612e95da42fb29cf06d4e3e28e27f87e",
+      "visual-check/bjx-session-route.visual-check.2048x1320.light.png": "2c0f43246826dfe311815aec8fdcbfb7a861a21e2a45aea3830b1af6e19233a9"
+    },
+    "upper_mount_hud": {
+      "role": "云雪河",
+      "snapshot_archive": "831a7948-2ba9-4c59-a678-53751f130f6a",
+      "stage": "6/9",
+      "target": "伍靖远",
+      "distance": 5,
+      "near_nameplate_distance": 4.7,
+      "waiting_ocr_frames": 311,
+      "red_before_fix": true,
+      "all_assertions": 970,
+      "grey_riding_sample": 25,
+      "colour_on_foot_sample": 25,
+      "sample_fixture": "tests/fixtures/dungeon/wujingyuan-upper-skill.png",
+      "sample_sha256": "3bb906b0c1176f24448c994a14f29236e9177c22c9345fc444ee490a20a98708",
+      "test_agent_sha256": "cc0704cb2ef1232b52c62ae33f876933914bfc90e6404c8863eb738a3aa7d9bd",
+      "field_dismount_log": "b3c62292 [13:06:23] [Agent:bjx-royale-clock.exe] BJX 已在伍靖远八尺内确认下马，继续核对十人和近身状态"
+    },
+    "ending_health": {
+      "source_archive": "95610052-e05d-43d2-a986-fac86e7d2400",
+      "whole_frames": 90,
+      "previous_verified": 87,
+      "with_same_screenshot_health_crop": 90,
+      "misread": "58096758096",
+      "verified_crop": "58096/58096",
+      "crop_scope": "同一任务归档的原尺寸失败截图，先前的整图识别来自各帧",
+      "misread_times": [
+        "13:30:48.450",
+        "13:31:40.335",
+        "13:32:28.507"
+      ],
+      "cold_retry_verified": "13:43:04",
+      "cloud_role_receipt": "13:44:35",
+      "all_assertions": 977,
+      "workspace_test_agent": "eca3fc65e9151c022c95a216de183ab728416b20b87607f8e656382f6b7ac88e"
+    },
+    "field_receipts": {
+      "祖银": "14:23:12",
+      "云雪河": "13:44:35",
+      "橘子獭獭": "15:58:22",
+      "五包橘子": null
+    },
+    "ending_progress": {
+      "role": "橘子獭獭",
+      "native_failure_archive": "ac4b4cd2-2369-477a-8324-37272ea7b383",
+      "wide_misread": "通关进度919",
+      "wide_roi": [
+        75,
+        156,
+        260,
+        63
+      ],
+      "tight_roi": [
+        91,
+        170,
+        185,
+        39
+      ],
+      "native_failure_gate": "Resume / AlreadyCleared",
+      "both_entries": [
+        "击败芭德后的下一步",
+        "从副本的现有进度接续"
+      ],
+      "test_interface": "0.1.6-field.20261204",
+      "all_assertions": 978,
+      "offline_original_screens": {
+        "otter-03": {
+          "stage": 9,
+          "sha256": "cfa698c12931c2a5b2e64faeb0e40df1663d4ff8ce91b4f6a2ddc24f49fb2698",
+          "checks": {
+            "AllCleared": {
+              "labels": [
+                "通关进度919"
+              ],
+              "matched": false
+            },
+            "AlreadyCleared": {
+              "labels": [
+                "&通关进度9/9"
+              ],
+              "matched": true
+            }
+          }
+        },
+        "otter-04-end": {
+          "stage": 9,
+          "sha256": "4cb9fb7df378537639844cdcbb67ca067884c54d6919624aeaeb51438aa4445c",
+          "checks": {
+            "AllCleared": {
+              "labels": [
+                "通关进度919"
+              ],
+              "matched": false
+            },
+            "AlreadyCleared": {
+              "labels": [
+                "&通关进度9/9"
+              ],
+              "matched": true
+            }
+          }
+        },
+        "cloud-04": {
+          "stage": 9,
+          "sha256": "39b0a8cfa7790fee7ffd334fd2247c22f4f8552a8ea5be3ff0ae4fe01967acd9",
+          "checks": {
+            "AllCleared": {
+              "labels": [
+                "通关进度9/9"
+              ],
+              "matched": true
+            },
+            "AlreadyCleared": {
+              "labels": [
+                "通关进度9/9"
+              ],
+              "matched": true
+            }
+          }
+        },
+        "cloud-05": {
+          "stage": 9,
+          "sha256": "305fdb89f0fd6f1c4d13cf9ed9dd15d5e9c8603e9f456d73c6259e904351a72c",
+          "checks": {
+            "AllCleared": {
+              "labels": [
+                "通关进度9/9"
+              ],
+              "matched": true
+            },
+            "AlreadyCleared": {
+              "labels": [
+                "通关进度9/9"
+              ],
+              "matched": true
+            }
+          }
+        },
+        "cloud-06": {
+          "stage": 9,
+          "sha256": "d3b0d229e026cff80987b7455b663d169a8578646af430996f77f18537c3c356",
+          "checks": {
+            "AllCleared": {
+              "labels": [
+                "通关进度9/9"
+              ],
+              "matched": true
+            },
+            "AlreadyCleared": {
+              "labels": [
+                "通关进度9/9"
+              ],
+              "matched": true
+            }
+          }
+        },
+        "zu-03": {
+          "stage": 9,
+          "sha256": "6d03ac5739eddadfff639ca2549b4ee2e28da81049cc12f325d229c93f8df661",
+          "checks": {
+            "AllCleared": {
+              "labels": [
+                "通关进度9/9"
+              ],
+              "matched": true
+            },
+            "AlreadyCleared": {
+              "labels": [
+                "通关进度9/9"
+              ],
+              "matched": true
+            }
+          }
+        },
+        "five-03": {
+          "stage": 3,
+          "sha256": "a49a23c2bf93f30a783c2d3961e27844572b0e7ad875df873a3fd90ee91f11a4",
+          "checks": {
+            "AllCleared": {
+              "labels": [
+                "通关进度3/9"
+              ],
+              "matched": false
+            },
+            "AlreadyCleared": {
+              "labels": [
+                "通关进度3/9"
+              ],
+              "matched": false
+            }
+          }
+        },
+        "five-02": {
+          "stage": 2,
+          "sha256": "64e6abaa9f85bf5bf73d66dea82df579b363393ec119bce83113e1322b2b4b66",
+          "checks": {
+            "AllCleared": {
+              "labels": [
+                "X通关进度2/9"
+              ],
+              "matched": false
+            },
+            "AlreadyCleared": {
+              "labels": [
+                "双通关进度2/9"
+              ],
+              "matched": false
+            }
+          }
+        },
+        "otter-02": {
+          "stage": 0,
+          "sha256": "bd5d2c8bb433aeff523b174530f82ed1576e7321a2d414ae03f9270e84df103a",
+          "checks": {
+            "AllCleared": {
+              "labels": [
+                "之"
+              ],
+              "matched": false
+            },
+            "AlreadyCleared": {
+              "labels": [
+                "之"
+              ],
+              "matched": false
+            }
+          }
+        },
+        "cloud-02": {
+          "stage": 6,
+          "sha256": "b5288a377cdd26bc167f56adfa659dfc87379241c641ccda184562e03d748c2a",
+          "checks": {
+            "AllCleared": {
+              "labels": [
+                "通关进度6/9"
+              ],
+              "matched": false
+            },
+            "AlreadyCleared": {
+              "labels": [
+                "通关进度6/9"
+              ],
+              "matched": false
+            }
+          }
+        },
+        "zu-02": {
+          "stage": 5,
+          "sha256": "1759c341fdb631501bd381d06147f84e6c3914dd5dd4d3a3e64d02f9b3bde6f7",
+          "checks": {
+            "AllCleared": {
+              "labels": [
+                "通关进度5/9"
+              ],
+              "matched": false
+            },
+            "AlreadyCleared": {
+              "labels": [
+                "通关进度5/9"
+              ],
+              "matched": false
+            }
+          }
+        }
+      },
+      "field": {
+        "role": "橘子獭獭",
+        "archive": "f31c2faf-e5ca-4067-9bfb-05e07a340a01",
+        "successful_native_branches": [
+          {
+            "node": "AllCleared",
+            "time": "15:57:44.721",
+            "text": "通关进度9/9",
+            "score": 0.989196
+          }
+        ],
+        "outside_quota": {
+          "held": 30710,
+          "weekly_remaining": 4380
+        },
+        "receipt": "15:58:22"
+      }
+    }
+  },
+  "weekly_taiji_20261205": {
+    "report": "../../docs/validation/weekly-taiji-replay-20261205.md",
+    "screenshots": 23,
+    "assertions": 30,
+    "helper_sha256": "29e63f2333cfeb9844738decd9d8995a328677637099c1815a54417ea1274a00",
+    "live_run": "未运行 MAS 或游戏，真实到账与全程耗时待实机核实",
+    "nodes": 1008,
+    "edges": 943,
+    "visual_check": "pass",
+    "captures": [
+      {
+        "width": 1440,
+        "height": 900,
+        "theme": "light"
+      },
+      {
+        "width": 1440,
+        "height": 900,
+        "theme": "dark"
+      },
+      {
+        "width": 2048,
+        "height": 1320,
+        "theme": "light"
+      },
+      {
+        "width": 2048,
+        "height": 1320,
+        "theme": "dark"
+      }
+    ],
+    "previews": {
+      "manual-preview/encounter-taiji.png": "a3c21d9f262773f22672495984385287d2358612c16c08bbdfb3b03bef760296",
+      "manual-preview/encounter-taiji-houqing.png": "3e7a344740c51e93d55f19b2a467501659a70c0713a1d9e96b5646770f8e3e06",
+      "manual-preview/taiji-map-recovery.png": "aa10b5cc708f120de20b929e4f53aed2e6e31599a146a5b3cc4ef42f00c1862d",
+      "visual-check/bjx-session-route.visual-check.1440x900.dark.png": "4e59bb039fd97ef2ce3dff2df62bb12d9af404641ba8237f7cffa4ea5230eeb2",
+      "visual-check/bjx-session-route.visual-check.1440x900.light.png": "4f66a75ebdb9b649220291d012a9d2625b1747d842420236d39c6181101a3d0f",
+      "visual-check/bjx-session-route.visual-check.2048x1320.dark.png": "9e261a25ec808873f597ef1e07a361717511f467223f8d821f44e9e6c20eb4db",
+      "visual-check/bjx-session-route.visual-check.2048x1320.light.png": "4cf656a57b0c694ed33e357ca4416074d9beef688cca433e982a8faa810fac78"
+    },
+    "source_directory": "../../debug/weekly-quota-20261205",
+    "original_sha256": {
+      "otter-06-xing-loot-start.png": "c656bf55c8ed3be576f1e58cdd8e7940982dbde26c4dfe107348a6bff9b57d32",
+      "otter-06-xing-loot-picked.png": "31c3d535fad99488447ac8e24e6494fcce7d70e43ca87a9eeeb1855e2f7464a1",
+      "otter-04-drops.png": "827a6aac6802216239a2088b163e216d596910bcf8a4d4c674b2a70c3c0d164e",
+      "otter-09-drops.png": "f8b92b192fd6d58297546940fb62ff4e8be753c9c27380cbd477e059c30f9aee",
+      "otter-taiji-track.png": "f046bb9c05a67443255827bc883b2896dbd733027a1355537c107fa7a30698b5",
+      "otter-taiji-map-pre.png": "9ba5c8fc34490f3bbc260217ff6f3cc41fc74a5be6537a1b01f7b6b49606e765",
+      "otter-taiji-map.png": "0bb43fd32e41bfb120a99891a393d5180fe26e1e588ef2810403e8b6621accb7",
+      "otter-taiji-first.png": "44f0347a4c1769afc0cfcbaa5e64480313adab51a21ebfc3de43bacb5dbcbe11",
+      "otter-taiji-walk.png": "677276830c4cb4a90aa5483e9cf1e9334f444ffc3ed6412b663a8d75d50bee86",
+      "otter-taiji-near.png": "de08ef7edeb817a3cc9bdfb1e78fa1f0d9b38242b449e774ee770c44e953815d",
+      "otter-taiji-boss.png": "e0b30c1337a09cdf293c78aa14d37603b0971844b2a164835c3258f3a98d8bbe",
+      "otter-hou-at-liang.png": "c677289fdd715ee07f8f74e669bfe0fd0820bf16025bf26a2d6858b47177aa2c",
+      "otter-hou-liang3.png": "17be9f92112e5331889f485bfd60a3f73b9e98bd4ff4b485768c12626b2f770e",
+      "otter-hou-start3.png": "42d1d005ce256bf61033d2fb10a22c1516214c0ee2d8bcb8a8a088eb5e7e35aa",
+      "otter-hou-mid3.png": "6e78e4a53d1e5a3b0163289c169209eea4d3cb4a898111a1427bb6d3828845ea",
+      "otter-hou-mid.png": "6c3ef7167ce2bac75810a4e6814eaa28381a0b847e268dbc2e4f98ea584b81e6",
+      "otter-hou-target2.png": "334072d1741ad740a1b742eb894ab1da81c0e69c4c5f5acd79346fa7951bd116",
+      "otter-hou-target3.png": "b3f36df2d3934e73b8f1a8ac2e34352f70899cde848d88812c6a7dc35c4dace2",
+      "otter-hou-command3.png": "d6366ee00ea97e92448b96c1a83f1e3cb6581a41b61b1334b3a36b82182bb1db",
+      "otter-hou-midfight-cleared.png": "cee1b20c2c2913c3d62e021325e2895fed99abcf06d34ec66c263f81799839d4",
+      "five-kang-infight.png": "b4193695baca2a8452d5af84fb919f1cbf3f08ec8397403f1b6da916c37263b5",
+      "five-kang-endcheck.png": "a1ba2358f88a71cf468dcbea3ea527ad90423d4d8866935027f641de6c648757",
+      "five-kang-world.png": "4082c41d22a702a3b0b32fbb5201e4db10ea9d04312250b6caa2199c944337d9"
+    }
+  },
+  "loot_panel_20261205": {
+    "validation": "../../docs/validation/weekly-taiji-replay-20261205.md",
+    "visual_check": "pass",
+    "runtime_sha256": "dfda2ec752cfae72c9007c7fff89c1ba13ab19f09b1d9e0e3cb43b7c5d414fab",
+    "offline_comparison": {
+      "before": {
+        "four_frame_ms": [
+          5757,
+          5862,
+          5678,
+          5669,
+          5697
+        ],
+        "median_ms": 5697,
+        "ocr_calls_by_frame": [
+          16,
+          14,
+          16,
+          16
+        ]
+      },
+      "after": {
+        "four_frame_ms": [
+          3350,
+          2998,
+          3081,
+          3072,
+          3065
+        ],
+        "median_ms": 3072,
+        "ocr_calls_by_frame": [
+          2,
+          2,
+          2,
+          2
+        ]
+      }
+    },
+    "replay_checks": 30,
+    "live_measurement": "MAS 与游戏保持关闭，整箱实机耗时待核实",
+    "previews": {
+      "visual-check/bjx-session-route.visual-check.1440x900.dark.png": "4e59bb039fd97ef2ce3dff2df62bb12d9af404641ba8237f7cffa4ea5230eeb2",
+      "visual-check/bjx-session-route.visual-check.1440x900.light.png": "4f66a75ebdb9b649220291d012a9d2625b1747d842420236d39c6181101a3d0f",
+      "visual-check/bjx-session-route.visual-check.2048x1320.dark.png": "9e261a25ec808873f597ef1e07a361717511f467223f8d821f44e9e6c20eb4db",
+      "visual-check/bjx-session-route.visual-check.2048x1320.light.png": "4cf656a57b0c694ed33e357ca4416074d9beef688cca433e982a8faa810fac78",
+      "manual-preview/encounter-loot.png": "54a2e180a55f4e479febd96aeb50c83a3e530179a714b26cc56334b9eecf10ff"
+    }
+  }
+}

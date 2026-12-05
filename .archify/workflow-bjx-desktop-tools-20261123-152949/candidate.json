@@ -1,0 +1,524 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "BJX 桌面通知与功能市场",
+    "locale": "zh-CN",
+    "quality_profile": "showcase",
+    "output": ".archify/workflow-bjx-desktop-tools-20261123-152949/bjx-desktop-route.html",
+    "repository": {
+      "url": "https://github.com/AnTiwwwwww/BJX.git",
+      "revision": "c9c273b24fa83c86835d566b42aaa7aafb5e317e",
+      "link_mode": "local-only"
+    }
+  },
+  "lanes": [
+    {
+      "id": "setup",
+      "label": "本机通知设置"
+    },
+    {
+      "id": "run",
+      "label": "飞沙令通知"
+    },
+    {
+      "id": "finish",
+      "label": "任务结果"
+    },
+    {
+      "id": "market",
+      "label": "功能市场"
+    },
+    {
+      "id": "loot",
+      "label": "BJX 主窗口掉落汇总"
+    }
+  ],
+  "mainPath": [
+    "open",
+    "channels",
+    "rules",
+    "route",
+    "send",
+    "status"
+  ],
+  "nodes": [
+    {
+      "id": "open",
+      "lane": "setup",
+      "col": 0,
+      "type": "frontend",
+      "label": "打开 BJX 设置",
+      "sublabel": "主窗口的 BJX 工具或浏览器入口",
+      "width": 184,
+      "sources": [
+        {
+          "path": "integrations/mxu/github-update.patch",
+          "line": 1399,
+          "end_line": 1403
+        },
+        {
+          "path": "BJX设置.cmd",
+          "line": 1,
+          "end_line": 3
+        },
+        {
+          "path": "records/settings.html",
+          "line": 16,
+          "end_line": 25
+        }
+      ]
+    },
+    {
+      "id": "channels",
+      "lane": "setup",
+      "col": 1,
+      "type": "frontend",
+      "label": "配置发送渠道",
+      "sublabel": "SMTP 邮箱或企业微信群机器人",
+      "width": 184,
+      "sources": [
+        {
+          "path": "records/settings.html",
+          "line": 48,
+          "end_line": 81
+        },
+        {
+          "path": "tools/bjx-notifications.ps1",
+          "line": 136,
+          "end_line": 163
+        }
+      ]
+    },
+    {
+      "id": "rules",
+      "lane": "setup",
+      "col": 2,
+      "type": "database",
+      "label": "保存通知规则",
+      "sublabel": "按事件勾选邮箱和企业微信",
+      "width": 184,
+      "sources": [
+        {
+          "path": "records/settings.html",
+          "line": 32,
+          "end_line": 47
+        },
+        {
+          "path": "tools/bjx-notifications.ps1",
+          "line": 119,
+          "end_line": 134
+        }
+      ]
+    },
+    {
+      "id": "test",
+      "lane": "setup",
+      "col": 3,
+      "type": "frontend",
+      "label": "测试选定渠道",
+      "sublabel": "按发送回执显示结果",
+      "width": 184,
+      "sources": [
+        {
+          "path": "records/settings.mjs",
+          "line": 76,
+          "end_line": 89
+        },
+        {
+          "path": "tools/character-records.ps1",
+          "line": 273,
+          "end_line": 283
+        }
+      ]
+    },
+    {
+      "id": "balance",
+      "lane": "run",
+      "col": 1,
+      "type": "backend",
+      "label": "记录飞沙令额度",
+      "sublabel": "匹配前或确认额度归零",
+      "width": 184,
+      "sources": [
+        {
+          "path": "resource/pipeline/solo_royale.json",
+          "line": 300,
+          "end_line": 320
+        },
+        {
+          "path": "resource/pipeline/solo_royale.json",
+          "line": 753,
+          "end_line": 770
+        },
+        {
+          "path": "tools/record-royale-left.ps1",
+          "line": 13,
+          "end_line": 28
+        }
+      ]
+    },
+    {
+      "id": "route",
+      "lane": "run",
+      "col": 2,
+      "type": "backend",
+      "label": "读取事件规则",
+      "sublabel": "按勾选项调用发送渠道",
+      "width": 184,
+      "sources": [
+        {
+          "path": "tools/bjx-notifications.ps1",
+          "line": 23,
+          "end_line": 40
+        },
+        {
+          "path": "tools/send-royale-mail.ps1",
+          "line": 140,
+          "end_line": 165
+        },
+        {
+          "path": "tools/notify-wecom.ps1",
+          "line": 18,
+          "end_line": 31
+        }
+      ]
+    },
+    {
+      "id": "send",
+      "lane": "run",
+      "col": 3,
+      "type": "backend",
+      "label": "尝试发送提醒",
+      "sublabel": "SMTP STARTTLS 或企微 Webhook",
+      "width": 184,
+      "sources": [
+        {
+          "path": "tools/bjx-notifications.ps1",
+          "line": 44,
+          "end_line": 88
+        }
+      ]
+    },
+    {
+      "id": "status",
+      "lane": "run",
+      "col": 4,
+      "type": "database",
+      "label": "记录发送结果",
+      "sublabel": "缺配置时跳过，失败时记录",
+      "width": 184,
+      "sources": [
+        {
+          "path": "tools/send-royale-mail.ps1",
+          "line": 150,
+          "end_line": 165
+        },
+        {
+          "path": "tools/notify-wecom.ps1",
+          "line": 20,
+          "end_line": 31
+        }
+      ]
+    },
+    {
+      "id": "result",
+      "lane": "finish",
+      "col": 1,
+      "type": "backend",
+      "label": "触发任务结果",
+      "sublabel": "完成、跳过或停止节点",
+      "width": 184,
+      "sources": [
+        {
+          "path": "resource/pipeline/popup.json",
+          "line": 58,
+          "end_line": 109
+        },
+        {
+          "path": "resource/pipeline/solo_royale.json",
+          "line": 723,
+          "end_line": 733
+        },
+        {
+          "path": "interface.json",
+          "line": 157,
+          "end_line": 167
+        }
+      ]
+    },
+    {
+      "id": "browse",
+      "lane": "market",
+      "col": 0,
+      "type": "frontend",
+      "label": "浏览副本或社区功能",
+      "sublabel": "主窗口添加任务，或打开功能市场",
+      "width": 184,
+      "sources": [
+        {
+          "path": "tools/bjx-feature-market.ps1",
+          "line": 24,
+          "label": "内置及本机目录",
+          "end_line": 63
+        },
+        {
+          "path": "interface.json",
+          "line": 11,
+          "label": "原生目录读取顺序",
+          "end_line": 14
+        }
+      ]
+    },
+    {
+      "id": "import",
+      "lane": "market",
+      "col": 1,
+      "type": "backend",
+      "label": "选择内置或自己的版本",
+      "sublabel": "同 ID 优先本机版本，列表只列一次",
+      "width": 184,
+      "sources": [
+        {
+          "path": "tools/build-dungeon-catalog.ps1",
+          "line": 6,
+          "label": "公开示例编译为内置目录",
+          "end_line": 18
+        },
+        {
+          "path": "tools/bjx-feature-market.ps1",
+          "line": 52,
+          "label": "同 ID 本机优先",
+          "end_line": 63
+        },
+        {
+          "path": "tools/bjx-feature-market.ps1",
+          "line": 267,
+          "label": "导入保留同 ID",
+          "end_line": 277
+        }
+      ]
+    },
+    {
+      "id": "select",
+      "lane": "market",
+      "col": 2,
+      "type": "backend",
+      "label": "应用到运行配置",
+      "sublabel": "软件内直接改，网页入口先关闭 BJX",
+      "width": 184,
+      "sources": [
+        {
+          "path": "integrations/mxu/github-update.patch",
+          "line": 1952,
+          "end_line": 1989
+        },
+        {
+          "path": "tools/bjx-feature-market.ps1",
+          "line": 66,
+          "end_line": 97
+        }
+      ]
+    },
+    {
+      "id": "load",
+      "lane": "market",
+      "col": 3,
+      "type": "backend",
+      "label": "同步所选运行配置",
+      "sublabel": "保留原队列与勾选，新任务默认关闭",
+      "width": 184,
+      "sources": [
+        {
+          "path": "tools/bjx-feature-market.ps1",
+          "line": 88,
+          "label": "按选定的配置与控制器修改",
+          "end_line": 104
+        },
+        {
+          "path": "tools/bjx-feature-market.ps1",
+          "line": 262,
+          "label": "使用稳定的任务名称及默认勾选状态",
+          "end_line": 263
+        }
+      ]
+    },
+    {
+      "id": "loot-end",
+      "lane": "loot",
+      "col": 0,
+      "type": "backend",
+      "label": "副本完成或中止",
+      "sublabel": "按本轮首领与拾取结果结算",
+      "width": 184,
+      "sources": [
+        {
+          "path": "tools/send-dungeon-loot.ps1",
+          "line": 24,
+          "label": "头目、拾取状态与核实总数",
+          "end_line": 52
+        }
+      ]
+    },
+    {
+      "id": "loot-save",
+      "lane": "loot",
+      "col": 1,
+      "type": "database",
+      "label": "保存本轮本地报告",
+      "sublabel": "每轮一份，重复收尾沿用已有记录",
+      "width": 184,
+      "sources": [
+        {
+          "path": "tools/send-dungeon-loot.ps1",
+          "line": 54,
+          "label": "先落盘再按用户订阅投递",
+          "end_line": 61
+        }
+      ]
+    },
+    {
+      "id": "loot-open",
+      "lane": "loot",
+      "col": 2,
+      "type": "frontend",
+      "label": "点击顶栏「掉落汇总」",
+      "sublabel": "原生入口显示新报告角标",
+      "width": 184,
+      "sources": [
+        {
+          "path": "integrations/mxu/github-update.patch",
+          "line": 1094,
+          "label": "每 5 秒检查新报告并打开原生窗口",
+          "end_line": 1151
+        },
+        {
+          "path": "tools/bjx-run.cs",
+          "line": 16,
+          "label": "主窗启动本机窗口",
+          "end_line": 17
+        }
+      ]
+    },
+    {
+      "id": "loot-view",
+      "lane": "loot",
+      "col": 3,
+      "type": "frontend",
+      "label": "选一轮查看首领明细",
+      "sublabel": "运行列表按时间排序，窗口自动刷新",
+      "width": 184,
+      "sources": [
+        {
+          "path": "tools/bjx-dungeon-loot-window.cs",
+          "line": 57,
+          "label": "左侧挑选运行，右侧阅读具体掉落",
+          "end_line": 76
+        },
+        {
+          "path": "tools/bjx-dungeon-loot-window.cs",
+          "line": 88,
+          "label": "每两秒读本地报告",
+          "end_line": 117
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "open",
+      "to": "channels",
+      "role": "main"
+    },
+    {
+      "from": "channels",
+      "to": "rules",
+      "role": "main"
+    },
+    {
+      "from": "rules",
+      "to": "test",
+      "label": "手动测试",
+      "role": "branch"
+    },
+    {
+      "from": "rules",
+      "to": "route",
+      "label": "读取规则",
+      "role": "main"
+    },
+    {
+      "from": "balance",
+      "to": "route",
+      "role": "main"
+    },
+    {
+      "from": "result",
+      "to": "route",
+      "role": "branch"
+    },
+    {
+      "from": "route",
+      "to": "send",
+      "label": "渠道已勾选",
+      "role": "main"
+    },
+    {
+      "from": "send",
+      "to": "status",
+      "role": "main"
+    },
+    {
+      "from": "open",
+      "to": "browse",
+      "role": "branch"
+    },
+    {
+      "from": "browse",
+      "to": "import",
+      "role": "main"
+    },
+    {
+      "from": "import",
+      "to": "select",
+      "role": "main"
+    },
+    {
+      "from": "select",
+      "to": "load",
+      "role": "main"
+    },
+    {
+      "from": "loot-end",
+      "to": "loot-save",
+      "role": "main"
+    },
+    {
+      "from": "loot-save",
+      "to": "loot-open",
+      "role": "main"
+    },
+    {
+      "from": "loot-open",
+      "to": "loot-view",
+      "role": "main"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "内置副本与个人脚本",
+      "items": [
+        "在 BJX 主窗口「添加任务」搜索秘境或首领名。内置包默认不勾选，只有用户选择后才加入运行。已有个人同 ID 功能包时，使用本机定义。个人脚本、任务队列、已关闭的任务在升级后继续使用。",
+        "功能市场可导入、更新和导出个人脚本；公开源码包及内测整包根据 examples/dungeon-*.example.json 重新生成内置副本目录。"
+      ]
+    },
+    {
+      "dot": "cyan",
+      "title": "副本掉落",
+      "items": [
+        "本轮结算后，本机先保存一份报告。主窗口「掉落汇总」显示新记录，左侧选运行，右侧按首领核对物品、数量和拾取状态。只有在通知设置启用相应渠道才发送邮件或企业微信。"
+      ]
+    }
+  ]
+}

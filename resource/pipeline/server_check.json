@@ -1,0 +1,12 @@
+{
+    "服务器状态检查": {
+        "focus": { "Node.Action.Starting": "BJX 正在查询代表服唯我独尊；维护或无法确认时跳过本次剩余任务并尝试发送邮件" },
+        "recognition": "DirectHit",
+        "action": "Custom",
+        "custom_action": "BJX_SERVER_CHECK",
+        "custom_action_param": {},
+        "target": [0, 0, 1, 1],
+        "pre_delay": 0,
+        "post_delay": 0
+    }
+}

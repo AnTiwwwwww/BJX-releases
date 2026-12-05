@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "id": "damo-yuhui",
+  "name": "达摩洞老一 · 余晖",
+  "version": "1.0",
+  "author": "BJX",
+  "description": "户外查周额，单人进入十人普通达摩洞。从人道 0/6 配齐队伍并点原生寻路，沿环道下行到余晖。近身后用武学助手站桩作战，1/6 退本查侠行点。可从人道 0/6 或 1/6 接续。先切无界输出心法，人物头像在左上，任务追踪页可见。",
+  "entry": "Enter",
+  "pipeline": {
+    "Enter": {
+      "recognition": "DirectHit", "action": "DungeonEnter",
+      "encounter": { "dungeon": "达摩洞", "areas": ["人道"], "total": 6 },
+      "next": ["BeforeYu", "AfterYu"]
+    },
+    "BeforeYu": {
+      "recognition": "OCR", "expected": "通关进度\\s*0\\s*/\\s*6", "roi": [75, 156, 260, 63],
+      "action": "DoNothing", "next": ["YuHui"]
+    },
+    "YuHui": {
+      "recognition": "DirectHit", "action": "DungeonBoss",
+      "encounter": { "boss": "余晖", "areas": ["人道"], "cleared": 0, "total": 6, "mode": "stationary", "prepare_party": true, "travel_seconds": 300 },
+      "next": ["AfterYu"]
+    },
+    "AfterYu": {
+      "recognition": "OCR", "expected": "通关进度\\s*1\\s*/\\s*6", "roi": [75, 156, 260, 63],
+      "action": "DoNothing", "next": ["Exit"]
+    },
+    "Exit": {
+      "recognition": "DirectHit", "action": "DungeonExitQuota",
+      "encounter": { "dungeon": "达摩洞", "areas": ["人道"], "total": 6 }
+    }
+  }
+}

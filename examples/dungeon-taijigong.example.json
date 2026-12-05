@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "id": "taijigong-solo",
+  "name": "太极宫 · 自动前三",
+  "version": "1.1",
+  "author": "BJX",
+  "description": "从户外查周额度进本，或在本内按进度接续。满员后寻路至马英俊，门前停滞时核实地图上的1-邢廷恩。首关领邢廷恩宝箱，再打许灵素。2/6与梁天火对话，在场内停步，核实侯青掉血和3/6后领取个人掉落。",
+  "entry": "Enter",
+  "pipeline": {
+    "Enter": {
+      "recognition": "DirectHit", "action": "DungeonEnter",
+      "encounter": { "dungeon": "太极宫", "areas": ["万春殿", "太极宫", "两仪殿前", "甘露门", "甘露殿前"], "total": 6 },
+      "next": ["BeforeMa", "AfterXing", "AfterXu", "ReadXuSuffix", "AfterHou"]
+    },
+    "BeforeMa": {
+      "recognition": "OCR", "expected": "通关进度\\s*0\\s*/\\s*6", "roi": [75, 156, 260, 63],
+      "action": "DoNothing", "next": ["MaYingjun"]
+    },
+    "MaYingjun": {
+      "recognition": "DirectHit", "action": "DungeonBoss",
+      "encounter": { "boss": "马英俊", "chest_owner": "邢廷恩", "areas": ["万春殿", "太极宫", "两仪殿前"], "cleared": 0, "total": 6, "mode": "stationary", "prepare_party": true, "travel_seconds": 180 },
+      "next": ["AfterXing"]
+    },
+    "AfterXing": {
+      "recognition": "OCR", "expected": "通关进度\\s*1\\s*/\\s*6", "roi": [75, 156, 260, 63],
+      "action": "DoNothing", "next": ["PathToGanlu"]
+    },
+    "PathToGanlu": {
+      "recognition": "DirectHit", "action": "DungeonPath",
+      "encounter": { "areas": ["两仪殿前", "甘露门"], "cleared": 1, "total": 6, "prepare_party": true },
+      "next": ["XuLingsu"]
+    },
+    "XuLingsu": {
+      "recognition": "DirectHit", "action": "DungeonBoss",
+      "encounter": { "boss": "许灵素", "areas": ["甘露门"], "cleared": 1, "total": 6, "mode": "stationary", "approach": "in_place", "travel_seconds": 180 },
+      "next": ["AfterXu", "ReadXuSuffix"]
+    },
+    "AfterXu": {
+      "recognition": "OCR", "expected": "通关进度\\s*2\\s*/\\s*6", "roi": [75, 156, 260, 63],
+      "action": "DoNothing", "next": ["InHouFight", "AfterXuConfirmed"]
+    },
+    "ReadXuSuffix": {
+      "recognition": "OCR", "expected": "^[￥¥]?\\s*通关进度\\s*276$", "roi": [75, 156, 260, 63],
+      "action": "DoNothing", "next": ["XuFraction"]
+    },
+    "XuFraction": {
+      "recognition": "OCR", "expected": "^进度\\s*[:：]?\\s*2\\s*/\\s*6$", "roi": [175, 169, 102, 39],
+      "action": "DoNothing", "next": ["InHouFight", "AfterXuConfirmed"]
+    },
+    "InHouFight": {
+      "recognition": "OCR", "expected": "^侯青\\s*[0-8]\\s*尺$", "roi": [675, 2, 415, 49],
+      "action": "DoNothing", "next": ["Houqing"]
+    },
+    "AfterXuConfirmed": {
+      "recognition": "DirectHit", "action": "DungeonPath",
+      "encounter": { "areas": ["甘露门", "甘露殿前", "甘露殿"], "cleared": 2, "total": 6, "prepare_party": true },
+      "next": ["Houqing"]
+    },
+    "Houqing": {
+      "recognition": "DirectHit", "action": "DungeonVictory",
+      "encounter": { "boss": "侯青", "areas": ["甘露门", "甘露殿前", "甘露殿"], "cleared": 2, "total": 6, "approach": "liang_dialogue" },
+      "next": ["AfterHou"]
+    },
+    "AfterHou": {
+      "recognition": "OCR", "expected": "通关进度\\s*3\\s*/\\s*6", "roi": [75, 156, 260, 63],
+      "action": "DoNothing"
+    }
+  }
+}

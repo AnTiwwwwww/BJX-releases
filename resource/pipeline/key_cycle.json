@@ -1,0 +1,11 @@
+{
+    "循环按键": {
+        "recognition": "DirectHit",
+        "action": "Custom",
+        "custom_action": "BJX_LOOP_SKILL_KEYS",
+        "custom_action_param": { "sequence": "1213141E1R" },
+        "focus": {
+            "Node.Action.Starting": "BJX 正在检查当前连接的无界窗口，准备循环按键"
+        }
+    }
+}

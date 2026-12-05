@@ -1,0 +1,72 @@
+{
+  "date": "2026-11-25",
+  "status": "pass",
+  "pipelineSha256": "950a3b069cb5c31b925004caaa7d4ee0557def58213a003e57555c165d8f7753",
+  "scope": "用合成的 1920×1080 画面和替身 Controller 在 MaaFramework 回放额度归零分支。用例覆盖双标记返回、面板停留、仅一项标记以及黑屏加载。",
+  "action": "核对 2 对 2、名剑币标签和零额度后发送一次 Esc；等待主界面两个标记。仅返回确认节点成功才结束。",
+  "cases": [
+    {
+      "case": "双标记确认返回",
+      "status": 3000,
+      "trace": [
+        "JJC 选择2对2",
+        "JJC 确认本周额度已用完",
+        "JJC 额度用完后确认主界面"
+      ]
+    },
+    {
+      "case": "面板仍在",
+      "status": 4000,
+      "trace": [
+        "JJC 选择2对2",
+        "JJC 确认本周额度已用完"
+      ]
+    },
+    {
+      "case": "花萼楼单标记",
+      "status": 4000,
+      "trace": [
+        "JJC 选择2对2",
+        "JJC 确认本周额度已用完"
+      ]
+    },
+    {
+      "case": "黑屏加载",
+      "status": 4000,
+      "trace": [
+        "JJC 选择2对2",
+        "JJC 确认本周额度已用完"
+      ]
+    }
+  ],
+  "route": {
+    "tool": "Archify 3.0.1",
+    "gates": {
+      "validate": "pass",
+      "deliver": "pass",
+      "check": "pass",
+      "browser-check": "pass"
+    },
+    "browserPreviewChecks": {
+      "containment": "pass",
+      "themeStates": "pass",
+      "readability": "pass",
+      "viewerChrome": "pass",
+      "captures": "pass"
+    },
+    "candidateSha256": "bf89386c5086778c9bcf20bece7579022e6e6954f351978a455696e6138d0942",
+    "htmlSha256": "3af7c852c07dec52405ba8999a2c6da4a9dcf4eafcc23f1136b9e9ab3ac47ed0",
+    "sourceSnapshotSha256": "45ce995f02a14868551dbe295ce1c83b5b5e28e174eed822069d55eff941c354",
+    "sourceRevision": "85e3a95f6add23031cfdee238581bbc8f63a6c8c",
+    "inspectedPreviews": [
+      {
+        "file": "visual-check/bjx-jjc-route.visual-check.1440x900.light.png",
+        "sha256": "31ba12ff7d8906a36d0a006e90ce0f29f080774cb1f5ad520d8e6df6228d5c27"
+      },
+      {
+        "file": "visual-check/bjx-jjc-route.visual-check.2048x1320.light.png",
+        "sha256": "700388a6f52d9e17e34fa8db9593f7c205128ff93daa7f7545ddcc7496aaa839"
+      }
+    ]
+  }
+}

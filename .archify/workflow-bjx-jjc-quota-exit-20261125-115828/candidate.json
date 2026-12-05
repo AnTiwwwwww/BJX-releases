@@ -1,0 +1,557 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "JJC 2 对 2 连排与结算",
+    "locale": "zh-CN",
+    "quality_profile": "showcase",
+    "output": ".archify/workflow-bjx-jjc-quota-exit-20261125-115828/bjx-jjc-route.html",
+    "repository": {
+      "url": "https://github.com/AnTiwwwwww/BJX.git",
+      "revision": "85e3a95f6add23031cfdee238581bbc8f63a6c8c",
+      "link_mode": "local-only"
+    }
+  },
+  "lanes": [
+    {
+      "id": "existing",
+      "label": "已有队列"
+    },
+    {
+      "id": "navigation",
+      "label": "入口与匹配"
+    },
+    {
+      "id": "quota-exit",
+      "label": "额度归零后退出"
+    },
+    {
+      "id": "follow",
+      "label": "开赛后跟随"
+    },
+    {
+      "id": "settlement",
+      "label": "结算、返回与续排"
+    }
+  ],
+  "mainPath": [
+    "main",
+    "competition",
+    "arena",
+    "tab",
+    "submit",
+    "wait",
+    "pick"
+  ],
+  "nodes": [
+    {
+      "id": "already",
+      "lane": "existing",
+      "col": 3,
+      "type": "backend",
+      "width": 145,
+      "label": "沿用当前排队",
+      "sublabel": "识别取消匹配或预计排队",
+      "sources": [
+        {
+          "path": "resource/pipeline/jjc_queue.json",
+          "line": 49,
+          "end_line": 81
+        },
+        {
+          "path": "resource/pipeline/jjc_queue.json",
+          "line": 144,
+          "end_line": 159
+        }
+      ]
+    },
+    {
+      "id": "main",
+      "lane": "navigation",
+      "col": 0,
+      "type": "security",
+      "width": 145,
+      "label": "确认窗口与主界面",
+      "sublabel": "同帧确认花萼楼和菜单",
+      "sources": [
+        {
+          "path": "resource/pipeline/jjc_queue.json",
+          "line": 2,
+          "end_line": 34
+        },
+        {
+          "path": "tools/bjx-session-actions.cs",
+          "line": 31,
+          "end_line": 49
+        },
+        {
+          "path": "tools/bjx-login-maa.cs",
+          "line": 295,
+          "end_line": 346
+        }
+      ]
+    },
+    {
+      "id": "competition",
+      "lane": "navigation",
+      "col": 1,
+      "type": "frontend",
+      "width": 136,
+      "label": "点击竞技",
+      "sublabel": "核对菜单中的秘境和竞技",
+      "sources": [
+        {
+          "path": "resource/pipeline/jjc_queue.json",
+          "line": 35,
+          "end_line": 48
+        }
+      ]
+    },
+    {
+      "id": "arena",
+      "lane": "navigation",
+      "col": 2,
+      "type": "frontend",
+      "width": 144,
+      "label": "点击名剑大会",
+      "sublabel": "核对大侠之路与竖排卡片",
+      "sources": [
+        {
+          "path": "resource/pipeline/jjc_queue.json",
+          "line": 49,
+          "end_line": 67
+        }
+      ]
+    },
+    {
+      "id": "tab",
+      "lane": "navigation",
+      "col": 3,
+      "type": "frontend",
+      "width": 138,
+      "label": "点击 2 对 2",
+      "sublabel": "确认大会标题和底部页签",
+      "sources": [
+        {
+          "path": "resource/pipeline/jjc_queue.json",
+          "line": 63,
+          "end_line": 86
+        }
+      ]
+    },
+    {
+      "id": "submit",
+      "lane": "navigation",
+      "col": 4,
+      "type": "security",
+      "width": 154,
+      "label": "核对名剑币并提交",
+      "sublabel": "仅正额度才点所选匹配",
+      "sources": [
+        {
+          "path": "resource/pipeline/jjc_queue.json",
+          "line": 82,
+          "end_line": 143
+        },
+        {
+          "path": "interface.json",
+          "line": 217,
+          "end_line": 237
+        }
+      ]
+    },
+    {
+      "id": "wait",
+      "lane": "navigation",
+      "col": 5,
+      "type": "messagebus",
+      "width": 149,
+      "label": "确认入场并等待开赛",
+      "sublabel": "匹配成功时点击确认进入",
+      "sources": [
+        {
+          "path": "resource/pipeline/jjc_queue.json",
+          "line": 137,
+          "end_line": 217
+        }
+      ]
+    },
+    {
+      "id": "pick",
+      "lane": "follow",
+      "col": 5,
+      "type": "frontend",
+      "width": 149,
+      "label": "点击第一个目标图标",
+      "sublabel": "在比赛中确认 [A+1] 标签",
+      "sources": [
+        {
+          "path": "resource/pipeline/jjc_queue.json",
+          "line": 201,
+          "end_line": 232
+        }
+      ]
+    },
+    {
+      "id": "card",
+      "lane": "follow",
+      "col": 4,
+      "type": "frontend",
+      "width": 153,
+      "label": "打开目标人物名片",
+      "sublabel": "识别上方血量后点目标头像",
+      "sources": [
+        {
+          "path": "resource/pipeline/jjc_queue.json",
+          "line": 233,
+          "end_line": 247
+        }
+      ]
+    },
+    {
+      "id": "more",
+      "lane": "follow",
+      "col": 3,
+      "type": "frontend",
+      "width": 140,
+      "label": "点击名片右上更多",
+      "sublabel": "同时核对空间和更多",
+      "sources": [
+        {
+          "path": "resource/pipeline/jjc_queue.json",
+          "line": 248,
+          "end_line": 263
+        }
+      ]
+    },
+    {
+      "id": "following",
+      "lane": "follow",
+      "col": 2,
+      "type": "frontend",
+      "width": 150,
+      "label": "点击跟随",
+      "sublabel": "核对查看装备和跟随",
+      "sources": [
+        {
+          "path": "resource/pipeline/jjc_queue.json",
+          "line": 264,
+          "end_line": 287
+        }
+      ]
+    },
+    {
+      "id": "settlement-check",
+      "lane": "follow",
+      "col": 1,
+      "type": "backend",
+      "width": 150,
+      "label": "识别赛后页面",
+      "sublabel": "开赛未确认时也能进入结算",
+      "sources": [
+        {
+          "path": "resource/pipeline/jjc_queue.json",
+          "line": 151,
+          "end_line": 199
+        },
+        {
+          "path": "resource/pipeline/jjc_queue.json",
+          "line": 275,
+          "end_line": 317
+        }
+      ]
+    },
+    {
+      "id": "settlement-actions",
+      "lane": "settlement",
+      "col": 1,
+      "type": "frontend",
+      "width": 166,
+      "label": "结算并离开名剑大会",
+      "sublabel": "全场最佳点下一步，结算表点离开",
+      "sources": [
+        {
+          "path": "resource/pipeline/jjc_queue.json",
+          "line": 288,
+          "end_line": 317
+        }
+      ]
+    },
+    {
+      "id": "home",
+      "lane": "settlement",
+      "col": 2,
+      "type": "backend",
+      "width": 145,
+      "label": "回到主界面计入一局",
+      "sublabel": "加载后核对花萼楼和菜单",
+      "sources": [
+        {
+          "path": "resource/pipeline/jjc_queue.json",
+          "line": 25,
+          "end_line": 34
+        },
+        {
+          "path": "resource/pipeline/jjc_queue.json",
+          "line": 318,
+          "end_line": 330
+        }
+      ]
+    },
+    {
+      "id": "rounds-done",
+      "lane": "settlement",
+      "col": 3,
+      "type": "backend",
+      "width": 149,
+      "label": "打满所选局数",
+      "sublabel": "结束 JJC 任务",
+      "sources": [
+        {
+          "path": "interface.json",
+          "line": 238,
+          "end_line": 265
+        },
+        {
+          "path": "resource/pipeline/jjc_queue.json",
+          "line": 318,
+          "end_line": 335
+        }
+      ]
+    },
+    {
+      "id": "again",
+      "lane": "settlement",
+      "col": 0,
+      "type": "backend",
+      "width": 145,
+      "label": "进入下一局",
+      "sublabel": "重新检查窗口和名剑币",
+      "sources": [
+        {
+          "path": "resource/pipeline/jjc_queue.json",
+          "line": 318,
+          "end_line": 330
+        }
+      ]
+    },
+    {
+      "id": "quota-close",
+      "lane": "quota-exit",
+      "col": 3,
+      "type": "frontend",
+      "width": 152,
+      "label": "名剑币为 0 时按 Esc",
+      "sublabel": "关闭名剑大会，不进入排队",
+      "sources": [
+        {
+          "path": "resource/pipeline/jjc_queue.json",
+          "line": 92,
+          "end_line": 117,
+          "label": "识别2对2、额度标签与零，按一次Esc并确认主界面"
+        }
+      ]
+    },
+    {
+      "id": "quota-home",
+      "lane": "quota-exit",
+      "col": 2,
+      "type": "backend",
+      "width": 152,
+      "label": "确认主界面后结束",
+      "sublabel": "同帧核对花萼楼和菜单",
+      "sources": [
+        {
+          "path": "resource/pipeline/jjc_queue.json",
+          "line": 92,
+          "end_line": 117,
+          "label": "识别2对2、额度标签与零，按一次Esc并确认主界面"
+        }
+      ]
+    },
+    {
+      "id": "quota-failed",
+      "lane": "quota-exit",
+      "col": 4,
+      "type": "security",
+      "width": 148,
+      "label": "超时报告失败",
+      "sublabel": "6秒内未确认主界面",
+      "sources": [
+        {
+          "path": "resource/pipeline/jjc_queue.json",
+          "line": 92,
+          "end_line": 117,
+          "label": "识别2对2、额度标签与零，按一次Esc并确认主界面"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "main",
+      "to": "competition",
+      "role": "main"
+    },
+    {
+      "from": "competition",
+      "to": "arena",
+      "role": "main"
+    },
+    {
+      "from": "arena",
+      "to": "tab",
+      "role": "main"
+    },
+    {
+      "from": "tab",
+      "to": "submit",
+      "role": "main"
+    },
+    {
+      "from": "submit",
+      "to": "wait",
+      "role": "main",
+      "label": "等待入场"
+    },
+    {
+      "from": "arena",
+      "to": "already",
+      "role": "branch",
+      "label": "已排队",
+      "fromSide": "top",
+      "toSide": "left"
+    },
+    {
+      "from": "tab",
+      "to": "already",
+      "role": "branch",
+      "label": "已排队",
+      "fromSide": "top",
+      "toSide": "bottom"
+    },
+    {
+      "from": "already",
+      "to": "wait",
+      "role": "branch",
+      "fromSide": "right",
+      "toSide": "top"
+    },
+    {
+      "from": "wait",
+      "to": "pick",
+      "role": "main",
+      "label": "比赛计时"
+    },
+    {
+      "from": "wait",
+      "to": "settlement-check",
+      "role": "branch",
+      "label": "已出现赛后页面"
+    },
+    {
+      "from": "pick",
+      "to": "card",
+      "role": "main",
+      "fromSide": "left",
+      "toSide": "right"
+    },
+    {
+      "from": "card",
+      "to": "more",
+      "role": "main",
+      "fromSide": "left",
+      "toSide": "right"
+    },
+    {
+      "from": "more",
+      "to": "following",
+      "role": "main",
+      "fromSide": "left",
+      "toSide": "right"
+    },
+    {
+      "from": "following",
+      "to": "settlement-check",
+      "role": "main",
+      "fromSide": "left",
+      "toSide": "right"
+    },
+    {
+      "from": "settlement-check",
+      "to": "settlement-actions",
+      "role": "main",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "from": "settlement-actions",
+      "to": "home",
+      "role": "main",
+      "label": "等待加载"
+    },
+    {
+      "from": "home",
+      "to": "rounds-done",
+      "role": "branch"
+    },
+    {
+      "from": "home",
+      "to": "again",
+      "role": "return",
+      "label": "仍需下一局",
+      "fromSide": "bottom",
+      "toSide": "bottom",
+      "route": "bottom-channel"
+    },
+    {
+      "from": "again",
+      "to": "main",
+      "role": "return",
+      "fromSide": "top",
+      "toSide": "bottom"
+    },
+    {
+      "from": "tab",
+      "to": "quota-close",
+      "role": "branch",
+      "label": "额度为0",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "from": "quota-close",
+      "to": "quota-home",
+      "role": "main",
+      "fromSide": "left",
+      "toSide": "right"
+    },
+    {
+      "from": "quota-close",
+      "to": "quota-failed",
+      "role": "error",
+      "fromSide": "right",
+      "toSide": "left"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "局数与额度",
+      "items": [
+        "默认打到代币上限，也可选固定 1 至 3 局。支持跨服和组队匹配。",
+        "赛后确认离场及回主界面才计一局。续排前重新读取名剑币；额度为零时只按一次 Esc，6秒内确认回到主界面才结束。"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "识别等待",
+      "items": [
+        "窗口检查最多等前台 30 秒。提交前每步最多等 6 秒，提交后 最多 60 秒确认排队、匹配成功或入场。",
+        "排队时也观察匹配成功弹窗。标题与确认进入同帧出现时点击一次，继续观察排队、入场或赛后页面。",
+        "开赛核对比分条和有效计时，右侧我方徽标门槛为 0.65。跟随控件最多等 6 秒，等待开赛和跟随时也识别赛后页面。",
+        "主界面允许花萼楼文字带前缀。全场最佳页后若游戏已传回则直接确认主界面。等待可手动停止。"
+      ]
+    }
+  ]
+}

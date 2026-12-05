@@ -1,0 +1,252 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "BJX 可编辑连招",
+    "locale": "zh-CN",
+    "quality_profile": "showcase",
+    "output": ".archify/workflow-bjx-key-cycle-20261123-104225/bjx-key-cycle-route.html",
+    "repository": {
+      "url": "https://github.com/AnTiwwwwww/BJX.git",
+      "revision": "9161511f1a21644c39f34f1f4ebfa5f4b4eb19ec",
+      "link_mode": "local-only"
+    }
+  },
+  "lanes": [
+    {
+      "id": "options",
+      "label": "设置与窗口检查"
+    },
+    {
+      "id": "loop",
+      "label": "循环发键"
+    },
+    {
+      "id": "end",
+      "label": "停止与退出",
+      "variant": "exception"
+    }
+  ],
+  "mainPath": [
+    "choose",
+    "parse",
+    "bind",
+    "press",
+    "delay"
+  ],
+  "nodes": [
+    {
+      "id": "choose",
+      "lane": "options",
+      "col": 0,
+      "type": "frontend",
+      "label": "设置连招顺序",
+      "sublabel": "默认 1213141E1R，任务默认不勾选",
+      "width": 173,
+      "sources": [
+        {
+          "path": "interface.json",
+          "line": 159,
+          "end_line": 168
+        },
+        {
+          "path": "interface.json",
+          "line": 329,
+          "end_line": 348
+        },
+        {
+          "path": "resource/pipeline/key_cycle.json",
+          "line": 1,
+          "end_line": 11
+        }
+      ]
+    },
+    {
+      "id": "parse",
+      "lane": "options",
+      "col": 1,
+      "type": "backend",
+      "label": "读取输入",
+      "sublabel": "1 至 64 个字母或数字，大小写等效",
+      "width": 173,
+      "sources": [
+        {
+          "path": "tools/bjx-session-actions.cs",
+          "line": 51,
+          "end_line": 63
+        }
+      ]
+    },
+    {
+      "id": "bind",
+      "lane": "loop",
+      "col": 1,
+      "type": "security",
+      "label": "绑定无界窗口",
+      "sublabel": "核对窗口身份、1920×1080 和前台",
+      "width": 173,
+      "sources": [
+        {
+          "path": "tools/bjx-session-actions.cs",
+          "line": 64,
+          "end_line": 68
+        },
+        {
+          "path": "tools/bjx-login-maa.cs",
+          "line": 20,
+          "end_line": 37
+        }
+      ]
+    },
+    {
+      "id": "press",
+      "lane": "loop",
+      "col": 2,
+      "type": "backend",
+      "label": "按当前键",
+      "sublabel": "每次发送前重新核对窗口与前台",
+      "width": 173,
+      "sources": [
+        {
+          "path": "tools/bjx-session-actions.cs",
+          "line": 69,
+          "end_line": 75
+        },
+        {
+          "path": "tools/bjx-login-maa.cs",
+          "line": 222,
+          "end_line": 230
+        }
+      ]
+    },
+    {
+      "id": "delay",
+      "lane": "loop",
+      "col": 3,
+      "type": "backend",
+      "label": "等待下一键",
+      "sublabel": "1 后等 3 秒，其余键后等 1 秒",
+      "width": 173,
+      "sources": [
+        {
+          "path": "tools/bjx-session-actions.cs",
+          "line": 69,
+          "end_line": 75
+        },
+        {
+          "path": "tools/bjx-login-maa.cs",
+          "line": 39,
+          "end_line": 48
+        }
+      ]
+    },
+    {
+      "id": "fail",
+      "lane": "end",
+      "col": 0,
+      "type": "security",
+      "label": "报告失败并停队列",
+      "sublabel": "输入无效、窗口异常或 30 秒未切回",
+      "width": 173,
+      "sources": [
+        {
+          "path": "tools/bjx-session-actions.cs",
+          "line": 60,
+          "end_line": 79
+        },
+        {
+          "path": "tools/bjx-session-actions.cs",
+          "line": 140,
+          "end_line": 146
+        },
+        {
+          "path": "tools/bjx-login-maa.cs",
+          "line": 269,
+          "end_line": 287
+        }
+      ]
+    },
+    {
+      "id": "stop",
+      "lane": "end",
+      "col": 4,
+      "type": "backend",
+      "label": "响应停止",
+      "sublabel": "中断当前等待，释放窗口租约",
+      "width": 173,
+      "sources": [
+        {
+          "path": "tools/bjx-session-actions.cs",
+          "line": 64,
+          "end_line": 79
+        },
+        {
+          "path": "tools/bjx-login-maa.cs",
+          "line": 39,
+          "end_line": 48
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "id": "choose-parse",
+      "from": "choose",
+      "to": "parse",
+      "variant": "default"
+    },
+    {
+      "id": "parse-bind",
+      "from": "parse",
+      "to": "bind",
+      "variant": "default"
+    },
+    {
+      "id": "bind-press",
+      "from": "bind",
+      "to": "press",
+      "variant": "default"
+    },
+    {
+      "id": "press-delay",
+      "from": "press",
+      "to": "delay",
+      "variant": "default"
+    },
+    {
+      "id": "next-key",
+      "from": "delay",
+      "to": "press",
+      "variant": "dashed",
+      "label": "下一键，末尾回到首键",
+      "role": "return",
+      "fromSide": "top",
+      "toSide": "top",
+      "route": "up-channel"
+    },
+    {
+      "id": "invalid",
+      "from": "parse",
+      "to": "fail",
+      "variant": "security",
+      "label": "格式错误",
+      "role": "error"
+    },
+    {
+      "id": "lost-window",
+      "from": "press",
+      "to": "fail",
+      "variant": "security",
+      "label": "窗口检查失败",
+      "role": "error"
+    },
+    {
+      "id": "cancel",
+      "from": "delay",
+      "to": "stop",
+      "variant": "dashed",
+      "label": "停止",
+      "role": "branch"
+    }
+  ]
+}

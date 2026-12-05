@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "kind": "redacted-validation-summary",
+  "description": "从原始回执提取的公开摘要，省略本机路径及命令行；不替代原始 Archify 回执。",
+  "diagram_type": "workflow",
+  "tool_version": "3.0.1",
+  "source_revision": "5f37ac3ad1b8b608d21252183259bd22cd1c8812",
+  "specification": {
+    "sha256": "28e45cd6566b1bce18ad1e8203daa41b91c5baefe7e53ea50f77e6ad2b3a740b",
+    "file": "candidate.json",
+    "bytes": 157329
+  },
+  "artifact": {
+    "sha256": "2e24cbefce4092ce5dccd46b07a70d7afd8fce68e4c54daef68881ece2a59b22",
+    "file": "bjx-session-route.html",
+    "bytes": 1068666
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "pass"
+  },
+  "diagnostics": [],
+  "browser_evidence": "pass",
+  "visual_review": "pass",
+  "source_snapshot_sha256": "74f4c23fea3b102b2d80ffdb335ac610210b4e8aee70ff3975ad060157913222"
+}

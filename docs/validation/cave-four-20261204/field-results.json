@@ -1,0 +1,1195 @@
+{
+  "period": "2026-12-04",
+  "archives": [
+    {
+      "id": "7a0cc275-024d-4bdd-9685-cd11e7e5230d",
+      "role": "祖银",
+      "status": "error",
+      "start": "10:39:41",
+      "end": "10:43:33",
+      "seconds": 232,
+      "stages": {
+        "0": "10:42:02"
+      },
+      "fights": {},
+      "defeats": {},
+      "kind": "cave",
+      "failure": "无法核对助战卡选择变更，未提交召请"
+    },
+    {
+      "id": "076dc60a-9ed0-4a54-962a-f5af751ea144",
+      "role": "祖银",
+      "status": "error",
+      "start": "10:43:33",
+      "end": "10:45:13",
+      "seconds": 99,
+      "stages": {
+        "0": "10:43:42"
+      },
+      "fights": {},
+      "defeats": {},
+      "kind": "cave",
+      "failure": "无法核对助战卡选择变更，未提交召请"
+    },
+    {
+      "id": "486cf82a-f93b-4bfd-95d9-9b5044989975",
+      "role": "祖银",
+      "status": "error",
+      "start": "10:45:13",
+      "end": "10:46:52",
+      "seconds": 99,
+      "stages": {
+        "0": "10:45:21"
+      },
+      "fights": {},
+      "defeats": {},
+      "kind": "cave",
+      "failure": "无法核对助战卡选择变更，未提交召请"
+    },
+    {
+      "id": "8c916570-7288-4dbd-932e-cc6a430f72ec",
+      "role": "云雪河",
+      "status": "error",
+      "start": "10:47:51",
+      "end": "11:10:31",
+      "seconds": 1360,
+      "stages": {
+        "0": "10:49:49",
+        "1": "10:59:50",
+        "2": "11:00:19",
+        "3": "11:02:15"
+      },
+      "fights": {
+        "骆耀阳": "10:55:51"
+      },
+      "defeats": {
+        "骆耀阳": "10:59:50"
+      },
+      "kind": "cave",
+      "failure": "副本脚本超时，无法确认指定首领韦柔丝"
+    },
+    {
+      "id": "9c906efa-13cc-405c-9a74-118d97fd5120",
+      "role": "祖银",
+      "status": "error",
+      "start": "11:12:29",
+      "end": "11:51:26",
+      "seconds": 2337,
+      "stages": {
+        "0": "11:14:33",
+        "1": "11:24:19",
+        "2": "11:24:48",
+        "3": "11:26:45",
+        "4": "11:32:08",
+        "5": "11:35:30"
+      },
+      "fights": {
+        "骆耀阳": "11:20:59",
+        "韦柔丝": "11:28:19",
+        "宋泉": "11:36:17"
+      },
+      "defeats": {
+        "骆耀阳": "11:24:19",
+        "韦柔丝": "11:32:24"
+      },
+      "kind": "cave",
+      "failure": "副本脚本超时，无法确认指定首领掉血、阶段推进或击杀进度"
+    },
+    {
+      "id": "fb95aa71-8c8c-4aad-a587-4f22a4f4c83e",
+      "role": "橘子獭獭",
+      "status": "error",
+      "start": "11:51:30",
+      "end": "11:53:06",
+      "seconds": 96,
+      "stages": {},
+      "fights": {},
+      "defeats": {},
+      "kind": "cave",
+      "failure": "读取侠行点后未能确认回到主界面"
+    },
+    {
+      "id": "1ca578af-1d73-4aec-936f-700fbdbbfa14",
+      "role": "五包橘子",
+      "status": "error",
+      "start": "11:53:10",
+      "end": "11:56:17",
+      "seconds": 187,
+      "stages": {},
+      "fights": {},
+      "defeats": {},
+      "kind": "login",
+      "failure": null
+    },
+    {
+      "id": "c0089abe-d3fb-4eb4-b295-2358c76b6c2c",
+      "role": "五包橘子",
+      "status": "success",
+      "start": "11:57:18",
+      "end": "11:58:05",
+      "seconds": 47,
+      "stages": {},
+      "fights": {},
+      "defeats": {},
+      "kind": "login",
+      "failure": null
+    },
+    {
+      "id": "860adde7-9362-4335-958c-578382c6d290",
+      "role": "五包橘子",
+      "status": "error",
+      "start": "12:01:56",
+      "end": "12:02:37",
+      "seconds": 42,
+      "stages": {},
+      "fights": {},
+      "defeats": {},
+      "kind": "cave",
+      "failure": "副本脚本超时，无法确认快捷检查后返回原角色主界面"
+    },
+    {
+      "id": "4c222101-3038-4bcb-9457-9994b4021eac",
+      "role": "五包橘子",
+      "status": "error",
+      "start": "12:03:35",
+      "end": "12:17:10",
+      "seconds": 814,
+      "stages": {
+        "0": "12:04:50",
+        "1": "12:16:31"
+      },
+      "fights": {
+        "骆耀阳": "12:09:48"
+      },
+      "defeats": {
+        "骆耀阳": "12:16:31"
+      },
+      "kind": "cave",
+      "failure": "需要进入指定副本区域并显示角色和任务或队伍面板"
+    },
+    {
+      "id": "b10444ed-6514-46c7-9e7a-9ea7458f6727",
+      "role": "橘子獭獭",
+      "status": "error",
+      "start": "12:17:18",
+      "end": "12:22:45",
+      "seconds": 327,
+      "stages": {
+        "0": "12:19:17"
+      },
+      "fights": {},
+      "defeats": {},
+      "kind": "cave",
+      "failure": "未能确认下一画面，最后节点 BJXMarket.yizhiku-complete.FirstMapMarker"
+    },
+    {
+      "id": "831a7948-2ba9-4c59-a678-53751f130f6a",
+      "role": "云雪河",
+      "status": "error",
+      "start": "12:22:49",
+      "end": "12:54:47",
+      "seconds": 1918,
+      "stages": {
+        "3": "12:24:50",
+        "4": "12:37:25",
+        "5": "12:40:50",
+        "6": "12:46:07"
+      },
+      "fights": {
+        "韦柔丝": "12:28:46",
+        "宋泉": "12:41:37"
+      },
+      "defeats": {
+        "韦柔丝": "12:37:43",
+        "宋泉": "12:46:25"
+      },
+      "kind": "cave",
+      "failure": "副本脚本超时，无法确认寻路到具名首领八尺内"
+    },
+    {
+      "id": "79d97721-07a3-4e17-9eb0-8fe3149df198",
+      "role": "云雪河",
+      "status": "error",
+      "start": "12:55:45",
+      "end": "13:04:59",
+      "seconds": 553,
+      "stages": {
+        "6": "12:55:55"
+      },
+      "fights": {},
+      "defeats": {},
+      "kind": "cave",
+      "failure": "副本脚本超时，无法确认寻路到具名首领八尺内"
+    },
+    {
+      "id": "4ace8dea-c9ed-4e2c-b374-1f7bc13762c6",
+      "role": "云雪河",
+      "status": "error",
+      "start": "13:05:09",
+      "end": "13:30:01",
+      "seconds": 1493,
+      "stages": {
+        "6": "13:05:19",
+        "7": "13:10:37",
+        "8": "13:20:43",
+        "9": "13:27:28"
+      },
+      "fights": {
+        "伍靖远": "13:06:31",
+        "苏什": "13:12:26",
+        "芭德": "13:22:31"
+      },
+      "defeats": {
+        "伍靖远": "13:10:37",
+        "苏什": "13:20:43",
+        "芭德": "13:27:28"
+      },
+      "kind": "cave",
+      "failure": "副本脚本超时，无法确认芭德终场对白结束后的原角色 9/9 主界面"
+    },
+    {
+      "id": "95610052-e05d-43d2-a986-fac86e7d2400",
+      "role": "云雪河",
+      "status": "error",
+      "start": "13:30:16",
+      "end": "13:32:57",
+      "seconds": 161,
+      "stages": {
+        "9": "13:30:25"
+      },
+      "fights": {},
+      "defeats": {},
+      "kind": "cave",
+      "failure": "副本脚本超时，无法确认芭德终场对白结束后的原角色 9/9 主界面"
+    },
+    {
+      "id": "b8ce9b5f-638c-49df-8d16-3b72c02f69d4",
+      "role": "云雪河",
+      "status": "error",
+      "start": "13:37:00",
+      "end": "13:39:41",
+      "seconds": 161,
+      "stages": {
+        "9": "13:37:10"
+      },
+      "fights": {},
+      "defeats": {},
+      "kind": "cave",
+      "failure": "副本脚本超时，无法确认芭德终场对白结束后的原角色 9/9 主界面"
+    },
+    {
+      "id": "ad2c08ad-2efe-4d57-8853-76f2ca4356b8",
+      "role": "云雪河",
+      "status": "success",
+      "start": "13:41:53",
+      "end": "13:44:36",
+      "seconds": 163,
+      "stages": {
+        "9": "13:42:02"
+      },
+      "fights": {},
+      "defeats": {},
+      "kind": "cave",
+      "failure": null
+    },
+    {
+      "id": "036c5eb6-bd5e-4426-9eab-bd2c65c390e5",
+      "role": "祖银",
+      "status": "error",
+      "start": "13:44:42",
+      "end": "14:20:25",
+      "seconds": 2143,
+      "stages": {
+        "5": "13:45:39",
+        "6": "13:53:58",
+        "7": "14:00:10",
+        "8": "14:11:58",
+        "9": "14:17:51"
+      },
+      "fights": {
+        "宋泉": "13:46:44",
+        "伍靖远": "13:56:36",
+        "苏什": "14:02:00",
+        "芭德": "14:13:51"
+      },
+      "defeats": {
+        "宋泉": "13:54:16",
+        "伍靖远": "14:00:10",
+        "苏什": "14:11:58",
+        "芭德": "14:17:51"
+      },
+      "kind": "cave",
+      "failure": "副本脚本超时，无法确认芭德终场对白结束后的原角色 9/9 主界面"
+    },
+    {
+      "id": "029ed779-057b-4f2c-a969-085eec838172",
+      "role": "祖银",
+      "status": "success",
+      "start": "14:20:31",
+      "end": "14:23:13",
+      "seconds": 162,
+      "stages": {
+        "9": "14:20:40"
+      },
+      "fights": {},
+      "defeats": {},
+      "kind": "cave",
+      "failure": null
+    },
+    {
+      "id": "a6e16ed7-31ab-40b9-88eb-b577428de5fd",
+      "role": "五包橘子",
+      "status": "error",
+      "start": "14:23:17",
+      "end": "14:24:33",
+      "seconds": 76,
+      "stages": {
+        "3": "14:24:12"
+      },
+      "fights": {},
+      "defeats": {},
+      "kind": "cave",
+      "failure": "无法读全召请面板的侠客、职责和体力"
+    },
+    {
+      "id": "c78164db-afa9-46fc-b968-8feb055967bd",
+      "role": "橘子獭獭",
+      "status": "error",
+      "start": "14:24:37",
+      "end": "15:33:00",
+      "seconds": 4103,
+      "stages": {
+        "0": "14:26:41",
+        "1": "14:37:56",
+        "2": "14:38:26",
+        "3": "14:40:23",
+        "4": "14:49:10",
+        "5": "14:52:37",
+        "6": "15:01:53",
+        "7": "15:11:04",
+        "8": "15:20:32",
+        "9": "15:31:10"
+      },
+      "fights": {
+        "骆耀阳": "14:31:36",
+        "韦柔丝": "14:41:54",
+        "宋泉": "14:53:24",
+        "伍靖远": "15:04:24",
+        "苏什": "15:12:56",
+        "芭德": "15:22:25"
+      },
+      "defeats": {
+        "骆耀阳": "14:37:56",
+        "韦柔丝": "14:49:30",
+        "宋泉": "15:02:15",
+        "伍靖远": "15:11:04",
+        "苏什": "15:20:32",
+        "芭德": "15:31:10"
+      },
+      "kind": "cave",
+      "failure": "掉落读取连续四帧未确认同一存活角色，已停止操作"
+    },
+    {
+      "id": "ac4b4cd2-2369-477a-8324-37272ea7b383",
+      "role": "橘子獭獭",
+      "status": "error",
+      "start": "15:33:04",
+      "end": "15:34:55",
+      "seconds": 111,
+      "stages": {
+        "9": "15:33:57"
+      },
+      "fights": {},
+      "defeats": {},
+      "kind": "cave",
+      "failure": "未能确认下一画面，最后节点 BJXMarket.yizhiku-complete.Resume"
+    },
+    {
+      "id": "19e13586-a653-4413-a29b-a0499a49f78d",
+      "role": "橘子獭獭",
+      "status": "error",
+      "start": "15:37:05",
+      "end": "15:40:12",
+      "seconds": 186,
+      "stages": {},
+      "fights": {},
+      "defeats": {},
+      "kind": "cave",
+      "failure": null
+    },
+    {
+      "id": "6fe8f9b3-9c9b-4e7b-aee4-cfb20d1c6027",
+      "role": "五包橘子",
+      "status": "error",
+      "start": "15:40:15",
+      "end": "15:43:21",
+      "seconds": 186,
+      "stages": {},
+      "fights": {},
+      "defeats": {},
+      "kind": "cave",
+      "failure": null
+    },
+    {
+      "id": "9b4c013d-a20f-42b9-b24b-8e15d24b803d",
+      "role": "五包橘子",
+      "status": "error",
+      "start": "15:44:51",
+      "end": "15:49:23",
+      "seconds": 271,
+      "stages": {
+        "3": "15:45:44"
+      },
+      "fights": {
+        "韦柔丝": "15:48:01"
+      },
+      "defeats": {},
+      "kind": "cave",
+      "failure": "副本脚本超时，无法确认本人及九位存活侠客"
+    },
+    {
+      "id": "4a4b761e-5657-4028-b64c-066157947225",
+      "role": "五包橘子",
+      "status": "error",
+      "start": "15:50:23",
+      "end": "15:50:40",
+      "seconds": 17,
+      "stages": {},
+      "fights": {},
+      "defeats": {},
+      "kind": "cave",
+      "failure": "无法确认秘境内外或角色身份（角色 五包橘子，气血 50496，小地图 未读到，退出 未识别，进度 未读到，寻路 未识别，召请 未识别）"
+    },
+    {
+      "id": "2f6c62e2-23c2-4cda-8216-bfa08ed8cd2b",
+      "role": "五包橘子",
+      "status": "error",
+      "start": "15:52:48",
+      "end": "15:54:06",
+      "seconds": 78,
+      "stages": {
+        "3": "15:52:56"
+      },
+      "fights": {},
+      "defeats": {},
+      "kind": "cave",
+      "failure": "无法确认满员，队伍面板须显示本人及所选九位仍有生命的实际出战侠客"
+    },
+    {
+      "id": "f31c2faf-e5ca-4067-9bfb-05e07a340a01",
+      "role": "橘子獭獭",
+      "status": "success",
+      "start": "15:55:50",
+      "end": "15:58:23",
+      "seconds": 153,
+      "stages": {
+        "9": "15:56:43"
+      },
+      "fights": {},
+      "defeats": {},
+      "kind": "cave",
+      "failure": null
+    },
+    {
+      "id": "81298cb1-ae01-4a0f-8aca-f4954349d250",
+      "role": "五包橘子",
+      "status": "error",
+      "start": "15:58:25",
+      "end": "16:00:03",
+      "seconds": 98,
+      "stages": {
+        "3": "15:59:15"
+      },
+      "fights": {},
+      "defeats": {},
+      "kind": "cave",
+      "failure": "副本脚本超时，无法确认骑乘未确认后的寻路入口"
+    },
+    {
+      "id": "c77eb596-54ba-4ccc-b1a5-bcd812adf9a2",
+      "role": "五包橘子",
+      "status": "error",
+      "start": "16:03:00",
+      "end": "16:14:51",
+      "seconds": 710,
+      "stages": {
+        "3": "16:03:09"
+      },
+      "fights": {
+        "韦柔丝": "16:04:15"
+      },
+      "defeats": {},
+      "kind": "cave",
+      "failure": "副本脚本超时，无法确认骑乘未确认后的寻路入口"
+    }
+  ],
+  "roles": {
+    "祖银": {
+      "server": "天鹅坪",
+      "cave_runs": 6,
+      "recorded_progress": 9,
+      "seconds": 5072,
+      "receipt": "14:23:12",
+      "chests": {
+        "骆耀阳": {
+          "status": "verified",
+          "chest_cleared": true,
+          "items": [
+            {
+              "name": "金钱",
+              "quantity": 10,
+              "unit": "金",
+              "claimed": true,
+              "pickup_requested": true
+            },
+            {
+              "name": "探幽宝藏·防具·洛阳",
+              "quantity": 1,
+              "unit": "件",
+              "claimed": true,
+              "pickup_requested": true
+            }
+          ]
+        },
+        "韦柔丝": {
+          "status": "verified",
+          "chest_cleared": true,
+          "items": [
+            {
+              "name": "金钱",
+              "quantity": 10,
+              "unit": "金",
+              "claimed": true,
+              "pickup_requested": true
+            },
+            {
+              "name": "探幽宝藏·防具·洛阳",
+              "quantity": 1,
+              "unit": "件",
+              "claimed": true,
+              "pickup_requested": true
+            }
+          ]
+        },
+        "宋泉": {
+          "status": "verified",
+          "chest_cleared": true,
+          "items": [
+            {
+              "name": "金钱",
+              "quantity": 10,
+              "unit": "金",
+              "claimed": true,
+              "pickup_requested": true
+            },
+            {
+              "name": "探幽宝藏·防具·洛阳",
+              "quantity": 1,
+              "unit": "件",
+              "claimed": true,
+              "pickup_requested": true
+            }
+          ]
+        },
+        "伍靖远": {
+          "status": "verified",
+          "chest_cleared": true,
+          "items": [
+            {
+              "name": "金钱",
+              "quantity": 10,
+              "unit": "金",
+              "claimed": true,
+              "pickup_requested": true
+            },
+            {
+              "name": "探幽宝藏·首饰·洛阳",
+              "quantity": 1,
+              "unit": "件",
+              "claimed": true,
+              "pickup_requested": true
+            }
+          ]
+        },
+        "苏什": {
+          "status": "verified",
+          "chest_cleared": true,
+          "items": [
+            {
+              "name": "金钱",
+              "quantity": 10,
+              "unit": "金",
+              "claimed": true,
+              "pickup_requested": true
+            },
+            {
+              "name": "探幽宝藏·防具·洛阳",
+              "quantity": 1,
+              "unit": "件",
+              "claimed": true,
+              "pickup_requested": true
+            },
+            {
+              "name": "鸣沙陨铁",
+              "quantity": 1,
+              "unit": "件",
+              "claimed": true,
+              "pickup_requested": true
+            }
+          ]
+        },
+        "芭德": {
+          "status": "verified",
+          "chest_cleared": true,
+          "items": [
+            {
+              "name": "金钱",
+              "quantity": 10,
+              "unit": "金",
+              "claimed": true,
+              "pickup_requested": true
+            },
+            {
+              "name": "探幽宝藏·防具·洛阳",
+              "quantity": 1,
+              "unit": "件",
+              "claimed": true,
+              "pickup_requested": true
+            },
+            {
+              "name": "鸣沙陨铁",
+              "quantity": 1,
+              "unit": "件",
+              "claimed": true,
+              "pickup_requested": true
+            }
+          ]
+        },
+        "通关宝箱": {
+          "status": "partial",
+          "chest_cleared": true,
+          "items": [
+            {
+              "name": "秘境宝藏·通关宝箱",
+              "quantity": 1,
+              "unit": "件",
+              "claimed": true,
+              "pickup_requested": true
+            },
+            {
+              "name": "秘境宝藏·通关宝箱",
+              "quantity": null,
+              "unit": "件",
+              "claimed": true,
+              "pickup_requested": true
+            }
+          ]
+        }
+      }
+    },
+    "云雪河": {
+      "server": "天鹅坪",
+      "cave_runs": 7,
+      "recorded_progress": 9,
+      "seconds": 5809,
+      "receipt": "13:44:35",
+      "chests": {
+        "骆耀阳": {
+          "status": "verified",
+          "chest_cleared": true,
+          "items": [
+            {
+              "name": "金钱",
+              "quantity": 10,
+              "unit": "金",
+              "claimed": true,
+              "pickup_requested": true
+            },
+            {
+              "name": "探幽宝藏·首饰·洛阳",
+              "quantity": 1,
+              "unit": "件",
+              "claimed": true,
+              "pickup_requested": true
+            }
+          ]
+        },
+        "韦柔丝": {
+          "status": "verified",
+          "chest_cleared": true,
+          "items": [
+            {
+              "name": "金钱",
+              "quantity": 10,
+              "unit": "金",
+              "claimed": true,
+              "pickup_requested": true
+            },
+            {
+              "name": "探幽宝藏·首饰·洛阳",
+              "quantity": 1,
+              "unit": "件",
+              "claimed": true,
+              "pickup_requested": true
+            }
+          ]
+        },
+        "宋泉": {
+          "status": "verified",
+          "chest_cleared": true,
+          "items": [
+            {
+              "name": "金钱",
+              "quantity": 10,
+              "unit": "金",
+              "claimed": true,
+              "pickup_requested": true
+            },
+            {
+              "name": "探幽宝藏·防具·洛阳",
+              "quantity": 1,
+              "unit": "件",
+              "claimed": true,
+              "pickup_requested": true
+            }
+          ]
+        },
+        "伍靖远": {
+          "status": "verified",
+          "chest_cleared": true,
+          "items": [
+            {
+              "name": "金钱",
+              "quantity": 10,
+              "unit": "金",
+              "claimed": true,
+              "pickup_requested": true
+            },
+            {
+              "name": "探幽宝藏·首饰·洛阳",
+              "quantity": 1,
+              "unit": "件",
+              "claimed": true,
+              "pickup_requested": true
+            },
+            {
+              "name": "鸣沙陨铁",
+              "quantity": 1,
+              "unit": "件",
+              "claimed": true,
+              "pickup_requested": true
+            }
+          ]
+        },
+        "苏什": {
+          "status": "verified",
+          "chest_cleared": true,
+          "items": [
+            {
+              "name": "金钱",
+              "quantity": 10,
+              "unit": "金",
+              "claimed": true,
+              "pickup_requested": true
+            },
+            {
+              "name": "探幽宝藏·首饰·洛阳",
+              "quantity": 1,
+              "unit": "件",
+              "claimed": true,
+              "pickup_requested": true
+            }
+          ]
+        },
+        "芭德": {
+          "status": "verified",
+          "chest_cleared": true,
+          "items": [
+            {
+              "name": "金钱",
+              "quantity": 10,
+              "unit": "金",
+              "claimed": true,
+              "pickup_requested": true
+            },
+            {
+              "name": "探幽宝藏·防具·洛阳",
+              "quantity": 1,
+              "unit": "件",
+              "claimed": true,
+              "pickup_requested": true
+            }
+          ]
+        },
+        "通关宝箱": {
+          "status": "partial",
+          "chest_cleared": true,
+          "items": [
+            {
+              "name": "秘境宝藏·通关宝箱",
+              "quantity": 1,
+              "unit": "件",
+              "claimed": true,
+              "pickup_requested": true
+            },
+            {
+              "name": "秘境宝藏·通关宝箱",
+              "quantity": null,
+              "unit": "件",
+              "claimed": true,
+              "pickup_requested": true
+            }
+          ]
+        }
+      }
+    },
+    "橘子獭獭": {
+      "server": "唯我独尊",
+      "cave_runs": 6,
+      "recorded_progress": 9,
+      "seconds": 4976,
+      "receipt": "15:58:22",
+      "chests": {
+        "骆耀阳": {
+          "status": "verified",
+          "chest_cleared": true,
+          "items": [
+            {
+              "name": "金钱",
+              "quantity": 10,
+              "unit": "金",
+              "claimed": true,
+              "pickup_requested": true
+            },
+            {
+              "name": "探幽宝藏·防具·洛阳",
+              "quantity": 1,
+              "unit": "件",
+              "claimed": true,
+              "pickup_requested": true
+            }
+          ]
+        },
+        "韦柔丝": {
+          "status": "verified",
+          "chest_cleared": true,
+          "items": [
+            {
+              "name": "金钱",
+              "quantity": 10,
+              "unit": "金",
+              "claimed": true,
+              "pickup_requested": true
+            },
+            {
+              "name": "探幽宝藏·防具·洛阳",
+              "quantity": 1,
+              "unit": "件",
+              "claimed": true,
+              "pickup_requested": true
+            },
+            {
+              "name": "鸣沙陨铁",
+              "quantity": 1,
+              "unit": "件",
+              "claimed": true,
+              "pickup_requested": true
+            }
+          ]
+        },
+        "宋泉": {
+          "status": "verified",
+          "chest_cleared": true,
+          "items": [
+            {
+              "name": "金钱",
+              "quantity": 10,
+              "unit": "金",
+              "claimed": true,
+              "pickup_requested": true
+            },
+            {
+              "name": "探幽宝藏·首饰·洛阳",
+              "quantity": 1,
+              "unit": "件",
+              "claimed": true,
+              "pickup_requested": true
+            },
+            {
+              "name": "鸣沙陨铁",
+              "quantity": 1,
+              "unit": "件",
+              "claimed": true,
+              "pickup_requested": true
+            }
+          ]
+        },
+        "伍靖远": {
+          "status": "verified",
+          "chest_cleared": true,
+          "items": [
+            {
+              "name": "金钱",
+              "quantity": 10,
+              "unit": "金",
+              "claimed": true,
+              "pickup_requested": true
+            },
+            {
+              "name": "探幽宝藏·防具·洛阳",
+              "quantity": 1,
+              "unit": "件",
+              "claimed": true,
+              "pickup_requested": true
+            },
+            {
+              "name": "鸣沙陨铁",
+              "quantity": 1,
+              "unit": "件",
+              "claimed": true,
+              "pickup_requested": true
+            }
+          ]
+        },
+        "苏什": {
+          "status": "verified",
+          "chest_cleared": true,
+          "items": [
+            {
+              "name": "金钱",
+              "quantity": 10,
+              "unit": "金",
+              "claimed": true,
+              "pickup_requested": true
+            },
+            {
+              "name": "探幽宝藏·防具·洛阳",
+              "quantity": 1,
+              "unit": "件",
+              "claimed": true,
+              "pickup_requested": true
+            },
+            {
+              "name": "鸣沙陨铁",
+              "quantity": 1,
+              "unit": "件",
+              "claimed": true,
+              "pickup_requested": true
+            }
+          ]
+        },
+        "芭德": {
+          "status": "verified",
+          "chest_cleared": true,
+          "items": [
+            {
+              "name": "金钱",
+              "quantity": 10,
+              "unit": "金",
+              "claimed": true,
+              "pickup_requested": true
+            },
+            {
+              "name": "探幽宝藏·武器·洛阳",
+              "quantity": 1,
+              "unit": "件",
+              "claimed": true,
+              "pickup_requested": true
+            }
+          ]
+        },
+        "通关宝箱": {
+          "status": "partial",
+          "chest_cleared": true,
+          "items": [
+            {
+              "name": "秘境宝藏·通关宝箱",
+              "quantity": 1,
+              "unit": "件",
+              "claimed": true,
+              "pickup_requested": true
+            },
+            {
+              "name": "秘境宝藏·通关宝箱",
+              "quantity": null,
+              "unit": "件",
+              "claimed": true,
+              "pickup_requested": true
+            }
+          ]
+        }
+      }
+    },
+    "五包橘子": {
+      "server": "天鹅坪",
+      "cave_runs": 9,
+      "recorded_progress": 3,
+      "seconds": 2292,
+      "receipt": null,
+      "chests": {
+        "骆耀阳": {
+          "status": "verified",
+          "chest_cleared": true,
+          "items": [
+            {
+              "name": "金钱",
+              "quantity": 10,
+              "unit": "金",
+              "claimed": true,
+              "pickup_requested": true
+            },
+            {
+              "name": "探幽宝藏·防具·洛阳",
+              "quantity": 1,
+              "unit": "件",
+              "claimed": true,
+              "pickup_requested": true
+            }
+          ]
+        }
+      }
+    }
+  },
+  "daily": {
+    "无花空折": {
+      "receipt": "09:34:51",
+      "tea_left": 0
+    },
+    "云雪河": {
+      "receipt": "10:12:48",
+      "tea_left": 0
+    },
+    "橘子獭獭": {
+      "receipt": "10:16:30",
+      "tea_left": 0
+    },
+    "五包橘子": {
+      "receipt": "10:19:46",
+      "tea_left": 0
+    },
+    "橘子懒懒": {
+      "receipt": "10:23:32",
+      "tea_left": 0
+    }
+  },
+  "style": {
+    "role": "五包橘子",
+    "server": "天鹅坪",
+    "previous": "紫霞功",
+    "previous_mode": "旗舰武学",
+    "equipped": "太虚剑意·悟",
+    "mode": "无界武学",
+    "role_type": "输出",
+    "badge": "攻击",
+    "verified_after_reopen": true,
+    "original_screen_hashes": {
+      "five-martial-before": "c1da8554da8e6b8f653a51a9cad9b0f860435ccb4467ea7116be21c32163d3e5",
+      "five-reopened": "804aff1a2e87cd690062b06e4860ef0bbd9362e22079e35e066288d3c25a4915"
+    }
+  },
+  "agent_sha256": "eca3fc65e9151c022c95a216de183ab728416b20b87607f8e656382f6b7ac88e",
+  "runtime_verification": {
+    "period": "2026-12-04",
+    "test_users_disabled": [
+      "祖银",
+      "云雪河",
+      "橘子獭獭",
+      "五包橘子"
+    ],
+    "other_scripts_unchanged_during_cleanup": true,
+    "normal_weekly_sha256": "27f8339d60bb8154fffd2a2a05d99d4139f17fbbc99e1b8d77d1b5c1fe788a6a",
+    "normal_daily_sha256": "9b8a270021bd3485fa93427ccad01e509ba10c7b9427cede2a5dee87fb657a07",
+    "test_sha256": "eca3fc65e9151c022c95a216de183ab728416b20b87607f8e656382f6b7ac88e"
+  },
+  "assisted_inputs": [
+    {
+      "role": "祖银",
+      "boss": "宋泉",
+      "stage": "5/9",
+      "action": "下令开战一次",
+      "at": "13:50:45",
+      "checks": [
+        [
+          "祖银"
+        ],
+        [
+          "宋泉4尺"
+        ],
+        [
+          "2012.68万/2012.68万"
+        ],
+        [
+          "通关进度5/9"
+        ],
+        [
+          "开战"
+        ]
+      ]
+    },
+    {
+      "role": "橘子獭獭",
+      "stage": "9/9",
+      "action": "在角色菜单选择退出、返回登录，恢复换号入口",
+      "at": "15:44:43",
+      "purpose": "换到五包橘子",
+      "subsequent_archive_tag": "five-05"
+    },
+    {
+      "role": "五包橘子",
+      "stage": "3/9",
+      "action": "在梭梭林营地手动从队伍页切回任务页，读回通关进度 3/9",
+      "at": "15:52:40",
+      "subsequent_archive_tag": "five-07"
+    },
+    {
+      "role": "五包橘子",
+      "stage": "3/9",
+      "action": "核实已骑乘并点了一次游戏的寻路至下个目标点，实际离开营地",
+      "at": "16:00:45"
+    }
+  ],
+  "verified_capture_progress": {
+    "五包橘子": {
+      "progress": 2,
+      "time": "12:17:09",
+      "archive": "4c222101-3038-4bcb-9457-9994b4021eac",
+      "source": "节点停止时的原生失败截图"
+    }
+  },
+  "five_combat_result": {
+    "role": "五包橘子",
+    "server": "天鹅坪",
+    "progress": "3/9",
+    "build": "太虚剑意·悟",
+    "status": "韦柔丝未通过",
+    "encounters": [
+      {
+        "archive": "9b4c013d-a20f-42b9-b24b-8e15d24b803d",
+        "boss": "韦柔丝",
+        "deaths": [
+          "15:48:51"
+        ],
+        "free_camp_retries": [
+          "15:48:55"
+        ]
+      },
+      {
+        "archive": "c77eb596-54ba-4ccc-b1a5-bcd812adf9a2",
+        "boss": "韦柔丝",
+        "deaths": [
+          "16:07:57",
+          "16:14:07"
+        ],
+        "free_camp_retries": [
+          "16:08:00",
+          "16:14:11"
+        ]
+      }
+    ],
+    "latest_camp_recovery": "16:14:19",
+    "party_alive_confirmed": "16:14:30",
+    "automation_stopped": "16:14:50",
+    "last_failure": "无法确认骑乘未确认后的寻路入口",
+    "archived_image_sha256": "fb85ce349a68f42e468041db94dcd8fb262dea1d8eb9dff2dc7320d8f8ed8b1c"
+  }
+}

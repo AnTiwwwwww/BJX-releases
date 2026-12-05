@@ -1,0 +1,100 @@
+{
+  "date": "2026-11-24",
+  "sourceRevision": "96da4d66607841d92a579e0b6d1ed71415244eea",
+  "autoMas": {
+    "status": "pass",
+    "mode": "AutoProxy",
+    "taskId": "9b28888e-ef02-4639-b806-7e56985c3253",
+    "startedAt": "2026-11-24T11:47:25.0886291+08:00",
+    "checkedAt": "2026-11-24T12:00:32.7284982+08:00",
+    "agentSha256": "2f8d5921e3f51249d896a7cefaf505eba7c8f9f0c5f71f40074419f82da41a82",
+    "teaPipelineSha256": "86fbe50585b222537b8565219164462cf64a4e81b601c982b4eda1511582f9aa",
+    "expectedTasks": [
+      "登录账号",
+      "签到",
+      "喝茶饼"
+    ],
+    "accounts": [
+      {
+        "row": 1,
+        "historyRecordId": "8bf67b81-a6a2-40ce-8773-d7af479e90bd",
+        "claimVerified": true,
+        "freeBalanceChanges": [
+          [
+            1,
+            0
+          ]
+        ],
+        "freeBalanceZero": true,
+        "returnedToMain": true,
+        "verified": true,
+        "boundedRetryUsed": false
+      },
+      {
+        "row": 2,
+        "historyRecordId": "b57e0a67-2694-4f66-ab9e-cb44ff2adb8b",
+        "claimVerified": true,
+        "freeBalanceChanges": [],
+        "freeBalanceZero": true,
+        "returnedToMain": true,
+        "verified": true,
+        "boundedRetryUsed": false
+      },
+      {
+        "row": 3,
+        "historyRecordId": "94b13181-5b97-4992-8111-341d3b539288",
+        "claimVerified": true,
+        "freeBalanceChanges": [],
+        "freeBalanceZero": true,
+        "returnedToMain": true,
+        "verified": true,
+        "boundedRetryUsed": false
+      },
+      {
+        "row": 4,
+        "historyRecordId": "c20f2637-a19d-454a-af2a-5d43e0501742",
+        "claimVerified": true,
+        "freeBalanceChanges": [
+          [
+            1,
+            0
+          ]
+        ],
+        "freeBalanceZero": true,
+        "returnedToMain": true,
+        "verified": true,
+        "boundedRetryUsed": false
+      }
+    ]
+  },
+  "tests": {
+    "teaFlow": 13,
+    "nativeTerminalStatus": {
+      "success": 3000,
+      "recoveredFailure": 4000
+    }
+  },
+  "route": {
+    "tool": "Archify 3.0.1",
+    "gates": {
+      "validate": "pass",
+      "deliver": "pass",
+      "check": "pass",
+      "browser-check": "pass"
+    },
+    "browserPreviewChecks": {
+      "containment": "pass",
+      "readability": "pass",
+      "viewerChrome": "pass",
+      "themeStates": "pass",
+      "captures": "pass"
+    },
+    "inspectedPreviews": [
+      "read-result-detail.png",
+      "visual-check/bjx-tea-route.visual-check.2048x1320.dark.png"
+    ],
+    "htmlSha256": "9002a409b93828d40b5d1df9a1b7b83a5026799c3f7c64df83f35ca3b307977e",
+    "candidateSha256": "254d25f0d438830e1df34968dbdaa87c74ff83767ce13a49f187a52a3e162de5",
+    "sourceSnapshotSha256": "9ec0402c9f49a15904f65e2c0c686c07c2ca94e771e85a2a59c9f46529d36626"
+  }
+}

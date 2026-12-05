@@ -10,18 +10,17 @@
     },
     "吃鸡检查窗口": {
         "recognition": "DirectHit",
-        "action": "Command",
-        "exec": "{RESOURCE_DIR}/../tools/bjx-run.exe",
-        "args": [
-            "-NoProfile",
-            "-File",
-            "{RESOURCE_DIR}/../tools/remind-resolution.ps1",
-            "{ENTRY}"
-        ],
-        "timeout": 8000,
-        "on_error": [
-            "留下截图"
-        ],
+        "action": "Custom",
+        "custom_action": "BJX_REQUIRE_GAME_WINDOW",
+        "focus": { "Node.Action.Starting": "BJX 正在检查当前连接的无界窗口；等待前台最多30秒，可随时停止" },
+        "next": [
+            "吃鸡检查聊天栏"
+        ]
+    },
+    "吃鸡检查聊天栏": {
+        "recognition": "DirectHit",
+        "action": "Custom",
+        "custom_action": "BJX_FOLD_WORLD_CHAT",
         "next": [
             "吃鸡识别入口"
         ]
@@ -66,28 +65,27 @@
         "pre_delay": 0,
         "post_delay": 0,
         "next": [
-            "主界面打开绝境",
+            "吃鸡主界面花萼楼",
             "吃鸡检查绝境面板"
         ]
     },
-    "主界面打开绝境": {
-        "recognition": "Or",
-        "any_of": [
-            {
-                "recognition": "And",
-                "all_of": [
-                    { "recognition": "OCR", "expected": "花萼楼", "roi": [1250, 0, 150, 120] },
-                    { "recognition": "OCR", "expected": "行记", "roi": [1380, 0, 110, 120] }
-                ]
-            },
-            {
-                "recognition": "And",
-                "all_of": [
-                    { "recognition": "OCR", "expected": "花萼楼", "roi": [1300, 60, 100, 35] },
-                    { "recognition": "OCR", "expected": "行记", "roi": [1390, 60, 75, 35] }
-                ]
-            }
+    "吃鸡主界面花萼楼": {
+        "recognition": "OCR",
+        "expected": "花萼楼",
+        "roi": [1300, 60, 100, 35],
+        "action": "DoNothing",
+        "pre_delay": 0,
+        "post_delay": 0,
+        "next": [
+            "主界面打开绝境",
+            "吃鸡检查绝境面板"
         ],
+        "desc": "分别读取两个小区域，避免批量OCR合并检测漏掉浅色背景上的行记；两项均通过才允许打开匹配"
+    },
+    "主界面打开绝境": {
+        "recognition": "OCR",
+        "expected": "行记",
+        "roi": [1390, 60, 75, 35],
         "action": "Custom",
         "custom_action": "BJX_ROYALE_CHECK_DEADLINE",
         "next": [
@@ -348,8 +346,9 @@
         "roi": [1335, 925, 530, 140],
         "rate_limit": 400,
         "action": "Custom",
-        "custom_action": "BJX_ROYALE_CHECK_DEADLINE",
+        "custom_action": "BJX_PREPARE_ROYALE_OUTPUT",
         "next": [
+            "读到零额度",
             "提交个人匹配"
         ],
         "on_error": [
@@ -358,9 +357,14 @@
     },
     "提交个人匹配": {
         "focus": { "Node.Action.Starting": "BJX 点击个人匹配" },
-        "recognition": "DirectHit",
+        "recognition": "And",
+        "all_of": [
+            { "recognition": "OCR", "expected": "^个人匹配$", "roi": [1335, 925, 530, 140] },
+            { "recognition": "OCR", "expected": "龙门绝境", "roi": [1160, 640, 740, 320] },
+            { "recognition": "OCR", "expected": "^[1-9][0-9]{0,4}$", "roi": [730, 978, 118, 50] }
+        ],
+        "box_index": 0,
         "action": "Click",
-        "target": "点个人匹配",
         "post_delay": 800,
         "timeout": 8000,
         "next": [
@@ -571,14 +575,8 @@
     },
     "局内检查十分钟": {
         "recognition": "DirectHit",
-        "action": "Command",
-        "exec": "{RESOURCE_DIR}/../tools/bjx-run.exe",
-        "args": [
-            "-NoProfile",
-            "-File",
-            "{RESOURCE_DIR}/../tools/royale-shift-c.ps1",
-            "check"
-        ],
+        "action": "Custom",
+        "custom_action": "BJX_ROYALE_CHECK_SHIFT",
         "next": [
             "局内检查按键截止"
         ],
@@ -589,14 +587,8 @@
     "记下进局时间": {
         "focus": { "Node.Recognition.Succeeded": "BJX 确认进局，十分钟后按一次 Shift+C" },
         "recognition": "DirectHit",
-        "action": "Command",
-        "exec": "{RESOURCE_DIR}/../tools/bjx-run.exe",
-        "args": [
-            "-NoProfile",
-            "-File",
-            "{RESOURCE_DIR}/../tools/royale-shift-c.ps1",
-            "mark"
-        ],
+        "action": "Custom",
+        "custom_action": "BJX_ROYALE_MARK_ENTRY",
         "timeout": 8000,
         "next": [
             "局内看看"
@@ -686,31 +678,31 @@
         "post_delay": 0,
         "timeout": 3000,
         "next": [
-            "退出后看到主界面",
+            "退出后主界面花萼楼",
             "退出后等待主城"
         ],
         "on_error": [
             "留下截图"
         ]
     },
-    "退出后看到主界面": {
-        "recognition": "Or",
-        "any_of": [
-            {
-                "recognition": "And",
-                "all_of": [
-                    { "recognition": "OCR", "expected": "花萼楼", "roi": [1250, 0, 150, 120] },
-                    { "recognition": "OCR", "expected": "行记", "roi": [1380, 0, 110, 120] }
-                ]
-            },
-            {
-                "recognition": "And",
-                "all_of": [
-                    { "recognition": "OCR", "expected": "花萼楼", "roi": [1300, 60, 100, 35] },
-                    { "recognition": "OCR", "expected": "行记", "roi": [1390, 60, 75, 35] }
-                ]
-            }
+    "退出后主界面花萼楼": {
+        "recognition": "OCR",
+        "expected": "花萼楼",
+        "roi": [1300, 60, 100, 35],
+        "action": "DoNothing",
+        "pre_delay": 0,
+        "post_delay": 0,
+        "timeout": 3000,
+        "next": [
+            "退出后看到主界面",
+            "退出后等待主城"
         ],
+        "desc": "仅由退出后的确认路径进入；独立核对花萼楼、行记后才允许下一局"
+    },
+    "退出后看到主界面": {
+        "recognition": "OCR",
+        "expected": "行记",
+        "roi": [1390, 60, 75, 35],
         "action": "DoNothing",
         "next": [
             "再来一局",

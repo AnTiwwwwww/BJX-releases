@@ -81,12 +81,18 @@ try {
             Write-BjxLog '运行结束后操作 已请求关闭 BJX'
         }
         'close-game' {
-            $windows = @(Get-Process -Name 'JX3ClientX3DX64' -ErrorAction SilentlyContinue | Where-Object {
-                $_.SessionId -eq $mxu.SessionId -and $_.MainWindowHandle -ne 0 -and $_.MainWindowTitle -like '*剑网3*'
-            })
-            if ($windows.Count -ne 1) { throw '无法唯一确定当前会话的无界窗口' }
-            if (-not $windows[0].CloseMainWindow()) { throw '无界窗口未接受关闭请求' }
-            Write-BjxLog '运行结束后操作 已向无界发送正常关闭请求'
+            # 队列门禁通过后，由 Agent 关闭实际绑定窗口并确认原进程退出。
+            $pipeline = @{ '结束后关闭无界' = @{ enabled = $true } } | ConvertTo-Json -Compress
+            $body = @{ pipeline_override = $pipeline } | ConvertTo-Json -Compress
+            $instanceId = [Uri]::EscapeDataString($context.InstanceId)
+            $request = @{
+                Uri = "$api/instances/$instanceId/tasks/$($context.TaskId)/pipeline"
+                Method = 'Post'; ContentType = 'application/json; charset=utf-8'; Body = $body
+                NoProxy = $true; TimeoutSec = 3
+            }
+            $result = Invoke-RestMethod @request
+            if ($result.success -ne $true) { throw 'MXU 未接受关闭无界的请求' }
+            Write-BjxLog '运行结束后操作 已启用当前绑定无界的正常关闭与退出确认'
         }
         'shutdown' {
             $shutdown = Join-Path ([Environment]::SystemDirectory) 'shutdown.exe'

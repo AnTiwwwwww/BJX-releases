@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "id": "langfeng-liugongzi",
+  "name": "阆风悬城 · 柳公子",
+  "version": "1.0",
+  "author": "BJX",
+  "description": "阆风悬城十人普通单人。唐醉已过、通关进度4/7时，寻路到柳公子，确认九位侠客开战后关闭武学助手，退到22至24尺停步。被拉近时重新拉距，超过24尺向内回收。核实5/7后领个人掉落、退本查侠行点。",
+  "entry": "Enter",
+  "pipeline": {
+    "Enter": {
+      "recognition": "DirectHit", "action": "DungeonEnter",
+      "encounter": { "dungeon": "阆风悬城", "areas": ["阆风悬城", "沧月湖", "九风台", "阆风悬城一层", "阆风悬城二层"], "total": 7 },
+      "next": ["BeforeLiu", "OtherStage"]
+    },
+    "BeforeLiu": {
+      "recognition": "OCR", "expected": "通关进度\\s*4\\s*/\\s*7", "roi": [75, 156, 260, 63],
+      "action": "DoNothing", "next": ["Liu"]
+    },
+    "Liu": {
+      "recognition": "DirectHit", "action": "DungeonBoss",
+      "encounter": { "boss": "柳公子", "areas": ["沧月湖", "九风台", "阆风悬城一层", "阆风悬城二层"], "cleared": 4, "total": 7, "prepare_party": true, "approach": "next", "mode": "ranged_22", "travel_seconds": 300, "combat_seconds": 900 },
+      "next": ["Cleared"]
+    },
+    "Cleared": {
+      "recognition": "OCR", "expected": "通关进度\\s*5\\s*/\\s*7", "roi": [75, 156, 260, 63],
+      "action": "DoNothing", "next": ["Exit"]
+    },
+    "Exit": {
+      "recognition": "DirectHit", "action": "DungeonExitQuota",
+      "encounter": { "dungeon": "阆风悬城", "areas": ["阆风悬城一层", "阆风悬城二层"], "total": 7 }
+    },
+    "OtherStage": {
+      "recognition": "OCR", "expected": "通关进度\\s*[0123567]\\s*/\\s*7", "roi": [75, 156, 260, 63],
+      "action": "DoNothing",
+      "focus": { "Node.Action.Succeeded": "柳公子从4/7开战，当前进度已保留在本内。" }
+    }
+  }
+}

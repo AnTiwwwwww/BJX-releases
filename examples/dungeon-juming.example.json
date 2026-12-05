@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "id": "juming-qian",
+  "name": "巨冥湾 · 钱宗龙刷点",
+  "version": "1.0",
+  "author": "BJX",
+  "description": "十人普通单人尘归海·巨冥湾，在汐月滩预先召齐九人，切无界输出心法、选中近身的钱宗龙并显示任务追踪。0/6站桩打钱，1/6从汐月滩退本查币。本次首关实得260，孙楚珊仍满血。",
+  "entry": "Start",
+  "pipeline": {
+    "Start": {
+      "recognition": "DirectHit",
+      "action": "DoNothing",
+      "next": ["BeforeQian", "AfterQian"]
+    },
+    "BeforeQian": {
+      "recognition": "OCR",
+      "expected": "通关进度\\s*0\\s*/\\s*6",
+      "roi": [75, 156, 260, 63],
+      "action": "DoNothing",
+      "next": ["Qian"]
+    },
+    "Qian": {
+      "recognition": "DirectHit",
+      "action": "DungeonBoss",
+      "encounter": {"boss": "钱宗龙", "areas": ["汐月滩"], "cleared": 0, "total": 6, "approach": "in_place", "mode": "stationary"},
+      "next": ["AfterQian"]
+    },
+    "AfterQian": {
+      "recognition": "OCR",
+      "expected": "通关进度\\s*1\\s*/\\s*6",
+      "roi": [75, 156, 260, 63],
+      "action": "DoNothing",
+      "next": ["Exit"]
+    },
+    "Exit": {
+      "recognition": "DirectHit",
+      "action": "DungeonExitQuota",
+      "encounter": {"dungeon": "尘归海·巨冥湾", "areas": ["汐月滩"], "total": 6}
+    }
+  }
+}

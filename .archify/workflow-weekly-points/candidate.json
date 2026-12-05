@@ -1,0 +1,366 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "BJX · 每周刷侠行点",
+    "locale": "zh-CN",
+    "quality_profile": "standard",
+    "repository": {
+      "url": "https://github.com/AnTiwwwwww/BJX.git",
+      "revision": "ef04b9b87ab48041f0e82c90f13f7044094f7b8a",
+      "link_mode": "local-only"
+    },
+    "output": ".archify/workflow-weekly-points/weekly-points.html"
+  },
+  "lanes": [
+    {
+      "id": "read",
+      "label": "周额度"
+    },
+    {
+      "id": "fight",
+      "label": "副本进度"
+    },
+    {
+      "id": "manual",
+      "label": "人工补点"
+    },
+    {
+      "id": "end",
+      "label": "结束"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "start",
+      "lane": "read",
+      "col": 0,
+      "type": "frontend",
+      "label": "户外启动周刷",
+      "sublabel": "读角色与正血量",
+      "width": 205,
+      "sources": [
+        {
+          "path": "scripts/weekly-points/pack.json",
+          "line": 4,
+          "label": "户外启动周刷"
+        }
+      ]
+    },
+    {
+      "id": "balance",
+      "lane": "read",
+      "col": 1,
+      "type": "database",
+      "label": "读取本周还可获得",
+      "sublabel": "初次开包；退本后必读",
+      "width": 205,
+      "sources": [
+        {
+          "path": "tools/bjx-dungeon-session.cs",
+          "line": 314,
+          "label": "读取本周还可获得"
+        }
+      ]
+    },
+    {
+      "id": "choose",
+      "lane": "fight",
+      "col": 2,
+      "type": "backend",
+      "label": "按周余选本",
+      "sublabel": "余 1–260 点比较单首领耗时",
+      "width": 205,
+      "sources": [
+        {
+          "path": "tools/bjx-dungeon-session.cs",
+          "line": 36,
+          "label": "按剩余额度、已尝试路线与耗时重排"
+        },
+        {
+          "path": "scripts/weekly-points/order.json",
+          "line": 37,
+          "label": "达摩洞基准与历史神行冷却"
+        }
+      ]
+    },
+    {
+      "id": "auto",
+      "lane": "fight",
+      "col": 3,
+      "type": "backend",
+      "label": "按进度打可用首领",
+      "sublabel": "太极宫前三同趟，具名结算",
+      "width": 205,
+      "sources": [
+        {
+          "path": "examples/dungeon-taijigong.example.json",
+          "line": 21,
+          "label": "选中马英俊，按邢廷恩领取及接续"
+        },
+        {
+          "path": "tools/bjx-dungeon-encounter.cs",
+          "line": 1641,
+          "label": "梁天火对话、分段走位和停步复核"
+        },
+        {
+          "path": "tools/bjx-dungeon-session.cs",
+          "line": 117,
+          "label": "领完个人箱后在本内读背包、返回原角色"
+        }
+      ]
+    },
+    {
+      "id": "assist",
+      "lane": "manual",
+      "col": 3,
+      "type": "frontend",
+      "label": "提示后接续",
+      "sublabel": "按界面提示就位或开战",
+      "width": 205,
+      "sources": [
+        {
+          "path": "tools/build-weekly-points.ps1",
+          "line": 66,
+          "label": "提示后接续"
+        }
+      ]
+    },
+    {
+      "id": "exit",
+      "lane": "fight",
+      "col": 4,
+      "type": "backend",
+      "label": "确认同角色退本",
+      "sublabel": "已打过目标也走这里",
+      "width": 205,
+      "sources": [
+        {
+          "path": "tools/bjx-dungeon-session.cs",
+          "line": 362,
+          "label": "确认同角色退本"
+        },
+        {
+          "path": "tools/bjx-ten-solo-maa.cs",
+          "line": 759,
+          "label": "已绑定角色的掉落页跳过战斗界面识别"
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "lane": "read",
+      "col": 4,
+      "type": "database",
+      "label": "退本开背包核额",
+      "sublabel": "失读重开一次",
+      "width": 205,
+      "sources": [
+        {
+          "path": "tools/bjx-dungeon-session.cs",
+          "line": 373,
+          "label": "退本开背包核额"
+        }
+      ]
+    },
+    {
+      "id": "advance",
+      "lane": "read",
+      "col": 3,
+      "type": "messagebus",
+      "label": "排除已尝试路线",
+      "sublabel": "实读周余，计入神行冷却",
+      "width": 205,
+      "sources": [
+        {
+          "path": "tools/bjx-dungeon-session.cs",
+          "line": 36,
+          "label": "按剩余额度、已尝试路线与耗时重排"
+        },
+        {
+          "path": "tools/bjx-ten-solo-raid.cs",
+          "line": 101,
+          "label": "按界面计时估计换本等待"
+        }
+      ]
+    },
+    {
+      "id": "done",
+      "lane": "end",
+      "col": 5,
+      "type": "frontend",
+      "label": "结束周刷并汇总",
+      "sublabel": "周额为零或已跑完清单",
+      "width": 205,
+      "sources": [
+        {
+          "path": "tools/bjx-ten-solo-maa.cs",
+          "line": 54,
+          "label": "结束周刷并汇总"
+        }
+      ]
+    },
+    {
+      "id": "failed",
+      "lane": "end",
+      "col": 1,
+      "type": "security",
+      "label": "停止并保留原因",
+      "sublabel": "两次失读、身份或退出未确认",
+      "width": 205,
+      "sources": [
+        {
+          "path": "tools/bjx-dungeon-session.cs",
+          "line": 373,
+          "label": "停止并保留原因"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "id": "start-balance",
+      "from": "start",
+      "to": "balance",
+      "label": "查额度",
+      "role": "main"
+    },
+    {
+      "id": "balance-choose",
+      "from": "balance",
+      "to": "choose",
+      "label": "有额度",
+      "role": "main"
+    },
+    {
+      "id": "balance-done",
+      "from": "balance",
+      "to": "done",
+      "label": "开跑已满",
+      "role": "branch"
+    },
+    {
+      "id": "balance-failed",
+      "from": "balance",
+      "to": "failed",
+      "label": "无法核实",
+      "role": "error"
+    },
+    {
+      "id": "choose-auto",
+      "from": "choose",
+      "to": "auto",
+      "label": "自动",
+      "role": "main"
+    },
+    {
+      "id": "choose-assist",
+      "from": "choose",
+      "to": "assist",
+      "label": "需协助",
+      "role": "branch"
+    },
+    {
+      "id": "choose-exit",
+      "from": "choose",
+      "to": "exit",
+      "label": "阶段已过",
+      "role": "branch"
+    },
+    {
+      "id": "auto-exit",
+      "from": "auto",
+      "to": "exit",
+      "label": "击杀核实",
+      "role": "main"
+    },
+    {
+      "id": "assist-exit",
+      "from": "assist",
+      "to": "exit",
+      "label": "击杀核实",
+      "role": "main"
+    },
+    {
+      "id": "exit-check",
+      "from": "exit",
+      "to": "check",
+      "label": "已退本",
+      "role": "main"
+    },
+    {
+      "id": "check-done",
+      "from": "check",
+      "to": "done",
+      "label": "已满或清单结束",
+      "role": "main"
+    },
+    {
+      "id": "check-failed",
+      "from": "check",
+      "to": "failed",
+      "label": "重读失败",
+      "role": "error"
+    },
+    {
+      "id": "check-advance",
+      "from": "check",
+      "to": "advance",
+      "label": "有余量",
+      "role": "main"
+    },
+    {
+      "id": "advance-choose",
+      "from": "advance",
+      "to": "choose",
+      "label": "选本",
+      "role": "return"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "自动路线顺序",
+      "items": [
+        "荒血路康疑 → 冷龙峰葛木寒 → 阆风悬城笑妆娘 → 会战弓月城前二 → 敖龙岛前三。",
+        "雷域大泽老一 → 达摩洞余晖 → 洛阳之战前二 → 九老洞前三 → 太极宫前三 → 一之窟前三。洛阳老一自动退至约 15 尺，九老洞老二自动绕背。",
+        "九老洞 0/6 已在暗道密室可直接接续。复活后出现同点候选时先点 1-魏华，再核详情与自动寻路。魏华按实际队伍有沐近身站桩、无沐近身站背，钟不归自动站背，寒山剑出现时核实剑目标转火，剑结束后回选首领。洛阳之战的突利和顺保持约 15 尺，承圣门已经到达时直接核实名十人和田承嗣目标，未到才寻路。即使已近身，也从实名菜单跟随后开助手。",
+        "从同本已过进度接续时，只有可达节点唯一对应的上一首领可查个人宝箱。明细仅纳入当前确实可自由拾取的行。独立洛阳包 2/5 的本次补领条件适用于留本选择；周刷沿用各段统一退本核额后选下一副本的流程。"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "仍有额度时按顺序补点",
+      "items": [
+        "巨冥湾钱宗龙 → 阆风悬城唐醉 → 一之窟伍靖远 → 白帝江关罗芬。",
+        "同一副本的自动首领已排在前面。补点重新进本，按已有进度接续，界面提示如何就位或开战。"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "跳过与结束条件",
+      "items": [
+        "本段目标已通关，直接退本核额。伍藏野两次无收益，未纳入周刷。",
+        "周一、周五均可运行。每个角色按背包实读周剩余额度接续，额度归零不再入本。",
+        "普通分段保留原脚本识别、时限、阵容与胜利判定。人工接续节点等待五分钟，识别失败结束本次执行。"
+      ]
+    },
+    {
+      "dot": "cyan",
+      "title": "尾段选择与同本查币",
+      "items": [
+        "多关路线入本周余 1–780 点，具名箱已领并且尚有下一关时，从任务页主菜单打开背包核额。归零转退本复查，有余继续同本。",
+        "退本余 1–260 点，只比较未尝试、可从首关起步且有实测耗时的自动单首领。预计入账取周余与单关收益的较小值。计入游戏神行倒计时，未读到时用各段历史冷却。入本后按游戏进度跳过已过关卡。候选用尽恢复清单顺序。"
+      ]
+    },
+    {
+      "dot": "cyan",
+      "title": "太极宫首关与领奖",
+      "items": [
+        "首关门前连续四帧、至少十五秒没有移动，才使用 1-邢廷恩 地图标记。打马英俊后按 1/6 查邢廷恩宝箱。",
+        "侯青前先核对梁天火与开战选项，分段走至梁天火 9–12 尺，选中八尺内的侯青。助手与掉血确认后等待 3/6。",
+        "拾取时核实同窗掉落列表、已绑定角色、等级和气血后，集中识别物品与领取回执。关页或身份不明时恢复完整画面检查。"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,283 @@
+diff --git a/app/core/notify/manager.py b/app/core/notify/manager.py
+index 58df55b..cba6a42 100644
+--- a/app/core/notify/manager.py
++++ b/app/core/notify/manager.py
+@@ -245,13 +245,14 @@ class NotificationManager:
+         user_config: UserNotificationConfig | None,
+         task_info: TaskItem,
+         compact_summary: bool = False,
++        targets: list[NotifyTarget] | None = None,
+     ) -> DispatchResult:
+         """按任务原有托管与失败反馈规则投递统计正文。"""
+ 
+         logger.info(f"开始推送通知, 模式: 统计信息, 标题: {payload.title}")
+         return await self.dispatch_task_notification(
+             payload,
+-            self.statistic_targets(user_config, compact_summary=compact_summary),
++            self.statistic_targets(user_config, compact_summary=compact_summary) if targets is None else targets,
+             task_info=task_info,
+         )
+ 
+@@ -533,6 +534,7 @@ class NotificationManager:
+         signature_sep: str = "\n\n",
+         images: Sequence[NotificationImage] = (),
+         include_system: bool = True,
++        targets: list[NotifyTarget] | None = None,
+     ) -> DispatchResult:
+         """推送全局「代理结果」报告；签到合并和补发由报告协调器承担。
+ 
+@@ -582,9 +584,5 @@ class NotificationManager:
+                 ),
+                 images=tuple(images),
+             ),
+-            [
+-                self.global_target(
+-                    include_system=include_system, system_timeout_seconds=10
+-                )
+-            ],
++            [self.global_target(include_system=include_system, system_timeout_seconds=10)] if targets is None else targets,
+         )
+diff --git a/app/task/MaaFW/embedded_manager.py b/app/task/MaaFW/embedded_manager.py
+index 2025030..f0e3a2a 100644
+--- a/app/task/MaaFW/embedded_manager.py
++++ b/app/task/MaaFW/embedded_manager.py
+@@ -57,6 +57,7 @@ from app.core.ws import protocol
+ from app.models.config import MaaFWConfig, MaaFWUserConfig
+ from app.models.emulator import DeviceBase, DeviceProvider
+ from app.models.notification.report import TaskResultData, TaskResultReport
++from app.task.MaaFW.tools.embedded.instance_reports import select_channels
+ from app.models.schema import WSTaskNoticeData
+ from app.models.task import ScriptItem, UserItem
+ from app.task.MaaFW.tools.backup_archive import (
+@@ -382,6 +383,7 @@ class MaaFWEmbeddedManager(NotificationTaskBase):
+         self.inner_task: "MaaFWPluginAutoProxyTask | None" = None
+         self._inner_finalized = True
+         self._report_finalized = False
++        self._instance_report_users: set[str] = set()
+         # 各账号跑完攒下的失败截图（带账号名称的标签, 路径），最后随「代理结果」发出。
+         self._failure_screenshots: list[tuple[str, bytes]] = []
+         # 各账号队列里的失效任务（interface 已没有，多半是项目更新改了 name），随「代理结果」发出
+@@ -1916,6 +1918,9 @@ class MaaFWEmbeddedManager(NotificationTaskBase):
+                     self._missing_task_notices.append(f"{user_item.name}: {notice}")
+                     self._missing_task_user_ids.add(user_item.user_id)
+             with suppress(Exception):
++                await self.inner_task.instance_reports.finish()
++                if self.inner_task.instance_report_covers_result():
++                    self._instance_report_users.add(self.inner_task.cur_user_item.user_id)
+                 line = self.inner_task.proxy_report_line()
+                 if line is not None:
+                     user_item = self.inner_task.cur_user_item
+@@ -2093,8 +2098,21 @@ class MaaFWEmbeddedManager(NotificationTaskBase):
+                 image_id_prefix="maafw",
+             )
+             result["screenshots"] = screenshot_entries(images)
++            targets = None
++            if self._instance_report_users:
++                original = [Notify.global_target(include_system=not self.signal_tracker.records(), system_timeout_seconds=10)]
++                targets = select_channels(original, instance=False)
++                others = [u for u in self.script_info.user_list if u.user_id not in self._instance_report_users]
++                if others:
++                    completed_ids = {u.user_id for u in completed_users}
++                    count = sum(u.user_id in completed_ids for u in others)
++                    other_result = dict(result, completed_count=count, uncompleted_count=len(others)-count,
++                                        result="\n".join(f"{u.name}: {self._user_report_lines.get(u.user_id) or u.result}" for u in others))
++                    await Notify.push_proxy_result(title=title, report=TaskResultReport.from_message(other_result),
++                                                 task_info=self.task_info, targets=select_channels(original, instance=True))
+             await Notify.push_proxy_result(
+                 title=title,
++                targets=targets,
+                 report=TaskResultReport.from_message(result),
+                 task_info=self.task_info,
+                 images=[image for _, image in images],
+diff --git a/app/task/MaaFW/tools/embedded/instance_reports.py b/app/task/MaaFW/tools/embedded/instance_reports.py
+new file mode 100644
+index 0000000..6f93462
+--- /dev/null
++++ b/app/task/MaaFW/tools/embedded/instance_reports.py
+@@ -0,0 +1,121 @@
++"""Consume final per-instance summaries from explicitly opted-in MaaFW projects."""
++
++import asyncio
++import json
++import re
++import time
++from dataclasses import replace
++from pathlib import Path
++
++from app.core import Notify
++from app.core.notify.formats.maafw.ledger import MaaFWNotificationLedger
++from app.models.notification import NotifyPayload
++from app.utils import get_logger
++
++CHANNEL = "openclaw_qq"
++_PREFIX = re.compile(r"^\[Agent:[^\]\r\n]{1,160}\] MAS_INSTANCE_REPORT ")
++logger = get_logger("MaaFW 副本汇报")
++
++
++def select_channels(targets, *, instance):
++    return [
++        replace(target, channels=tuple(pair for pair in target.channels if (pair[0].key == CHANNEL) == instance))
++        for target in targets
++        if any((channel.key == CHANNEL) == instance for channel, _ in target.channels)
++        or (not instance and target.unresolved)
++    ]
++
++
++class InstanceReports:
++    def __init__(self, project: Path, user_config, task_info):
++        self.enabled = False
++        try:
++            self.enabled = json.loads((project / "tools/mas-instance-reports.json").read_bytes()) == {
++                "version": 1, "channel": CHANNEL,
++            }
++        except (OSError, ValueError, UnicodeError):
++            pass
++        self.user_config = user_config
++        self.task_info = task_info
++        self.snapshots = {}
++        self.final = set()
++        self.delivered = set()
++        self.pending = {}
++        self.ledger = None
++        self.tasks = set()
++        self.aliases = {}
++
++    def observe(self, message, task_name=None):
++        if not self.enabled or "MAS_INSTANCE_REPORT " not in message:
++            return
++        prefix = _PREFIX.match(message)
++        if not prefix or len(message) > 7000:
++            return
++        try:
++            item = json.loads(message[prefix.end():])
++            if (not isinstance(item, dict) or item.get("v") != 1 or
++                    not re.fullmatch("[0-9a-f]{32}", str(item.get("id"))) or
++                    item.get("state") not in ("open", "finished", "stopped") or
++                    any(not isinstance(item.get(k), str) or not (0 < len(item[k]) <= n)
++                        for k, n in (("title", 160), ("text", 1500)))):
++                return
++        except (TypeError, ValueError):
++            return
++        incoming = item["id"]
++        if incoming not in self.aliases:
++            self.aliases[incoming] = next((k for k, previous in self.snapshots.items()
++                                          if k not in self.final and previous["title"] == item["title"]), incoming)
++        key = self.aliases[incoming]
++        if key in self.final:
++            return
++        if task_name:
++            self.tasks.add(task_name)
++        previous = self.snapshots.get(key, {})
++        item = dict(item, id=key, started_ms=previous.get("started_ms") or item.get("started_ms"))
++        self.snapshots[key] = item
++        if item["state"] == "finished":
++            self.final.add(key)
++            self.pending[key] = asyncio.create_task(self.deliver(item))
++
++    async def deliver(self, item):
++        try:
++            targets = Notify.statistic_targets(self.user_config)
++            stopped = item["state"] == "stopped"
++            if Notify.prepare_task_report(self.task_info).should_send(uncompleted_count=int(stopped)):
++                targets = [*targets, Notify.global_target()]
++            targets = select_channels(targets, instance=True)
++            if not targets:
++                return
++            if self.ledger is None:
++                self.ledger = MaaFWNotificationLedger()
++            key = "maafw:instance:qq:" + item["id"]
++            claim = await asyncio.to_thread(self.ledger.claim, key)
++            if claim is None:
++                if await asyncio.to_thread(self.ledger.status, key) == "delivered":
++                    self.delivered.add(item["id"])
++                return
++            title = item["title"] + (" · 中止" if stopped else " · 结束")
++            body = item["text"]
++            start, end = item.get("started_ms"), item.get("at_ms")
++            if type(start) is int and type(end) is int and 0 < start <= end:
++                minutes, seconds = divmod((end-start)//1000, 60)
++                body = f"用时 {minutes}分{seconds}秒\n{body}"
++            result = await Notify.dispatch(NotifyPayload(title=title, text=body, append_signature=False), targets)
++            if result.succeeded and not result.failed and not result.failures and not result.queued:
++                if await asyncio.to_thread(self.ledger.delivered, claim):
++                    self.delivered.add(item["id"])
++            elif not result.queued and (result.failed or result.failures or not result.attempted):
++                await asyncio.to_thread(self.ledger.failed, claim, "send_failed")
++                logger.warning(f"副本 QQ 汇报投递失败 {item['id']}")
++        except Exception:
++            logger.exception("副本 QQ 汇报投递异常")
++
++    async def finish(self):
++        for key, item in self.snapshots.items():
++            if key not in self.final:
++                self.final.add(key)
++                end = item.get("at_ms") if item["state"] == "stopped" else int(time.time()*1000)
++                self.pending[key] = asyncio.create_task(self.deliver(dict(item, state="stopped", at_ms=end)))
++        if self.pending:
++            await asyncio.gather(*self.pending.values())
++            self.pending.clear()
+diff --git a/app/task/MaaFW/tools/embedded/runner_task.py b/app/task/MaaFW/tools/embedded/runner_task.py
+index cbcdc9b..cfd3f6e 100644
+--- a/app/task/MaaFW/tools/embedded/runner_task.py
++++ b/app/task/MaaFW/tools/embedded/runner_task.py
+@@ -177,6 +177,7 @@ from .run_report import (
+     format_timeline,
+     human_reason,
+ )
++from .instance_reports import InstanceReports, select_channels
+ from .signal_notice import (
+     MAINTENANCE_LAST_STATUS,
+     MAINTENANCE_SKIP_MESSAGE,
+@@ -524,6 +525,7 @@ class MaaFWPluginAutoProxyTask(TaskExecuteBase):
+         self.project_path = resolve_maafw_project_root(
+             str(self.script_info.script_id), self.script_config
+         ).resolve()
++        self.instance_reports = InstanceReports(self.project_path, self.cur_user_config, self.task_info)
+         self.interface_model: MaaFWInterface | None = None
+         self.base_run_plan: MaaFWRunPlan | None = None
+         self.run_plan: MaaFWRunPlan | None = None
+@@ -2354,6 +2356,10 @@ class MaaFWPluginAutoProxyTask(TaskExecuteBase):
+             if event_type == "log":
+                 message = str(event.get("message") or "")
+                 write_framework_log("runner", message)
++                if self.instance_reports.enabled and "MAS_INSTANCE_REPORT " in message:
++                    current = self._run_record.current
++                    active = next((t.name for t in reversed(current.tasks) if t.startedAt and not t.endedAt), None) if current else None
++                    self.instance_reports.observe(message, active)
+                 # 去向由 worker 定好（audience）；旧格式事件不带，按原来的文案规则判
+                 if event_audience(event) == AUDIENCE_UI:
+                     self._append_log(_framework_ui_message(message))
+@@ -4117,6 +4123,16 @@ class MaaFWPluginAutoProxyTask(TaskExecuteBase):
+             return ""
+         return f"{MISSING_TASK_NOTICE_PREFIX}: " + "、".join(self.missing_task_names)
+ 
++    def instance_report_covers_result(self) -> bool:
++        if (not self.instance_reports.final or self.instance_reports.final != self.instance_reports.delivered
++                or self.missing_task_names):
++            return False
++        current = self._run_record.current
++        if current and any(t.name not in self.instance_reports.tasks and t.outcome in ("failed", "timeout", "loop")
++                           for t in current.tasks):
++            return False
++        return True
++
+     async def _push_user_statistics(self) -> None:
+         """按通知设置推送账号级统计信息。
+ 
+@@ -4129,6 +4145,7 @@ class MaaFWPluginAutoProxyTask(TaskExecuteBase):
+         """
+ 
+         try:
++            await self.instance_reports.finish()
+             statistics = {}
+             statistics["user_info"] = self.cur_user_item.name
+             statistics["start_time"] = (
+@@ -4162,6 +4179,8 @@ class MaaFWPluginAutoProxyTask(TaskExecuteBase):
+                 ),
+                 user_config=self.cur_user_config,
+                 task_info=self.task_info,
++                targets=(select_channels(Notify.statistic_targets(self.cur_user_config), instance=False)
++                         if self.instance_report_covers_result() else None),
+             )
+         except Exception as exc:
+             logger.opt(exception=True).warning(f"推送 MaaFW 统计信息时出现异常: {exc}")

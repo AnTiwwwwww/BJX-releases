@@ -1,0 +1,108 @@
+{
+  "schema_version": 1,
+  "id": "juming-wuzangye",
+  "name": "巨冥湾 · 虎翼突袭过关",
+  "version": "1.0",
+  "author": "BJX",
+  "description": "可选过关包，伍藏野本次直接收益0。在汐月滩满员选中近身的钱宗龙后从0/6开始，或在汐月滩1/6、虎翼1/6或2/6接续。显示任务追踪，使用无界输出心法。通过独孤九登船，站桩击败伍藏野后退本查币。",
+  "entry": "Start",
+  "pipeline": {
+    "Start": {
+      "recognition": "DirectHit",
+      "action": "DoNothing",
+      "next": ["BeforeQian", "AfterQian", "AfterWu"]
+    },
+    "BeforeQian": {
+      "recognition": "OCR",
+      "expected": "通关进度\\s*0\\s*/\\s*6",
+      "roi": [75, 156, 260, 63],
+      "action": "DoNothing",
+      "next": ["Qian"]
+    },
+    "Qian": {
+      "recognition": "DirectHit",
+      "action": "DungeonBoss",
+      "encounter": {"boss": "钱宗龙", "areas": ["汐月滩"], "cleared": 0, "total": 6, "approach": "in_place", "mode": "stationary"},
+      "next": ["AfterQian"]
+    },
+    "AfterQian": {
+      "recognition": "OCR",
+      "expected": "通关进度\\s*1\\s*/\\s*6",
+      "roi": [75, 156, 260, 63],
+      "action": "DoNothing",
+      "next": ["OnDeck", "OnShore"]
+    },
+    "OnDeck": {
+      "recognition": "OCR",
+      "expected": "^虎翼$",
+      "roi": [1705, 147, 145, 38],
+      "action": "DoNothing",
+      "next": ["Wu"]
+    },
+    "OnShore": {
+      "recognition": "OCR",
+      "expected": "^汐月滩$",
+      "roi": [1705, 147, 145, 38],
+      "action": "DoNothing",
+      "next": ["PathToDugu"]
+    },
+    "PathToDugu": {
+      "recognition": "DirectHit",
+      "action": "DungeonPath",
+      "encounter": {"areas": ["汐月滩"], "cleared": 1, "total": 6},
+      "next": ["WaitForDugu"]
+    },
+    "WaitForDugu": {
+      "recognition": "DirectHit",
+      "action": "DoNothing",
+      "timeout": 180000,
+      "next": ["DuguHotkey", "DuguDialog"]
+    },
+    "DuguHotkey": {
+      "recognition": "OCR",
+      "expected": "^\\[F\\]$",
+      "roi": [1240, 370, 83, 66],
+      "action": "DoNothing",
+      "next": ["TalkToDugu"]
+    },
+    "TalkToDugu": {
+      "recognition": "OCR",
+      "expected": "^独孤九$",
+      "roi": [1344, 371, 160, 64],
+      "action": "Click",
+      "next": ["DuguDialog"]
+    },
+    "DuguDialog": {
+      "recognition": "OCR",
+      "expected": "^独孤九$",
+      "roi": [1115, 8, 240, 86],
+      "action": "DoNothing",
+      "next": ["Board"]
+    },
+    "Board": {
+      "recognition": "OCR",
+      "expected": "^我明白了[。.]$",
+      "roi": [1275, 465, 248, 85],
+      "action": "Click",
+      "next": ["Wu"]
+    },
+    "Wu": {
+      "recognition": "DirectHit",
+      "action": "DungeonBoss",
+      "encounter": {"boss": "伍藏野", "areas": ["虎翼"], "cleared": 1, "total": 6, "approach": "in_place", "mode": "stationary"},
+      "next": ["AfterWu"]
+    },
+    "AfterWu": {
+      "recognition": "OCR",
+      "expected": "通关进度\\s*2\\s*/\\s*6",
+      "roi": [75, 156, 260, 63],
+      "action": "DoNothing",
+      "next": ["Exit"]
+    },
+    "Exit": {
+      "recognition": "DirectHit",
+      "action": "DungeonExitQuota",
+      "encounter": {"dungeon": "尘归海·巨冥湾", "areas": ["虎翼"], "total": 6}
+    }
+  }
+}

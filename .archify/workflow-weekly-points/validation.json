@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "source_revision": "ef04b9b87ab48041f0e82c90f13f7044094f7b8a",
+  "source_snapshot_sha256": "ab69e06744e828a2b5c569412261aed0821eb3a622a67e51562416779b82f08c",
+  "candidate_sha256": "d109acf8e2dc6f2417231fa8963a525d45721781ce181e486817113e47bbc361",
+  "artifact_sha256": "d05099edac54e2f89a43e867ddea4209ec798c1a110307b347b033de223b8392",
+  "preview_sha256": "5fd2b31e07d0b7829ec95e0394bf4085bc96b7fc931b0fe78fec7fbc8d809518",
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "pass"
+  },
+  "visual_review": "已查看周刷总览、退本路径与已绑定角色拾取条件。",
+  "live_full_route": "尚未实机连续验收",
+  "weekly_taiji_20261205": {
+    "report": "../../docs/validation/weekly-taiji-replay-20261205.md",
+    "screenshots": 23,
+    "assertions": 30,
+    "helper_sha256": "29e63f2333cfeb9844738decd9d8995a328677637099c1815a54417ea1274a00",
+    "live_run": "未运行 MAS 或游戏，真实到账与全程耗时待实机核实",
+    "nodes": 10,
+    "edges": 14,
+    "visual_check": "pass",
+    "captures": [
+      {
+        "width": 1440,
+        "height": 900,
+        "theme": "light"
+      },
+      {
+        "width": 1440,
+        "height": 900,
+        "theme": "dark"
+      },
+      {
+        "width": 2048,
+        "height": 1320,
+        "theme": "light"
+      },
+      {
+        "width": 2048,
+        "height": 1320,
+        "theme": "dark"
+      }
+    ]
+  },
+  "loot_panel_20261205": {
+    "validation": "../../docs/validation/weekly-taiji-replay-20261205.md",
+    "visual_check": "pass",
+    "runtime_sha256": "dfda2ec752cfae72c9007c7fff89c1ba13ab19f09b1d9e0e3cb43b7c5d414fab",
+    "offline_comparison": {
+      "before": {
+        "four_frame_ms": [
+          5757,
+          5862,
+          5678,
+          5669,
+          5697
+        ],
+        "median_ms": 5697,
+        "ocr_calls_by_frame": [
+          16,
+          14,
+          16,
+          16
+        ]
+      },
+      "after": {
+        "four_frame_ms": [
+          3350,
+          2998,
+          3081,
+          3072,
+          3065
+        ],
+        "median_ms": 3072,
+        "ocr_calls_by_frame": [
+          2,
+          2,
+          2,
+          2
+        ]
+      }
+    },
+    "replay_checks": 30,
+    "live_measurement": "MAS 与游戏保持关闭，整箱实机耗时待核实"
+  }
+}

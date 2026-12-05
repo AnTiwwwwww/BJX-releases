@@ -6,8 +6,10 @@ if ($AssemblyPath) {
     $assembly = [Reflection.Assembly]::LoadFile((Resolve-Path -LiteralPath $AssemblyPath).Path)
     $clockType = $assembly.GetType('RoyaleClock', $true)
 } else {
-    $clockType = Add-Type -Path @((Join-Path $PSScriptRoot 'bjx-royale-clock.cs'), (Join-Path $PSScriptRoot 'bjx-powershell.cs')) -PassThru |
-        Where-Object Name -EQ 'RoyaleClock'
+    $testBuild = Join-Path (Split-Path $PSScriptRoot -Parent) ('debug/royale-deadline-build/' + [guid]::NewGuid().ToString('n'))
+    & (Join-Path $PSScriptRoot 'build.ps1') -OutputDirectory $testBuild | Out-Null
+    $assembly = [Reflection.Assembly]::LoadFile((Join-Path $testBuild 'bjx-royale-clock.exe'))
+    $clockType = $assembly.GetType('RoyaleClock', $true)
 }
 $method = $clockType.GetMethod('NextDeadline', [Reflection.BindingFlags]'Static,NonPublic')
 $cases = @(

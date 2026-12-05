@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "id": "langfeng-xiaozhuangniang",
+  "name": "阆风悬城 · 笑妆娘",
+  "version": "1.0",
+  "author": "BJX",
+  "description": "从户外进入十人普通单人阆风悬城，或在沧月湖、九风台的2/7任务页开始。无界输出心法、左上头像。召齐九位侠客并站桩打笑妆娘。3/7留本，玩家可越过石板去一层接续唐醉，也可单独运行分段退本查币。",
+  "entry": "Enter",
+  "pipeline": {
+    "Enter": {
+      "recognition": "DirectHit", "action": "DungeonEnter",
+      "encounter": { "dungeon": "阆风悬城", "areas": ["沧月湖", "九风台"], "total": 7 },
+      "next": ["BeforeXiao"]
+    },
+    "BeforeXiao": {
+      "recognition": "OCR", "expected": "通关进度\\s*2\\s*/\\s*7", "roi": [75, 156, 260, 63],
+      "action": "DoNothing", "next": ["Xiaozhuangniang"]
+    },
+    "Xiaozhuangniang": {
+      "recognition": "DirectHit", "action": "DungeonBoss",
+      "encounter": { "boss": "笑妆娘", "areas": ["沧月湖", "九风台"], "cleared": 2, "total": 7, "mode": "stationary", "prepare_party": true, "travel_seconds": 180 },
+      "next": ["Stay"]
+    },
+    "Stay": {
+      "recognition": "OCR", "expected": "通关进度\\s*3\\s*/\\s*7", "roi": [75, 156, 260, 63],
+      "action": "DoNothing",
+      "focus": { "Node.Action.Succeeded": "阆风悬城 3/7，已留在九风台。骑乘越过石板，进入一层，等唐无影开门，寻路并跟随至唐醉身边、下马，启动「唐醉近身续打」。只打笑妆娘可启动「分段退本查币」。" }
+    }
+  }
+}

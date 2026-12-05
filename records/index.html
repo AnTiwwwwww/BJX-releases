@@ -1,0 +1,106 @@
+<!-- 主要内容是当前角色的勾选与数字，次要内容是角色切换和管理。使用 4/8/12/16/24/32 的间距、两档字重和纸色／墨色／青色层级。空页只有添加角色一个主操作。 -->
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>BJX 角色记录</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+  <header class="app-header">
+    <div class="shell header-layout">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">记</span>
+        <span class="brand-name">BJX</span>
+        <span class="page-label">角色记录</span>
+      </div>
+      <div class="record-header-actions">
+        <a href="./settings.html" class="quiet">通知设置与功能市场</a>
+        <output id="save-status" class="save-status" role="status" aria-live="polite">正在读取本机记录</output>
+      </div>
+    </div>
+  </header>
+
+  <main class="shell">
+    <p id="notice" class="notice" role="alert" hidden></p>
+    <section id="empty" class="empty-state" hidden>
+      <h1>角色记录</h1>
+      <p>添加一个角色，就能开始勾选日常、周常并填写代币。</p>
+      <button type="button" class="primary" id="empty-add">添加角色</button>
+    </section>
+
+    <div id="workspace" class="workspace" hidden>
+      <aside class="roles">
+        <div class="section-heading">
+          <h2>角色</h2>
+          <button type="button" class="quiet" id="add-role">添加角色</button>
+        </div>
+        <nav id="role-list" aria-label="角色列表"></nav>
+      </aside>
+      <section class="role-dashboard" aria-labelledby="role-name">
+        <div class="role-header">
+          <div class="identity">
+            <div class="identity-line">
+              <h1 id="role-name"></h1>
+              <button type="button" class="quiet" id="edit-role">编辑角色</button>
+            </div>
+            <p id="role-server" hidden></p>
+          </div>
+          <div class="date-controls">
+            <label for="record-day">记录日期</label>
+            <div class="date-picker">
+              <input id="record-day" type="date" required>
+              <button type="button" id="today" class="quiet" hidden>回到今天</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="checklists">
+          <section id="daily" class="sheet" aria-labelledby="daily-heading"></section>
+          <section id="weekly" class="sheet" aria-labelledby="weekly-heading"></section>
+        </div>
+        <section class="sheet currency-sheet" aria-labelledby="currency-heading">
+          <div class="sheet-heading">
+            <h2 id="currency-heading">代币</h2>
+            <button type="button" class="quiet" id="add-token">添加代币</button>
+          </div>
+          <div class="currency-scroll">
+            <table>
+              <thead>
+                <tr><th scope="col">代币名称</th><th scope="col">当前持有</th><th scope="col" id="remaining-heading">本周剩余可得</th></tr>
+              </thead>
+              <tbody id="currency-list"></tbody>
+            </table>
+          </div>
+        </section>
+        <p class="period-note">按北京时间 07:00 刷新。代币剩余额度每周一换期。</p>
+      </section>
+    </div>
+  </main>
+
+  <dialog id="editor" aria-labelledby="editor-title">
+    <form id="editor-form">
+      <div class="sheet-heading">
+        <h2 id="editor-title"></h2>
+        <button type="button" id="close-editor" class="quiet" aria-label="关闭编辑">关闭</button>
+      </div>
+      <label class="field" for="entry-name">
+        <span id="entry-name-label">名称</span>
+        <input id="entry-name" type="text" maxlength="64" required autocomplete="off">
+      </label>
+      <label id="server-field" class="field" for="entry-server" hidden>
+        <span>区服 <span class="hint">选填</span></span>
+        <input id="entry-server" type="text" maxlength="64" autocomplete="off">
+      </label>
+      <p id="editor-error" class="notice" role="alert" hidden></p>
+      <div class="editor-actions">
+        <button type="button" id="retire-task" class="quiet" hidden>从今日起移出</button>
+        <button type="submit" id="save-editor" class="primary">保存</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>

@@ -1,0 +1,9 @@
+{
+  "status": "pass",
+  "artifact_sha256": "94029468e934366ca917e883c454796e80acdb14025a4b9935ceb56ee283c610",
+  "captures": [
+    "visual-check/bjx-key-cycle-route.visual-check.1440x900.light.png",
+    "visual-check/bjx-key-cycle-route.visual-check.2048x1320.dark.png"
+  ],
+  "notes": "已查看小尺寸浅色和大尺寸深色预览。输入、按键间隔、循环箭头以及停止和异常路径可辨认。"
+}

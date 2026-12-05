@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "id": "gongyue-first-two",
+  "name": "会战弓月城前二 · 站桩",
+  "version": "1.0",
+  "author": "BJX",
+  "description": "户外查侠行点周额，单人进入十人普通会战弓月城。0/6在踏实力大营打巴图仁钦，1/6原生寻路到伊水漫滩打竭勒，2/6退本查币。可从上述进度接续。先切无界输出心法，人物头像在左上，任务追踪页可见。",
+  "entry": "Enter",
+  "pipeline": {
+    "Enter": {
+      "recognition": "DirectHit", "action": "DungeonEnter",
+      "encounter": { "dungeon": "会战弓月城", "areas": ["踏实力大营", "伊水漫滩", "逍遥境"], "total": 6 },
+      "next": ["BeforeBatu", "BeforeJiele", "AfterJiele"]
+    },
+    "BeforeBatu": {
+      "recognition": "OCR", "expected": "通关进度\\s*0\\s*/\\s*6", "roi": [75, 156, 260, 63],
+      "action": "DoNothing", "next": ["Batu"]
+    },
+    "Batu": {
+      "recognition": "DirectHit", "action": "DungeonBoss",
+      "encounter": { "boss": "巴图仁钦", "areas": ["踏实力大营"], "cleared": 0, "total": 6, "mode": "stationary", "prepare_party": true, "travel_seconds": 180 },
+      "next": ["BeforeJiele"]
+    },
+    "BeforeJiele": {
+      "recognition": "OCR", "expected": "通关进度\\s*1\\s*/\\s*6", "roi": [75, 156, 260, 63],
+      "action": "DoNothing", "next": ["PathToRiver"]
+    },
+    "PathToRiver": {
+      "recognition": "DirectHit", "action": "DungeonPath",
+      "encounter": { "areas": ["踏实力大营", "伊水漫滩"], "cleared": 1, "total": 6, "prepare_party": true },
+      "next": ["Jiele"]
+    },
+    "Jiele": {
+      "recognition": "DirectHit", "action": "DungeonBoss",
+      "encounter": { "boss": "竭勒", "areas": ["伊水漫滩"], "cleared": 1, "total": 6, "approach": "in_place", "mode": "stationary", "travel_seconds": 180 },
+      "next": ["AfterJiele"]
+    },
+    "AfterJiele": {
+      "recognition": "OCR", "expected": "通关进度\\s*2\\s*/\\s*6", "roi": [75, 156, 260, 63],
+      "action": "DoNothing", "next": ["Exit"]
+    },
+    "Exit": {
+      "recognition": "DirectHit", "action": "DungeonExitQuota",
+      "encounter": { "dungeon": "会战弓月城", "areas": ["伊水漫滩", "逍遥境"], "total": 6 }
+    }
+  }
+}

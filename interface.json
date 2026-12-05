@@ -2,14 +2,16 @@
     "interface_version": 2,
     "name": "BJX",
     "label": "剑网3无界日常",
-    "title": "BJX 0.4.2-beta.1",
-    "version": "0.4.2-beta.1",
+    "title": "BJX 0.4.3-beta.3",
+    "version": "0.4.3-beta.3",
     "github": "https://github.com/AnTiwwwwww/BJX-releases",
     "license": "MIT",
-    "description": "剑网3无界的日常长草资源包。当前内测仅建议测试单人吃鸡刷币和定时开始，其余任务均未完成。吃鸡运行前请手动切换至旗舰心法。设置在对应任务里面。",
-    "welcome": "当前内测请只勾选「单人吃鸡刷币」和按需使用的「定时开始」，其余任务均标注未完成。先登录无界，手动切换至旗舰心法，使用窗口模式、客户区 1920×1080、界面缩放 100%。开始时会先打开最小化的无界，尺寸不对才会弹出提醒。要到点开跑，把「定时开始」放在列表最前面，勾选并设置时间，再点开始等待。吃鸡「运行到几点」默认为任务启动日期的次日凌晨 01:30。",
+    "description": "剑网3无界日常资源包。运行前自动检查开服状态：以唯我独尊为代表服，维护或无法确认时跳过后续并邮件提醒。支持启动、CSV账号登录与换号、正常关闭。吃鸡匹配前自动核实旗舰输出心法。",
+    "welcome": "0.4.3-beta.3 内测版支持花萼楼签到、红尘侠影免费茶饼与可编辑的循环按键。使用1920×1080客户区和100%界面缩放。开始前自动检查代表服，维护或状态未知会停止并尝试邮件提醒；登录和换号读取本机 accounts.csv，验证需手动完成。吃鸡匹配前自动核实旗舰输出心法并关闭新手引导，默认到任务启动日期次日01:30。",
     "import": [
-        "scripts/imported.json"
+        "scripts/imported.json",
+        "config/bjx-market.local.json",
+        "scripts/dungeon-catalog.json"
     ],
     "agent": {
         "child_exec": "./tools/bjx-royale-clock.exe"
@@ -47,6 +49,15 @@
     "global_option": [
         "重跑上限"
     ],
+    "startup_guard": {
+        "exec": "./tools/bjx-royale-clock.exe",
+        "args": [
+            "--check-servers"
+        ],
+        "option": [],
+        "task_option": [],
+        "entry": "服务器状态检查"
+    },
     "task": [
         {
             "name": "定时开始",
@@ -59,13 +70,25 @@
             ]
         },
         {
+            "name": "登录账号",
+            "label": "登录账号",
+            "entry": "登录账号",
+            "default_check": false,
+            "description": "读取本机 accounts.csv 指定数据行，输入账号密码，选择区服和角色后进入主界面。第1行指表头后的第一条记录。验证码、扫码或首次协议确认时等待手动处理，默认5分钟，不自动同意协议。已在主城时会先退出当前账号以核实目标。失败停止整次运行，密码不会自动重复提交。",
+            "option": [
+                "账号表行号",
+                "登录等待时间"
+            ]
+        },
+        {
             "name": "切换账号",
-            "label": "切换账号（未完成）",
+            "label": "切换账号",
             "entry": "切换账号",
             "default_check": false,
-            "description": "【未完成】暂不作为内测可用任务。从菜单点「切换账号」，再点客户端已经显示出来的账号名。不填写密码，不处理登录验证。出现选服页就截图并停掉这一项。停在角色选择界面，进入世界要再勾切换角色。按钮文字来自公开说明，和实机不一致时改流水线。",
+            "description": "从当前账号退出，再登录 accounts.csv 指定行的账号、区服和角色。沿用登录账号的核实、人工验证和失败停队列规则；一次只切到指定行，不循环所有账号。",
             "option": [
-                "切换账号名"
+                "账号表行号",
+                "登录等待时间"
             ]
         },
         {
@@ -97,30 +120,70 @@
         },
         {
             "name": "喝茶饼",
-            "label": "喝茶饼（未完成）",
+            "label": "喝茶饼",
             "entry": "喝茶饼",
             "default_check": false,
-            "description": "【未完成】暂不作为内测可用任务。点右上角「菜单」，再点「侠影」。勾了领取就点「点击领取」；已经是「今日已领」就跳过。勾了喝掉剩余，就打开筛选，先点「重置」，只勾「喝茶结交」，再点「确认」。然后把侠客列表滑到最右，点最右边那位，点「前往寻访」。亮的「开始翻阅」才点，变灰就停。结识弹窗点空白关掉。最后用右上角的关闭或 Esc 回到主界面。不花金币，不点单独的「前往」。",
+            "description": "从红尘侠影领取当天免费茶饼。饮茶时筛选「喝茶结交」，识别未获得的侠客并跳过带「活动」字样的卡片。可按填写的名字依次寻访，识别结果会写入 Agent 日志。",
             "option": [
-                "喝茶饼选项"
+                "喝茶饼选项",
+                "饮茶侠客优先顺序"
             ]
         },
         {
             "name": "签到",
-            "label": "签到（未完成）",
+            "label": "签到",
             "entry": "签到",
             "default_check": false,
-            "description": "【未完成】暂不作为内测可用任务。点主界面上方「花萼楼」。每日签到点中间的签筒。左侧带红点的活动页上，亮的「签到领取」才点。奖励弹窗点「签到领取」那个位置关掉。不点「补签」，也不点其他活动按钮。做完用右上角的关闭或 Esc 回到主界面。"
+            "description": "从主界面或花萼楼开始。每日签到有红点且识别到签筒时抽签一次，等待奖励弹窗后确认红点消失；逐个打开三个分类中带红点或「新」的栏目，领取明确的金色「点击领取」「签到领取」「一键签到」。感恩回馈和月度充消只查看、不领取，残留红点不重复处理。确认回到主界面后结束。整体最多等待300秒；其他页面或领取结果无法确认时停止后续任务。使用1920×1080客户区和100%界面缩放。首次使用请观察全过程，已验证范围见 docs/sign-in.md。"
+        },
+        {
+            "name": "十人单刷",
+            "label": "十人单刷",
+            "entry": "十人单刷",
+            "default_check": false,
+            "description": "从已登录角色的无界主界面开始，人物头像须在左上角，角色名和血量须可识别。先查背包本周侠行点剩余量，再按固定清单挑战，目前目标为雷域大泽 10 人普通单人模式的老一巨型尖吻凤。使用游戏内寻路、衣旎传送和武学助手，核对本人及九位助战侠客实际出战后才开怪。本人死亡先回城复活，战斗连续三分钟无进展时退本。确认同一角色已退本后重查额度。死亡或卡住后，额度为正且还有重跑次数才重进当前本。退本后只有额度为正才可顺延清单。额度归零或清单结束时报告剩余量。额度读不到时重开背包一次，两次失读结束本项。无法确认退本时停止整条队列。等待期间可用 MXU 停止。"
         },
         {
             "name": "单人吃鸡刷币",
             "label": "单人吃鸡刷币",
             "entry": "单人吃鸡刷币",
             "default_check": false,
-            "description": "【内测提示】运行前请手动切换至旗舰心法。Ctrl+L 打开绝境战场，点「单人模式」，看到「龙门绝境」后，先记下底部「本周还可获得飞沙令」右边还剩多少，再点「个人匹配」。记录在 debug/royale-weekly-left.txt，并按本地邮件配置把这一条发出去。点下去后若出现「取消匹配」或「预计排队」，就是还在排队，不点取消，也不按 Esc。这两个字还在时不算打完。再次打开时若已在单人页，直接点「个人匹配」。提交匹配前，某一步没对上会重试；提交匹配后不再重开匹配页。确认正在排队之后，连续三次看不到「取消匹配」和「预计排队」后，还要看到右上角剩余人数才确认进局。局内大约每 10 秒按一次数字键 1，不按 2、3、4。进局满十分钟后，只在确认局内时按一次 Shift+C。这一局不重复；停止任务、排队、结算或回到主城时不按。每次按 1 之前先看结算。右下角出现「下一步」或「传出战场」就是这一把结束，等 2 分钟加载后再排下一把。提交匹配后只等待本局。必须先看到「下一步」「传出战场」或「退出战场」，等待加载并确认返回主城，才允许排下一局。没看到退出页时保持本局等待；正常准备和加载不因多局累计等待次数停止。MXU 的停止键以设置页为准，本机是 F11；UU 鼠标无法切出时在操控端按 Ctrl+Alt+Enter。达到飞沙令上限、所选局数或「运行到几点」的截止时间时结束。不寻路、不捡物资、不躲圈。飞沙令按名次由游戏自己结算。这是一项勾选，不是导入的脚本。",
+            "description": "【内测提示】每次提交个人匹配前自动切换并复核旗舰输出心法。Ctrl+L 打开绝境战场，点「单人模式」，看到「龙门绝境」后，先记下底部「本周还可获得飞沙令」右边还剩多少，再点「个人匹配」。记录在 debug/royale-weekly-left.txt，并按 BJX 通知设置发送额度提醒。点下去后若出现「取消匹配」或「预计排队」，就是还在排队，不点取消，也不按 Esc。这两个字还在时不算打完。从已打开的单人页接续时，同样先复核心法与剩余额度。提交匹配前，某一步没对上会重试；提交匹配后不再重开匹配页。确认正在排队之后，连续三次看不到「取消匹配」和「预计排队」后，还要看到右上角剩余人数才确认进局。局内大约每 10 秒按一次数字键 1，不按 2、3、4。进局满十分钟后，只在确认局内且 Maa 绑定的窗口位于前台时按一次 Shift+C。这一局不重复；停止任务、排队、结算或回到主城时不按。每次按 1 之前先看结算。右下角出现「下一步」或「传出战场」就是这一把结束，等 2 分钟加载后再排下一把。提交匹配后只等待本局。必须先看到「下一步」「传出战场」或「退出战场」，等待加载并确认返回主城，才允许排下一局。没看到退出页时保持本局等待；正常准备和加载不因多局累计等待次数停止。MXU 的停止键以设置页为准，本机是 F11；UU 鼠标无法切出时在操控端按 Ctrl+Alt+Enter。达到飞沙令上限、所选局数或「运行到几点」的截止时间时结束。不寻路、不捡物资、不躲圈。飞沙令按名次由游戏自己结算。这是一项勾选，不是导入的脚本。",
             "option": [
                 "吃鸡局数",
                 "吃鸡截止时间"
+            ],
+            "pipeline_override": {
+                "通知完成": {
+                    "args": [
+                        "-NoProfile",
+                        "-File",
+                        "{RESOURCE_DIR}/../tools/notify-wecom.ps1",
+                        "单人吃鸡刷币",
+                        "ok"
+                    ]
+                }
+            }
+        },
+        {
+            "name": "JJC 2对2匹配",
+            "label": "JJC 2对2匹配（待实机验收）",
+            "entry": "JJC 2对2匹配",
+            "default_check": false,
+            "description": "从主界面进入名剑大会 2对2，每把匹配前重新读取本周还可获得的名剑币。默认打到代币上限，也可选打 1 到 3 局。确认开赛后选择第一个目标图标，打开人物名片，点更多和跟随。赛后离开并确认回到主界面后才计入一局。余额归零或达到所选局数时结束。可用 MXU 停止按钮取消。",
+            "option": [
+                "JJC 匹配方式",
+                "JJC 局数"
+            ]
+        },
+        {
+            "name": "循环按键",
+            "label": "循环按键",
+            "entry": "循环按键",
+            "default_check": false,
+            "description": "在当前连接的无界窗口按设置的顺序循环发键。每次按 1 后等 3 秒，按完其他键后等 1 秒。切出无界后暂停，30 秒内切回可继续。用 MXU 的停止按钮或本机停止快捷键结束。",
+            "option": [
+                "连招顺序"
             ]
         },
         {
@@ -138,6 +201,16 @@
             "description": "【未完成】暂不作为内测可用任务。只截一张图确认窗口画面，不点击。"
         },
         {
+            "name": "关闭无界",
+            "label": "关闭无界",
+            "entry": "关闭无界",
+            "default_check": false,
+            "description": "关闭当前连接的无界进程，并确认进程退出。请放在任务列表最后。默认正常关闭，识别“你确定要退出游戏吗”后确认一次，最多等待15秒；无法确认或进程未退出则停止。可明确选择“超时后强制结束”，仅结束核实过的当前无界进程。",
+            "option": [
+                "关闭无界方式"
+            ]
+        },
+        {
             "name": "运行结束后操作",
             "label": "运行结束后操作（未完成）",
             "entry": "运行结束后操作",
@@ -149,6 +222,54 @@
         }
     ],
     "option": {
+        "JJC 匹配方式": {
+            "type": "select",
+            "label": "匹配方式",
+            "default_case": "跨服匹配",
+            "cases": [
+                {
+                    "name": "跨服匹配",
+                    "label": "跨服匹配"
+                },
+                {
+                    "name": "组队匹配",
+                    "label": "组队匹配",
+                    "pipeline_override": {
+                        "JJC 所选匹配按钮": {
+                            "expected": "^组队匹配$",
+                            "roi": [1390, 800, 223, 61]
+                        }
+                    }
+                }
+            ]
+        },
+        "JJC 局数": {
+            "type": "select",
+            "label": "打到",
+            "description": "默认打到本周名剑币上限。也可选择固定局数，每次排队前检查剩余额度，归零时按 Esc 关闭名剑大会，核对回到主界面后提前结束。",
+            "default_case": "打到上限",
+            "cases": [
+                {
+                    "name": "打到上限",
+                    "label": "打到代币上限"
+                },
+                {
+                    "name": "打1局",
+                    "label": "打 1 局",
+                    "pipeline_override": { "JJC 再排一局": { "enabled": false } }
+                },
+                {
+                    "name": "打2局",
+                    "label": "打 2 局",
+                    "pipeline_override": { "JJC 再排一局": { "max_hit": 1 } }
+                },
+                {
+                    "name": "打3局",
+                    "label": "打 3 局",
+                    "pipeline_override": { "JJC 再排一局": { "max_hit": 2 } }
+                }
+            ]
+        },
         "结束后执行": {
             "type": "select",
             "label": "结束后执行",
@@ -163,7 +284,12 @@
                     "label": "关闭 BJX",
                     "pipeline_override": {
                         "运行结束后操作": {
-                            "args": ["-NoProfile", "-File", "{RESOURCE_DIR}/../tools/after-run.ps1", "close-bjx"]
+                            "args": [
+                                "-NoProfile",
+                                "-File",
+                                "{RESOURCE_DIR}/../tools/after-run.ps1",
+                                "close-bjx"
+                            ]
                         }
                     }
                 },
@@ -172,7 +298,12 @@
                     "label": "关闭无界窗口",
                     "pipeline_override": {
                         "运行结束后操作": {
-                            "args": ["-NoProfile", "-File", "{RESOURCE_DIR}/../tools/after-run.ps1", "close-game"]
+                            "args": [
+                                "-NoProfile",
+                                "-File",
+                                "{RESOURCE_DIR}/../tools/after-run.ps1",
+                                "close-game"
+                            ]
                         }
                     }
                 },
@@ -181,7 +312,12 @@
                     "label": "关机",
                     "pipeline_override": {
                         "运行结束后操作": {
-                            "args": ["-NoProfile", "-File", "{RESOURCE_DIR}/../tools/after-run.ps1", "shutdown"]
+                            "args": [
+                                "-NoProfile",
+                                "-File",
+                                "{RESOURCE_DIR}/../tools/after-run.ps1",
+                                "shutdown"
+                            ]
                         }
                     }
                 }
@@ -210,6 +346,26 @@
                 }
             }
         },
+        "连招顺序": {
+            "type": "input",
+            "label": "连招顺序",
+            "inputs": [
+                {
+                    "name": "sequence",
+                    "label": "按键顺序",
+                    "description": "从左到右输入 1 到 64 个字母或数字，例如 1213141e1r 或 1, E, 2。可用空格或逗号分隔，字母大小写等效。",
+                    "default": "1213141E1R",
+                    "pipeline_type": "string",
+                    "verify": "^[ \\t,，]*(?:[0-9A-Za-z][ \\t,，]*){1,64}$",
+                    "pattern_msg": "请输入 1 到 64 个字母或数字，可用空格或逗号分隔"
+                }
+            ],
+            "pipeline_override": {
+                "循环按键": {
+                    "custom_action_param": { "sequence": "{sequence}" }
+                }
+            }
+        },
         "重跑上限": {
             "type": "select",
             "label": "重跑上限",
@@ -220,6 +376,7 @@
                     "name": "不重跑",
                     "label": "不重跑",
                     "pipeline_override": {
+                        "十人单刷": { "custom_action_param": { "retry_limit": 0 } },
                         "邮件回城": {
                             "next": [
                                 "跳过并回初始页"
@@ -235,17 +392,7 @@
                                 "跳过并回初始页"
                             ]
                         },
-                        "签到回城": {
-                            "next": [
-                                "跳过并回初始页"
-                            ]
-                        },
                         "吃鸡回城": {
-                            "next": [
-                                "通知跳过"
-                            ]
-                        },
-                        "账号回城": {
                             "next": [
                                 "通知跳过"
                             ]
@@ -261,6 +408,7 @@
                     "name": "再跑1次",
                     "label": "再跑 1 次",
                     "pipeline_override": {
+                        "十人单刷": { "custom_action_param": { "retry_limit": 1 } },
                         "邮件回城": {
                             "max_hit": 1
                         },
@@ -270,13 +418,7 @@
                         "茶饼回城": {
                             "max_hit": 1
                         },
-                        "签到回城": {
-                            "max_hit": 1
-                        },
                         "吃鸡回城": {
-                            "max_hit": 1
-                        },
-                        "账号回城": {
                             "max_hit": 1
                         },
                         "角色回城": {
@@ -288,6 +430,7 @@
                     "name": "再跑2次",
                     "label": "再跑 2 次",
                     "pipeline_override": {
+                        "十人单刷": { "custom_action_param": { "retry_limit": 2 } },
                         "邮件回城": {
                             "max_hit": 2
                         },
@@ -297,13 +440,7 @@
                         "茶饼回城": {
                             "max_hit": 2
                         },
-                        "签到回城": {
-                            "max_hit": 2
-                        },
                         "吃鸡回城": {
-                            "max_hit": 2
-                        },
-                        "账号回城": {
                             "max_hit": 2
                         },
                         "角色回城": {
@@ -315,6 +452,7 @@
                     "name": "再跑3次",
                     "label": "再跑 3 次",
                     "pipeline_override": {
+                        "十人单刷": { "custom_action_param": { "retry_limit": 3 } },
                         "邮件回城": {
                             "max_hit": 3
                         },
@@ -324,13 +462,7 @@
                         "茶饼回城": {
                             "max_hit": 3
                         },
-                        "签到回城": {
-                            "max_hit": 3
-                        },
                         "吃鸡回城": {
-                            "max_hit": 3
-                        },
-                        "账号回城": {
                             "max_hit": 3
                         },
                         "角色回城": {
@@ -442,7 +574,7 @@
         "喝茶饼选项": {
             "type": "checkbox",
             "label": "喝茶饼",
-            "description": "暂时只有这两项。都不花金币。",
+            "description": "可单独领取、饮茶或查看名单。勾选饮茶时会同时识别名单。",
             "default_case": [
                 "领取当天免费茶饼",
                 "喝掉剩余免费茶饼"
@@ -465,28 +597,35 @@
                             "enabled": true
                         }
                     }
+                },
+                {
+                    "name": "仅识别茶饼侠客",
+                    "label": "识别侠客名单",
+                    "pipeline_override": {
+                        "仅识别茶饼侠客": {
+                            "enabled": true
+                        }
+                    }
                 }
             ]
         },
-        "切换账号名": {
+        "饮茶侠客优先顺序": {
             "type": "input",
-            "label": "账号名",
-            "description": "填写账号列表上已经显示的名字或尾号。这里没有密码栏。",
+            "label": "饮茶侠客优先顺序",
             "inputs": [
                 {
-                    "name": "账号名",
-                    "label": "画面上的账号名",
-                    "description": "与客户端列表上的文字一致。不要填写密码。",
+                    "name": "priority",
+                    "label": "侠客名字",
+                    "description": "多个名字用逗号或顿号分隔，例如 白鹊、贺闲。填写后只寻访名单内可饮茶的侠客，从左到右排序。留空时从列表右侧优先。",
+                    "default": "",
                     "pipeline_type": "string",
-                    "verify": "^.{1,32}$",
-                    "pattern_msg": "填写 1 到 32 个字，与画面上的账号名一致"
+                    "verify": "^.{0,256}$",
+                    "pattern_msg": "请输入不超过 256 个字的侠客优先顺序"
                 }
             ],
             "pipeline_override": {
-                "点选账号名": {
-                    "expected": [
-                        "{账号名}"
-                    ]
+                "喝掉剩余免费茶饼": {
+                    "custom_action_param": { "phase": "drink", "priority": "{priority}" }
                 }
             }
         },
@@ -536,7 +675,7 @@
         "吃鸡局数": {
             "type": "select",
             "label": "打到",
-            "description": "默认一直打，直到底部「本周还可获得飞沙令」右边的数字为 0。不看上面的卡片。每次匹配前把这个剩余数记到 debug/royale-weekly-left.txt，并按本地邮件配置把这一条发出去。大于 0 就再排。结束后游戏自己回主城。也可以改成只打固定局数。",
+            "description": "默认一直打，直到底部「本周还可获得飞沙令」右边的数字为 0。不看上面的卡片。每次匹配前把这个剩余数记到 debug/royale-weekly-left.txt，并按 BJX 通知设置发送额度提醒。大于 0 就再排。结束后游戏自己回主城。也可以改成只打固定局数。",
             "default_case": "打到上限",
             "cases": [
                 {
@@ -578,6 +717,135 @@
                     }
                 }
             ]
+        },
+        "启动无界设置": {
+            "type": "input",
+            "label": "无界安装目录",
+            "description": "填写无界安装文件夹，例如 E:\\JX3_WJ，BJX 会在子文件夹中查找无界客户端。也支持完整 EXE 路径。留空使用本机配置；找到多个客户端时会提示缩小目录。",
+            "inputs": [
+                {
+                    "name": "game_path",
+                    "label": "无界安装文件夹（例如 E:\\JX3_WJ）",
+                    "default": "",
+                    "pipeline_type": "string"
+                },
+                {
+                    "name": "timeout_seconds",
+                    "label": "启动等待秒数",
+                    "default": "180",
+                    "pipeline_type": "string",
+                    "verify": "^(?:[1-9][0-9]|[1-5][0-9]{2}|600)$",
+                    "pattern_msg": "填写10至600秒"
+                }
+            ]
+        },
+        "账号表行号": {
+            "type": "input",
+            "label": "账号表行号",
+            "description": "表头不计数；1表示accounts.csv中的第一条账号记录。账号密码只在本机CSV填写。区服可填服务器名，或“大区/服务器名”。",
+            "inputs": [
+                {
+                    "name": "account_row",
+                    "label": "数据行号",
+                    "default": "1",
+                    "pipeline_type": "string",
+                    "verify": "^(?:[1-9][0-9]{0,3}|10000)$",
+                    "pattern_msg": "填写1至10000"
+                }
+            ],
+            "pipeline_override": {
+                "登录账号": {
+                    "custom_action_param": {
+                        "row": "{account_row}"
+                    }
+                },
+                "切换账号": {
+                    "custom_action_param": {
+                        "row": "{account_row}"
+                    }
+                }
+            }
+        },
+        "登录等待时间": {
+            "type": "input",
+            "label": "登录等待时间",
+            "inputs": [
+                {
+                    "name": "login_timeout",
+                    "label": "页面等待总秒数",
+                    "default": "180",
+                    "pipeline_type": "string",
+                    "verify": "^(?:[3-9][0-9]|[1-5][0-9]{2}|600)$",
+                    "pattern_msg": "填写30至600秒"
+                },
+                {
+                    "name": "verification_timeout",
+                    "label": "人工验证／协议确认等待秒数",
+                    "default": "300",
+                    "pipeline_type": "string",
+                    "verify": "^(?:[3-9][0-9]|[1-9][0-9]{2}|1[0-7][0-9]{2}|1800)$",
+                    "pattern_msg": "填写30至1800秒"
+                }
+            ],
+            "pipeline_override": {
+                "登录账号": {
+                    "custom_action_param": {
+                        "timeout_seconds": "{login_timeout}",
+                        "verification_seconds": "{verification_timeout}"
+                    }
+                },
+                "切换账号": {
+                    "custom_action_param": {
+                        "timeout_seconds": "{login_timeout}",
+                        "verification_seconds": "{verification_timeout}"
+                    }
+                }
+            }
+        },
+        "关闭无界方式": {
+            "type": "select",
+            "label": "关闭方式",
+            "default_case": "正常关闭",
+            "cases": [
+                {
+                    "name": "正常关闭",
+                    "label": "正常关闭，等待15秒",
+                    "pipeline_override": {
+                        "关闭无界": {
+                            "custom_action_param": {
+                                "force": false,
+                                "timeout_seconds": 15
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "超时后强制结束",
+                    "label": "正常关闭15秒后，仍未退出则强制结束",
+                    "pipeline_override": {
+                        "关闭无界": {
+                            "custom_action_param": {
+                                "force": true,
+                                "timeout_seconds": 15
+                            }
+                        }
+                    }
+                }
+            ]
         }
-    }
+    },
+    "pretask": [
+        {
+            "name": "启动无界",
+            "label": "启动无界",
+            "exec": "./tools/bjx-royale-clock.exe",
+            "args": [
+                "--start-game"
+            ],
+            "description": "连接游戏前执行，可单独勾选。填写安装文件夹，例如 E:\\JX3_WJ，自动在子级查找无界；留空读取本机 config/game.local.json。已有唯一进程时复用，默认等待180秒。使用带标题栏的1920×1080普通窗口。启动预任务先于定时开始执行；点停止取消等待，保留已打开的游戏。",
+            "option": [
+                "启动无界设置"
+            ]
+        }
+    ]
 }

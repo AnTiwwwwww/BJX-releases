@@ -16,6 +16,8 @@ pwsh -NoLogo -NoProfile -File ./tools/export-source.ps1
 
 源码包排除账号表、通知配置、日志、游戏截图、外部运行库、OCR 模型、自有编译产物、原始工具回执和工作仓库 `.git` 历史。路线图只收录 README 指向的当前版本。游戏截图留在本机用于回归，素材范围见 [第三方声明](../THIRD_PARTY_NOTICES.md)。两个辅助 EXE 由包内源码构建，步骤见 [安装说明](installation.md)。
 
+12 月 4 日和 5 日的周刷耗时复盘含角色名和背包余额，源码导出会按文件名排除两份记录。源码包和 Windows 整包均检查这一项。
+
 ## 旧私有历史
 
 当前工作树的清理不会删除旧提交里的内容。旧私有提交曾包含游戏回归截图和带本机路径的工具回执；将原仓库直接改为 Public，仍会公开这些历史内容。
@@ -41,13 +43,15 @@ $package = ./tools/export-beta.ps1
 
 `test-release-package.ps1` 在隔离目录检查逐文件哈希、私有资料排除、MXU 启动与截止计时，再模拟 MXU 2.8.0 的顶层替换规则，确认虚构账号和配置逐字节保留、旧任务文件清除。`test-update-gate.ps1` 校验定制 MXU 源文件哈希并执行其中真实的自动安装条件，覆盖任务运行、等待启动、下载未完成等状态。它们不操作正在运行的 BJX，也不代替软件内下载、安装和重启验收。
 
+副本战斗和掉落的模拟用例在公开源码和私有开发仓库中都会执行。验证器同时从开发仓库的 `tests/fixtures/dungeon` 读取实机裁图，也可以用 `-DungeonFixtureDirectory` 指定样本目录。缺少整套样本时，回执将裁图回放标记为未运行。指定了样本目录但缺少文件时，验证失败。
+
 ## GitHub 联网更新
 
 使用纯 GitHub 渠道，不注册 MirrorChyan 项目。定制 MXU 读取公开 Releases 列表并按频道筛选版本；用户无需 Token 或 CDK。功能边界、首次迁移与失败处理见 [GitHub 更新说明](github-update.md)。
 
-CI 先按 `integrations/mxu/build.json` 固定的上游提交和补丁构建 MXU 2.8.0-bjx.1，执行前端测试、类型检查、Rust 哈希/安装门禁/文件保留测试。程序包只接受校验匹配的定制构建回执，不能静默退回上游原版 MXU。原版 ZIP 用于核对上游来源并保留许可。
+CI 按 `integrations/mxu/build.json` 固定的上游提交和补丁构建定制 MXU，执行前端测试、类型检查及 Rust 的哈希、更新安装条件和文件保留测试。程序包校验定制构建回执，原版 ZIP 用于核对上游来源和保留许可。
 
-Release 除 BJX 程序 ZIP 与源码 ZIP 外，还提供 `MXU-source-v2.8.0-bjx.1.zip` 及 SHA-256，包含完整对应源码、锁文件和测试。MXU 及补丁按 AGPL-3.0 分发。安装保护的自动测试与真实用户升级验收分别记录在 [升级验收](update-validation.md)。
+Release 附带 BJX 程序 ZIP、BJX 源码 ZIP 和 `MXU-source-v<运行器版本>.zip`，每个 ZIP 各有一个 SHA-256 校验文件。运行器版本取自构建清单的 `runtime_version`。MXU 源码包包含完整对应源码、锁文件和测试，MXU 及补丁按 AGPL-3.0 分发。安装保护的自动测试与真实用户升级验收见[升级验收](update-validation.md)。
 
 ## 路线图公开验证记录
 

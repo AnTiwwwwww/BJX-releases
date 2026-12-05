@@ -2,7 +2,7 @@
   "schema_version": 1,
   "upstream": "https://github.com/MaaXYZ/MXU.git",
   "revision": "5e923e83b30a102fb78da35c30ee2e1559aea682",
-  "runtime_version": "2.8.0-bjx.1",
-  "patch_sha256": "a366b62390823efa6cf9652256dac8c7cc275daeddc75dc808e8d56b751c92d2",
+  "runtime_version": "2.8.0-bjx.5",
+  "patch_sha256": "c031069033d5436dd2fa1cab51356c58fb8ee52f30db50ce805d225f056a95c5",
   "app_sha256": "c87e4ff7849546851a12b450d0efc3b5caa6e0ef16fa9d1d3fb90f421e4f9747"
 }

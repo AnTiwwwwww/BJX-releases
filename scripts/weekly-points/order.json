@@ -1,0 +1,98 @@
+[
+  {
+    "id": "huangxue",
+    "title": "荒血路 · 康疑",
+    "tail": { "points": 260, "seconds": 772, "cooldown": 0 },
+    "to": 1
+  },
+  {
+    "id": "lenglong",
+    "title": "冷龙峰 · 葛木寒",
+    "to": 1
+  },
+  {
+    "id": "langfeng",
+    "title": "阆风悬城 · 笑妆娘",
+    "to": 3
+  },
+  {
+    "id": "gongyue",
+    "title": "会战弓月城 · 前二",
+    "to": 2
+  },
+  {
+    "id": "aolong",
+    "title": "敖龙岛 · 前三",
+    "to": 3
+  },
+  {
+    "id": "leiyu",
+    "title": "雷域大泽 · 巨型尖吻凤",
+    "native": true,
+    "tail": { "points": 260, "seconds": 594, "cooldown": 0 }
+  },
+  {
+    "id": "damo",
+    "title": "达摩洞 · 余晖",
+    "tail": { "points": 260, "seconds": 812, "cooldown": 361 },
+    "to": 1
+  },
+  {
+    "id": "luoyang",
+    "title": "洛阳之战 · 前二",
+    "to": 2
+  },
+  {
+    "id": "jiulao-zhong-cen",
+    "title": "九老洞 · 前三",
+    "to": 3
+  },
+  {
+    "id": "taijigong",
+    "title": "太极宫 · 前三",
+    "to": 3
+  },
+  {
+    "id": "yizhiku",
+    "title": "一之窟 · 前三",
+    "to": 6
+  },
+  {
+    "id": "juming",
+    "title": "巨冥湾 · 钱宗龙",
+    "to": 1,
+    "promptAt": "BeforeQian",
+    "target": "钱宗龙",
+    "range": "[0-4]",
+    "prompt": "在汐月滩召满九位侠客，下马，跟随钱宗龙到脚下。"
+  },
+  {
+    "id": "langfeng-tangzui",
+    "title": "阆风悬城 · 唐醉",
+    "to": 4,
+    "base": "langfeng",
+    "promptAt": "CheckStage",
+    "target": "唐醉",
+    "range": "[0-4]",
+    "prompt": "召齐侠客，越过九风台石板，等唐无影开门。下马，跟随唐醉到脚下。"
+  },
+  {
+    "id": "yizhiku-wujingyuan",
+    "title": "一之窟 · 伍靖远",
+    "to": 7,
+    "base": "yizhiku",
+    "promptAt": "CheckStage",
+    "target": "伍靖远",
+    "range": "[0-4]",
+    "prompt": "召齐侠客，骑乘寻路靠近伍靖远，下马，跟随至脚下。"
+  },
+  {
+    "id": "baidi",
+    "title": "白帝江关 · 罗芬",
+    "to": 1,
+    "promptAt": "InFight",
+    "target": "罗芬",
+    "range": "[0-9]+",
+    "prompt": "在马岭召满九位侠客，找水婳选「好。」。车队到场后跟随罗芬，开启武学助手和侠客开战，显示任务追踪。"
+  }
+]

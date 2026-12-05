@@ -12,15 +12,9 @@
     },
     "探测前确认": {
         "recognition": "DirectHit",
-        "action": "Command",
-        "exec": "{RESOURCE_DIR}/../tools/bjx-run.exe",
-        "args": [
-            "-NoProfile",
-            "-File",
-            "{RESOURCE_DIR}/../tools/remind-resolution.ps1",
-            "{ENTRY}"
-        ],
-        "timeout": 20000,
+        "action": "Custom",
+        "custom_action": "BJX_REQUIRE_GAME_WINDOW",
+        "focus": { "Node.Action.Starting": "BJX 正在检查当前连接的无界窗口；等待前台最多30秒，可随时停止" },
         "next": [
             "探测游戏窗口"
         ]

@@ -1,0 +1,8 @@
+{
+  "artifact_sha256": "2e24cbefce4092ce5dccd46b07a70d7afd8fce68e4c54daef68881ece2a59b22",
+  "status": "pass",
+  "reviewed": [
+    "visual-check/bjx-session-route.visual-check.2048x1320.light.png",
+    "manual-preview/sign-in.png"
+  ]
+}

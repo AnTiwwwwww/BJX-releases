@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "id": "langfeng-tangzui",
+  "name": "阆风悬城 · 唐醉近身续打",
+  "version": "1.0",
+  "author": "BJX",
+  "description": "十人普通单人阆风悬城3/7。先越过九风台石板、进入一层并等唐无影开门。寻路、跟随至唐醉身边，下马，备好九位侠客，从任务追踪页启动。核实十人后站桩打到4/7，退本查币。需左上头像及无界输出心法。",
+  "entry": "CheckStage",
+  "pipeline": {
+    "CheckStage": {
+      "recognition": "OCR", "expected": "通关进度\\s*3\\s*/\\s*7", "roi": [75, 156, 260, 63],
+      "action": "DoNothing", "next": ["Tangzui"]
+    },
+    "Tangzui": {
+      "recognition": "DirectHit", "action": "DungeonBoss",
+      "encounter": { "boss": "唐醉", "areas": ["阆风悬城一层"], "cleared": 3, "total": 7, "approach": "in_place", "mode": "stationary" },
+      "next": ["Exit"]
+    },
+    "Exit": {
+      "recognition": "DirectHit", "action": "DungeonExitQuota",
+      "encounter": { "dungeon": "阆风悬城", "areas": ["阆风悬城一层"], "total": 7 }
+    }
+  }
+}

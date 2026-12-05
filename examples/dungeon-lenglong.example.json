@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "id": "lenglong-gemuhan",
+  "name": "冷龙峰老一 · 葛木寒",
+  "version": "1.0",
+  "author": "BJX",
+  "description": "户外查周额，单人进入十人普通冷龙峰。从 0/5 配齐队伍、原生寻路到葛木寒，满员近身开战，站桩到 1/5 退本查侠行点。可从以上进度接续。先切无界输出心法，人物头像在左上，任务追踪页可见。",
+  "entry": "Enter",
+  "pipeline": {
+    "Enter": {
+      "recognition": "DirectHit", "action": "DungeonEnter",
+      "encounter": { "dungeon": "冷龙峰", "areas": ["哈伊瓦之森"], "total": 5 },
+      "next": ["BeforeGe", "AfterGe"]
+    },
+    "BeforeGe": {
+      "recognition": "OCR", "expected": "通关进度\\s*0\\s*/\\s*5", "roi": [75, 156, 260, 63],
+      "action": "DoNothing", "next": ["GeMuhan"]
+    },
+    "GeMuhan": {
+      "recognition": "DirectHit", "action": "DungeonBoss",
+      "encounter": { "boss": "葛木寒", "areas": ["哈伊瓦之森"], "cleared": 0, "total": 5, "mode": "stationary", "prepare_party": true, "travel_seconds": 120 },
+      "next": ["AfterGe"]
+    },
+    "AfterGe": {
+      "recognition": "OCR", "expected": "通关进度\\s*1\\s*/\\s*5", "roi": [75, 156, 260, 63],
+      "action": "DoNothing", "next": ["Exit"]
+    },
+    "Exit": {
+      "recognition": "DirectHit", "action": "DungeonExitQuota",
+      "encounter": { "dungeon": "冷龙峰", "areas": ["哈伊瓦之森"], "total": 5 }
+    }
+  }
+}

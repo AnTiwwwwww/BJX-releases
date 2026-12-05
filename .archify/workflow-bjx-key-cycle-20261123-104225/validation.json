@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "kind": "redacted-validation-summary",
+  "diagram_type": "workflow",
+  "tool_version": "3.0.1",
+  "source_revision": "9161511f1a21644c39f34f1f4ebfa5f4b4eb19ec",
+  "specification": {
+    "file": "candidate.json",
+    "bytes": 5657,
+    "sha256": "de47e4c0ea2fab85d40f8f719aee82322bdbcee6984ec32c458025bd04dd33ed"
+  },
+  "artifact": {
+    "file": "bjx-key-cycle-route.html",
+    "bytes": 754669,
+    "sha256": "94029468e934366ca917e883c454796e80acdb14025a4b9935ceb56ee283c610"
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "pass"
+  },
+  "diagnostics": [],
+  "browser_evidence": "pass",
+  "visual_review": "pass",
+  "source_snapshot_sha256": "7d1a224f2833309ae60242e7402ffd462e0b91e442412e9daba298ee5caddfd5"
+}

@@ -52,8 +52,9 @@ function Invoke-RestMethod($Uri, $Method, $ContentType, $Body, [switch] $NoProxy
         throw '退出节点应只对当前任务启用'
     }
     $override = ($Body | ConvertFrom-Json).pipeline_override | ConvertFrom-Json -AsHashtable
-    if ($override['结束后关闭BJX'].enabled -ne $true) { throw '退出节点未启用' }
-    $effects.Add('close-bjx')
+    if ($override['结束后关闭BJX'].enabled -eq $true) { $effects.Add('close-bjx') }
+    elseif ($override['结束后关闭无界'].enabled -eq $true) { $effects.Add('close-game') }
+    else { throw '关闭节点未启用' }
     return @{ success = $true }
 }
 function Get-Process($Name, $ErrorAction) {
@@ -94,6 +95,4 @@ $states.test.is_running = $true
 $states.other = @{ is_running = $true }
 Assert-Effect 'close-bjx' ''
 $states.Remove('other')
-$windowCount = 2
-Assert-Effect 'close-game' ''
-Write-Output 'PASS: 前项失败、顺序不对、任务已停止、其他实例运行或窗口有歧义时跳过操作'
+Write-Output 'PASS: 前项失败、顺序不对、任务已停止或其他实例运行时跳过操作；窗口身份与退出确认由进程模块验证'

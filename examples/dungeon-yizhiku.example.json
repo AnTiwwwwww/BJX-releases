@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "id": "yizhiku-solo",
+  "name": "一之窟 · 骆耀阳、韦柔丝与宋泉",
+  "version": "1.2",
+  "author": "BJX",
+  "description": "从户外查周额并单人进入十人普通一之窟，也可本内按进度接续。骆耀阳站桩，韦柔丝与宋泉使用挂锁和行走。6/9留本，上马寻路靠近伍靖远、下马后可启动老四续打包。只打前三可单独运行分段退本查币。需无界输出心法、左上头像及快捷栏行走。转场骑乘点头像下寻路，到首领前确认下马。",
+  "entry": "Enter",
+  "pipeline": {
+    "Enter": {
+      "recognition": "DirectHit", "action": "DungeonEnter",
+      "encounter": {
+        "dungeon": "一之窟", "total": 9,
+        "areas": ["梭梭林营地", "一之窟", "宝光岩", "行苦窟", "无常窟", "涅槃窟", "湿樂窟", "真如洞"]
+      },
+      "next": ["Resume"]
+    },
+    "Resume": {
+      "recognition": "DirectHit", "action": "DoNothing", "timeout": 10000,
+      "next": ["StartFirst", "FirstStory", "BeforeGate", "AtGate", "BeforeVault", "AtVault", "AfterSongquan"]
+    },
+    "StartFirst": {
+      "recognition": "OCR", "expected": "通关进度\\s*0\\s*/\\s*9", "roi": [75, 156, 260, 63],
+      "action": "DoNothing", "next": ["FirstPath"]
+    },
+    "FirstPath": {
+      "recognition": "DirectHit", "action": "DungeonPath",
+      "encounter": {"ride_path": true, "near_next": "Luoyaoyang", "travel_seconds": 240,  "areas": ["梭梭林营地", "一之窟", "宝光岩", "行苦窟"], "cleared": 0, "total": 9, "prepare_party": true },
+      "next": ["WaitAtLift"]
+    },
+    "WaitAtLift": {
+      "recognition": "DirectHit", "action": "DoNothing",
+      "next": ["OpenMap"]
+    },
+    "OpenMap": {
+      "recognition": "OCR", "expected": "通关进度\\s*0\\s*/\\s*9", "roi": [75, 156, 260, 63],
+      "action": "Click", "target": [1768, 90, 24, 24], "next": ["FirstMapMarker"]
+    },
+    "FirstMapMarker": {
+      "recognition": "OCR", "expected": "常用神行地图", "roi": [1540, 83, 375, 108],
+      "action": "Click", "target": [1117, 593, 16, 16], "next": ["CheckLuoyaoyang", "CheckLuoyaoyangRight"]
+    },
+    "CheckLuoyaoyang": {
+      "recognition": "OCR", "expected": "^1\\s*[-－]\\s*骆耀阳$", "roi": [615, 510, 450, 103],
+      "action": "DoNothing", "next": ["RouteToLuoyaoyang", "ContinueLuoyaoyangRoute"]
+    },
+    "ContinueLuoyaoyangRoute": {
+      "recognition": "OCR", "expected": "^取消寻路$", "roi": [831, 600, 216, 95],
+      "action": "Click", "target": [1843, 38, 7, 7], "next": ["Luoyaoyang"]
+    },
+    "RouteToLuoyaoyang": {
+      "recognition": "OCR", "expected": "^自动寻路$", "roi": [831, 600, 216, 95],
+      "action": "Click", "next": ["Luoyaoyang"]
+    },
+    "CheckLuoyaoyangRight": {
+      "recognition": "OCR", "expected": "^1\\s*[-－]\\s*骆耀阳$", "roi": [1185, 510, 450, 103],
+      "action": "DoNothing", "next": ["RouteToLuoyaoyangRight", "ContinueLuoyaoyangRouteRight"]
+    },
+    "ContinueLuoyaoyangRouteRight": {
+      "recognition": "OCR", "expected": "^取消寻路$", "roi": [1401, 600, 216, 95],
+      "action": "Click", "target": [1843, 38, 7, 7], "next": ["Luoyaoyang"]
+    },
+    "RouteToLuoyaoyangRight": {
+      "recognition": "OCR", "expected": "^自动寻路$", "roi": [1401, 600, 216, 95],
+      "action": "Click", "next": ["Luoyaoyang"]
+    },
+    "Luoyaoyang": {
+      "recognition": "DirectHit", "action": "DungeonBoss",
+      "encounter": { "boss": "骆耀阳", "areas": ["行苦窟"], "cleared": 0, "total": 9,
+        "approach": "in_place", "mode": "stationary", "travel_seconds": 180 },
+      "next": ["FirstStory", "BeforeGate"]
+    },
+    "FirstStory": {
+      "recognition": "OCR", "expected": "通关进度\\s*1\\s*/\\s*9", "roi": [75, 156, 260, 63],
+      "action": "DoNothing", "timeout": 180000, "next": ["BeforeGate"]
+    },
+    "BeforeGate": {
+      "recognition": "OCR", "expected": "通关进度\\s*2\\s*/\\s*9", "roi": [75, 156, 260, 63],
+      "action": "DoNothing", "next": ["GoToGate"]
+    },
+    "GoToGate": {
+      "recognition": "DirectHit", "action": "DungeonPath",
+      "encounter": {"ride_path": true,  "areas": ["行苦窟", "无常窟"], "cleared": 2, "total": 9, "prepare_party": true },
+      "next": ["WaitForGate"]
+    },
+    "WaitForGate": {
+      "recognition": "DirectHit", "action": "DoNothing", "timeout": 180000,
+      "next": ["AtGate"]
+    },
+    "AtGate": {
+      "recognition": "OCR", "expected": "通关进度\\s*3\\s*/\\s*9", "roi": [75, 156, 260, 63],
+      "action": "DoNothing", "next": ["Weirousi"]
+    },
+    "Weirousi": {
+      "recognition": "DirectHit", "action": "DungeonBoss",
+      "encounter": {"ride_path": true,
+        "boss": "韦柔丝", "areas": ["一之窟", "行苦窟", "无常窟"], "cleared": 3, "total": 9,
+        "mode": "orbit", "orbit_start": "on_engage", "stop_key": "W", "prepare_party": true, "travel_seconds": 180
+      },
+      "next": ["BeforeVault"]
+    },
+    "BeforeVault": {
+      "recognition": "OCR", "expected": "通关进度\\s*4\\s*/\\s*9", "roi": [75, 156, 260, 63],
+      "action": "DoNothing", "next": ["GoToVault"]
+    },
+    "GoToVault": {
+      "recognition": "DirectHit", "action": "DungeonPath",
+      "encounter": {"ride_path": true,  "areas": ["无常窟", "涅槃窟", "湿樂窟"], "cleared": 4, "total": 9, "prepare_party": true },
+      "next": ["WaitForVault"]
+    },
+    "WaitForVault": {
+      "recognition": "DirectHit", "action": "DoNothing", "timeout": 180000,
+      "next": ["AtVault"]
+    },
+    "AtVault": {
+      "recognition": "OCR", "expected": "通关进度\\s*5\\s*/\\s*9", "roi": [75, 156, 260, 63],
+      "action": "DoNothing", "next": ["Songquan"]
+    },
+    "Songquan": {
+      "recognition": "DirectHit", "action": "DungeonBoss",
+      "encounter": {"ride_path": true,
+        "boss": "宋泉", "areas": ["涅槃窟", "湿樂窟", "真如洞"], "cleared": 5, "total": 9,
+        "mode": "orbit", "orbit_start": "on_engage", "stop_key": "W", "prepare_party": true, "travel_seconds": 180
+      },
+      "next": ["AfterSongquan"]
+    },
+    "AfterSongquan": {
+      "recognition": "OCR", "expected": "通关进度\\s*6\\s*/\\s*9", "roi": [75, 156, 260, 63],
+      "action": "DoNothing",
+      "focus": { "Node.Action.Succeeded": "一之窟 6/9，已留在本内。上马寻路到涅槃窟伍靖远身边，下马并确认九位侠客齐全，再启动「伍靖远近身续打」。本周只打前三可启动「分段退本查币」。" }
+    }
+  }
+}

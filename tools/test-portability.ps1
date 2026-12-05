@@ -11,7 +11,7 @@ function Assert-True([bool] $Value, [string] $Message) {
     if (-not $Value) { throw "FAIL: $Message" }
 }
 try {
-    foreach ($name in @('bjx-log.ps1', 'record-royale-left.ps1', 'send-royale-mail.ps1', 'notify-wecom.ps1', 'export-log.ps1')) {
+    foreach ($name in @('bjx-log.ps1', 'bjx-notifications.ps1', 'record-royale-left.ps1', 'send-royale-mail.ps1', 'notify-wecom.ps1', 'export-log.ps1')) {
         Copy-Item -LiteralPath (Join-Path $PSScriptRoot $name) -Destination (Join-Path $testTools $name)
     }
     Set-Content -LiteralPath (Join-Path $sandbox 'config/royale-mail.local.json') -Value '{}' -Encoding utf8

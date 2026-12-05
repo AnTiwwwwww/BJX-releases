@@ -1,0 +1,466 @@
+{
+  "date": "2026-12-03",
+  "tz": "Asia/Shanghai",
+  "period": "2026-11-30",
+  "runs": [
+    {
+      "role": "橘子獭獭",
+      "task": 200010163,
+      "agent_sha256": "c3c7821476c1149ef3717e18dc0b33ff5176d7381c210ecaf729773cf9dc016a",
+      "status": "failed",
+      "start": "2026-12-03T14:18:02.780+08:00",
+      "end": "2026-12-03T14:20:41.389+08:00",
+      "duration_ms": 158609,
+      "progress": [
+        {
+          "time": "2026-12-03T14:18:08.883+08:00",
+          "cleared": 6,
+          "total": 9
+        }
+      ],
+      "weekly_receipt": false,
+      "chests": []
+    },
+    {
+      "role": "橘子獭獭",
+      "task": 200011392,
+      "agent_sha256": "ea6e8f85c7245aa014d88c68e723da022f200cb0ba869654bc284126d0d473b9",
+      "status": "succeeded",
+      "start": "2026-12-03T14:24:37.875+08:00",
+      "end": "2026-12-03T14:53:40.512+08:00",
+      "duration_ms": 1742637,
+      "progress": [
+        {
+          "time": "2026-12-03T14:24:48.578+08:00",
+          "cleared": 6,
+          "total": 9
+        },
+        {
+          "time": "2026-12-03T14:32:13.933+08:00",
+          "cleared": 7,
+          "total": 9
+        },
+        {
+          "time": "2026-12-03T14:41:22.081+08:00",
+          "cleared": 8,
+          "total": 9
+        },
+        {
+          "time": "2026-12-03T14:51:18.037+08:00",
+          "cleared": 9,
+          "total": 9
+        }
+      ],
+      "weekly_receipt": true,
+      "chests": [
+        {
+          "boss": "宋泉",
+          "status": "verified",
+          "confirmed_item_rows": 2,
+          "item_rows": 2,
+          "cleared": true,
+          "from_previous": true,
+          "recovered_from_chest": false
+        },
+        {
+          "boss": "伍靖远",
+          "status": "verified",
+          "confirmed_item_rows": 2,
+          "item_rows": 2,
+          "cleared": true,
+          "from_previous": false,
+          "recovered_from_chest": false
+        },
+        {
+          "boss": "苏什",
+          "status": "verified",
+          "confirmed_item_rows": 3,
+          "item_rows": 3,
+          "cleared": true,
+          "from_previous": false,
+          "recovered_from_chest": false
+        },
+        {
+          "boss": "芭德",
+          "status": "verified",
+          "confirmed_item_rows": 2,
+          "item_rows": 2,
+          "cleared": true,
+          "from_previous": false,
+          "recovered_from_chest": false
+        },
+        {
+          "boss": "通关宝箱",
+          "status": "verified",
+          "confirmed_item_rows": 2,
+          "item_rows": 2,
+          "cleared": true,
+          "from_previous": false,
+          "recovered_from_chest": true
+        }
+      ]
+    },
+    {
+      "role": "五包橘子",
+      "task": 200024097,
+      "agent_sha256": "ea6e8f85c7245aa014d88c68e723da022f200cb0ba869654bc284126d0d473b9",
+      "status": "failed",
+      "start": "2026-12-03T14:53:44.532+08:00",
+      "end": "2026-12-03T14:55:47.800+08:00",
+      "duration_ms": 123268,
+      "progress": [
+        {
+          "time": "2026-12-03T14:55:13.625+08:00",
+          "cleared": 5,
+          "total": 9
+        }
+      ],
+      "weekly_receipt": false,
+      "chests": []
+    },
+    {
+      "role": "五包橘子",
+      "task": 200024439,
+      "agent_sha256": "d77c9196a65dfc5e3a968170de65ba1f792a7ef9bba32e72d5f0597961ac631e",
+      "status": "failed",
+      "start": "2026-12-03T15:02:17.095+08:00",
+      "end": "2026-12-03T15:12:30.443+08:00",
+      "duration_ms": 613348,
+      "progress": [
+        {
+          "time": "2026-12-03T15:02:22.451+08:00",
+          "cleared": 5,
+          "total": 9
+        }
+      ],
+      "weekly_receipt": false,
+      "chests": []
+    },
+    {
+      "role": "五包橘子",
+      "task": 200028729,
+      "agent_sha256": "3e00ef0be82d76060ba60a4c41b825ded20d0ed5344a257354a6414d89edf2ff",
+      "status": "failed",
+      "start": "2026-12-03T15:18:09.640+08:00",
+      "end": "2026-12-03T15:20:26.038+08:00",
+      "duration_ms": 136398,
+      "progress": [
+        {
+          "time": "2026-12-03T15:18:15.266+08:00",
+          "cleared": 5,
+          "total": 9
+        },
+        {
+          "time": "2026-12-03T15:18:57.852+08:00",
+          "cleared": 6,
+          "total": 9
+        }
+      ],
+      "weekly_receipt": false,
+      "chests": [
+        {
+          "boss": "宋泉",
+          "status": "verified",
+          "confirmed_item_rows": 2,
+          "item_rows": 2,
+          "cleared": true,
+          "from_previous": false,
+          "recovered_from_chest": false
+        }
+      ]
+    },
+    {
+      "role": "五包橘子",
+      "task": 200029770,
+      "agent_sha256": "b7c27715b81778afb7490a3698e4ca227d15f7cc8793ca5c91d473fe37093823",
+      "status": "succeeded",
+      "start": "2026-12-03T15:27:42.167+08:00",
+      "end": "2026-12-03T16:17:51.515+08:00",
+      "duration_ms": 3009348,
+      "progress": [
+        {
+          "time": "2026-12-03T15:27:48.124+08:00",
+          "cleared": 6,
+          "total": 9
+        },
+        {
+          "time": "2026-12-03T15:42:41.443+08:00",
+          "cleared": 7,
+          "total": 9
+        },
+        {
+          "time": "2026-12-03T15:58:45.948+08:00",
+          "cleared": 8,
+          "total": 9
+        },
+        {
+          "time": "2026-12-03T16:15:18.722+08:00",
+          "cleared": 9,
+          "total": 9
+        }
+      ],
+      "weekly_receipt": true,
+      "chests": [
+        {
+          "boss": "宋泉",
+          "status": "verified",
+          "confirmed_item_rows": 2,
+          "item_rows": 2,
+          "cleared": true,
+          "from_previous": true,
+          "recovered_from_chest": false
+        },
+        {
+          "boss": "伍靖远",
+          "status": "verified",
+          "confirmed_item_rows": 2,
+          "item_rows": 2,
+          "cleared": true,
+          "from_previous": false,
+          "recovered_from_chest": false
+        },
+        {
+          "boss": "苏什",
+          "status": "verified",
+          "confirmed_item_rows": 3,
+          "item_rows": 3,
+          "cleared": true,
+          "from_previous": false,
+          "recovered_from_chest": false
+        },
+        {
+          "boss": "芭德",
+          "status": "verified",
+          "confirmed_item_rows": 2,
+          "item_rows": 2,
+          "cleared": true,
+          "from_previous": false,
+          "recovered_from_chest": false
+        },
+        {
+          "boss": "通关宝箱",
+          "status": "verified",
+          "confirmed_item_rows": 2,
+          "item_rows": 2,
+          "cleared": true,
+          "from_previous": false,
+          "recovered_from_chest": true
+        }
+      ]
+    }
+  ],
+  "identity_and_receipt_events": [
+    {
+      "time": "2026-12-03T14:18:04.784+08:00",
+      "event": "身份核验开始",
+      "role": "橘子獭獭"
+    },
+    {
+      "time": "2026-12-03T14:18:05.293+08:00",
+      "event": "身份已核实",
+      "role": "橘子獭獭"
+    },
+    {
+      "time": "2026-12-03T14:24:39.511+08:00",
+      "event": "身份核验开始",
+      "role": "橘子獭獭"
+    },
+    {
+      "time": "2026-12-03T14:24:40.057+08:00",
+      "event": "身份已核实",
+      "role": "橘子獭獭"
+    },
+    {
+      "time": "2026-12-03T14:53:40.302+08:00",
+      "event": "写完成回执",
+      "role": "橘子獭獭"
+    },
+    {
+      "time": "2026-12-03T14:53:46.277+08:00",
+      "event": "身份核验开始",
+      "role": "五包橘子"
+    },
+    {
+      "time": "2026-12-03T14:54:22.887+08:00",
+      "event": "切换账号",
+      "role": "五包橘子"
+    },
+    {
+      "time": "2026-12-03T14:55:10.501+08:00",
+      "event": "身份已核实",
+      "role": "五包橘子"
+    },
+    {
+      "time": "2026-12-03T15:02:18.753+08:00",
+      "event": "身份核验开始",
+      "role": "五包橘子"
+    },
+    {
+      "time": "2026-12-03T15:02:19.195+08:00",
+      "event": "身份已核实",
+      "role": "五包橘子"
+    },
+    {
+      "time": "2026-12-03T15:18:11.388+08:00",
+      "event": "身份核验开始",
+      "role": "五包橘子"
+    },
+    {
+      "time": "2026-12-03T15:18:11.989+08:00",
+      "event": "身份已核实",
+      "role": "五包橘子"
+    },
+    {
+      "time": "2026-12-03T15:27:43.825+08:00",
+      "event": "身份核验开始",
+      "role": "五包橘子"
+    },
+    {
+      "time": "2026-12-03T15:27:44.259+08:00",
+      "event": "身份已核实",
+      "role": "五包橘子"
+    },
+    {
+      "time": "2026-12-03T16:17:51.293+08:00",
+      "event": "写完成回执",
+      "role": "五包橘子"
+    }
+  ],
+  "control_observations": [
+    {
+      "role": "橘子獭獭",
+      "time": "14:19:06",
+      "observation": "BJX 6/9 已核实战斗技能栏和任务寻路按钮，坐骑状态未确认，使用游戏寻路至伍靖远"
+    },
+    {
+      "role": "橘子獭獭",
+      "time": "14:19:21",
+      "observation": "BJX 已核实伍靖远八尺内和可用战斗技能栏，继续核对十人和近身状态"
+    },
+    {
+      "role": "五包橘子",
+      "time": "15:03:36",
+      "observation": "BJX 已确认自动前进开启及近身首领金色闭锁，准备指挥侠客开战"
+    },
+    {
+      "role": "五包橘子",
+      "time": "15:03:36",
+      "observation": "BJX 十人单刷已确认开战入口与满员队伍，令助战开战"
+    },
+    {
+      "role": "五包橘子",
+      "time": "12:32:26",
+      "observation": "BJX 十人单刷失败：副本脚本超时，无法确认近距目标与武学助手"
+    },
+    {
+      "role": "橘子獭獭",
+      "time": "12:46:46",
+      "observation": "BJX 十人单刷失败：副本脚本超时，无法确认骑乘前的副本进度、坐骑状态和寻路按钮"
+    }
+  ],
+  "deployments": [
+    {
+      "applied": "2026-12-03T14:17:52.473034",
+      "sha256": "c3c7821476c1149ef3717e18dc0b33ff5176d7381c210ecaf729773cf9dc016a"
+    },
+    {
+      "applied": "2026-12-03T14:24:29.966123",
+      "sha256": "ea6e8f85c7245aa014d88c68e723da022f200cb0ba869654bc284126d0d473b9"
+    },
+    {
+      "applied": "2026-12-03T15:02:07.699012",
+      "sha256": "d77c9196a65dfc5e3a968170de65ba1f792a7ef9bba32e72d5f0597961ac631e"
+    },
+    {
+      "applied": "2026-12-03T15:17:57.241833",
+      "sha256": "3e00ef0be82d76060ba60a4c41b825ded20d0ed5344a257354a6414d89edf2ff"
+    },
+    {
+      "applied": "2026-12-03T15:27:32.182142",
+      "sha256": "b7c27715b81778afb7490a3698e4ca227d15f7cc8793ca5c91d473fe37093823"
+    },
+    {
+      "applied": "2026-12-03T16:18:12.045953",
+      "sha256": "d4e8c56933fab5eb2ef548c205cc8d73a7d53974987e3ff92cf6175e68bf76a8"
+    }
+  ],
+  "minimap_ocr": {
+    "source": "five-wu-current.png",
+    "sha256": "0db53d428879fe5aae200eadd76b2f7729cabc24707593a82a7bfad64ae1a9e4",
+    "crop": [
+      1700,
+      153,
+      164,
+      32
+    ],
+    "ocr_threshold": 0.65,
+    "readings": [
+      {
+        "scale": 2,
+        "radius": 12,
+        "words": [
+          {
+            "text": "涅楽窟",
+            "score": 0.775202,
+            "crop_box": [
+              119,
+              32,
+              107,
+              38
+            ],
+            "screen_box": [
+              1753,
+              163,
+              54,
+              19
+            ]
+          }
+        ]
+      },
+      {
+        "scale": 3,
+        "radius": 11,
+        "words": [
+          {
+            "text": "涅楽窟",
+            "score": 0.813223,
+            "crop_box": [
+              174,
+              41,
+              156,
+              59
+            ],
+            "screen_box": [
+              1754,
+              162,
+              52,
+              20
+            ]
+          }
+        ]
+      },
+      {
+        "scale": 4,
+        "radius": 6,
+        "words": [
+          {
+            "text": "湿樂窟",
+            "score": 0.703937,
+            "crop_box": [
+              233,
+              53,
+              201,
+              76
+            ],
+            "screen_box": [
+              1755,
+              163,
+              51,
+              19
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

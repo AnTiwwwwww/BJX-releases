@@ -1,0 +1,11 @@
+{
+    "十人单刷": {
+        "recognition": "DirectHit",
+        "action": "Custom",
+        "custom_action": "BJX_TEN_SOLO",
+        "custom_action_param": { "retry_limit": 2 },
+        "focus": {
+            "Node.Action.Starting": "BJX 十人单刷开始检查无界窗口及本周侠行点剩余量"
+        }
+    }
+}

@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "id": "huangxue-kangyi",
+  "name": "冰火岛·荒血路老一 · 康疑",
+  "version": "1.0",
+  "author": "BJX",
+  "description": "在副本外开始，打开背包核对本周侠行点额度，单人进入十人普通冰火岛·荒血路。从 0/5 召集九名侠客，原生寻路至康疑，核对实名、人数和距离后开战并站桩。任务进度达到 1/5 后退本并查侠行点。使用左上头像布局、无界输出心法，武学助手已开启。",
+  "entry": "Enter",
+  "pipeline": {
+    "Enter": {
+      "recognition": "DirectHit", "action": "DungeonEnter",
+      "encounter": { "dungeon": "冰火岛·荒血路", "areas": ["荒血路"], "total": 5 },
+      "next": ["BeforeKang", "AfterKang"]
+    },
+    "BeforeKang": {
+      "recognition": "OCR", "expected": "通关进度\\s*0\\s*/\\s*5", "roi": [75, 156, 260, 63],
+      "action": "DoNothing", "next": ["KangYi"]
+    },
+    "KangYi": {
+      "recognition": "DirectHit", "action": "DungeonBoss",
+      "encounter": { "boss": "康疑", "areas": ["荒血路"], "cleared": 0, "total": 5, "mode": "stationary", "prepare_party": true, "travel_seconds": 300 },
+      "next": ["AfterKang"]
+    },
+    "AfterKang": {
+      "recognition": "OCR", "expected": "通关进度\\s*1\\s*/\\s*5", "roi": [75, 156, 260, 63],
+      "action": "DoNothing", "next": ["Exit"]
+    },
+    "Exit": {
+      "recognition": "DirectHit", "action": "DungeonExitQuota",
+      "encounter": { "dungeon": "冰火岛·荒血路", "areas": ["荒血路"], "total": 5 }
+    }
+  }
+}

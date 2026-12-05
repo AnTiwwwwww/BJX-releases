@@ -1,0 +1,5095 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "BJX 窗口检查与任务路线图",
+    "locale": "zh-CN",
+    "quality_profile": "showcase",
+    "output": ".archify/workflow-bjx-signin-recovery-20261127/bjx-session-route.html",
+    "repository": {
+      "url": "https://github.com/AnTiwwwwww/BJX.git",
+      "revision": "5f37ac3ad1b8b608d21252183259bd22cd1c8812",
+      "link_mode": "local-only"
+    },
+    "legend": {
+      "mode": "auto",
+      "entries": {
+        "frontend": {
+          "label": "游戏画面与点击"
+        },
+        "backend": {
+          "label": "键盘操作与流程"
+        },
+        "messagebus": {
+          "label": "等待"
+        },
+        "security": {
+          "label": "判定与结束条件"
+        },
+        "external": {
+          "label": "手动准备／外部服务"
+        },
+        "database": {
+          "label": "本地账号表"
+        }
+      }
+    }
+  },
+  "lanes": [
+    {
+      "id": "preflight",
+      "label": "启动前检查"
+    },
+    {
+      "id": "preflight-result",
+      "label": "放行或中止"
+    },
+    {
+      "id": "launch",
+      "label": "连接前启动"
+    },
+    {
+      "id": "connection",
+      "label": "连接与定时"
+    },
+    {
+      "id": "account-gate",
+      "label": "账号任务门禁"
+    },
+    {
+      "id": "account-entry",
+      "label": "登录：窗口与验证"
+    },
+    {
+      "id": "account-recovery",
+      "label": "按需恢复与退出"
+    },
+    {
+      "id": "account-exit",
+      "label": "切回密码登录"
+    },
+    {
+      "id": "login-popup",
+      "label": "登录：截取弹窗"
+    },
+    {
+      "id": "password-page",
+      "label": "密码与安全验证"
+    },
+    {
+      "id": "account-target",
+      "label": "区服核对"
+    },
+    {
+      "id": "character-entry",
+      "label": "角色与入场提示"
+    },
+    {
+      "id": "account-complete",
+      "label": "核对登录结果"
+    },
+    {
+      "id": "royale-gate",
+      "label": "吃鸡任务门禁"
+    },
+    {
+      "id": "window-guard",
+      "label": "可取消窗口检查"
+    },
+    {
+      "id": "window-guard-result",
+      "label": "停止与失败"
+    },
+    {
+      "id": "opening",
+      "label": "打开吃鸡界面"
+    },
+    {
+      "id": "matching",
+      "label": "提交匹配与确认进局"
+    },
+    {
+      "id": "battle",
+      "label": "局内与结算"
+    },
+    {
+      "id": "returning",
+      "label": "回城与下一局"
+    },
+    {
+      "id": "ending",
+      "label": "任务结束"
+    },
+    {
+      "id": "close-game",
+      "label": "正常关闭无界"
+    },
+    {
+      "id": "close-options",
+      "label": "关闭超时与强制"
+    },
+    {
+      "id": "signin-entry",
+      "label": "签到入口"
+    },
+    {
+      "id": "signin-menu",
+      "label": "分类与菜单"
+    },
+    {
+      "id": "signin-daily",
+      "label": "每日与活动"
+    },
+    {
+      "id": "signin-information",
+      "label": "异名资讯"
+    },
+    {
+      "id": "signin-reward",
+      "label": "免费奖励"
+    },
+    {
+      "id": "signin-scroll",
+      "label": "滚动守卫"
+    },
+    {
+      "id": "signin-finish",
+      "label": "扫描与收尾"
+    },
+    {
+      "id": "tea-flow",
+      "label": "喝茶饼（勾选时）"
+    },
+    {
+      "id": "tea-options",
+      "label": "茶饼选项与返回"
+    },
+    {
+      "id": "mas-close",
+      "label": "AUTO-MAS 批次收尾"
+    },
+    {
+      "id": "updates",
+      "label": "可选：GitHub 更新检查"
+    },
+    {
+      "id": "update-install",
+      "label": "更新安装与重启"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "queue-start",
+      "lane": "preflight",
+      "col": 0,
+      "type": "backend",
+      "label": "开始／预约触发",
+      "sublabel": "自动门禁，不能取消勾选",
+      "width": 184,
+      "sources": [
+        {
+          "path": "build/mxu-bjx/src/components/Toolbar.tsx",
+          "line": 483,
+          "end_line": 512,
+          "label": "Toolbar启动先检查再预任务"
+        },
+        {
+          "path": "build/mxu-bjx/src/components/DashboardView.tsx",
+          "line": 222,
+          "end_line": 243,
+          "label": "Dashboard复用相同启动入口"
+        },
+        {
+          "path": "interface.json",
+          "line": 51,
+          "end_line": 59,
+          "label": "必选启动门禁注册"
+        }
+      ]
+    },
+    {
+      "id": "check-scope",
+      "lane": "preflight",
+      "col": 1,
+      "type": "security",
+      "label": "本次是否需要联网",
+      "sublabel": "有启动无界或普通游戏任务",
+      "width": 184,
+      "sources": [
+        {
+          "path": "tools/bjx-server-check.cs",
+          "line": 71,
+          "end_line": 103,
+          "label": "启动及游戏任务需要检查；清理诊断豁免"
+        }
+      ]
+    },
+    {
+      "id": "fetch-server",
+      "lane": "preflight",
+      "col": 2,
+      "type": "external",
+      "label": "查询「唯我独尊」",
+      "sublabel": "电信区；启动时强制新查",
+      "width": 184,
+      "sources": [
+        {
+          "path": "tools/bjx-server-check.cs",
+          "line": 30,
+          "end_line": 36,
+          "label": "固定代表服与魔盒状态接口"
+        },
+        {
+          "path": "tools/bjx-royale-clock.cs",
+          "line": 38,
+          "end_line": 39,
+          "label": "根启动检查强制fresh"
+        },
+        {
+          "path": "tools/bjx-server-check.cs",
+          "line": 195,
+          "end_line": 288,
+          "label": "一次GET、缓存及8秒HTTP正文读取上限"
+        }
+      ]
+    },
+    {
+      "id": "server-state",
+      "lane": "preflight",
+      "col": 3,
+      "type": "security",
+      "label": "严格判断代表服状态",
+      "sublabel": "开放／维护／无法确认",
+      "width": 184,
+      "sources": [
+        {
+          "path": "tools/bjx-server-check.cs",
+          "line": 104,
+          "end_line": 145,
+          "label": "名称与状态字段严格匹配"
+        },
+        {
+          "path": "tools/bjx-server-check.cs",
+          "line": 146,
+          "end_line": 168,
+          "label": "是否检查、状态判定与取消退出"
+        }
+      ],
+      "height": 96
+    },
+    {
+      "id": "guard-pass",
+      "lane": "preflight-result",
+      "col": 1,
+      "type": "backend",
+      "label": "获准继续",
+      "sublabel": "按勾选项启动、连接与执行",
+      "width": 184,
+      "sources": [
+        {
+          "path": "build/mxu-bjx/src/components/Toolbar.tsx",
+          "line": 483,
+          "end_line": 595,
+          "label": "门禁先于预任务和前置程序"
+        }
+      ]
+    },
+    {
+      "id": "guard-mail",
+      "lane": "preflight-result",
+      "col": 2,
+      "type": "backend",
+      "label": "按结果发送提醒邮件",
+      "sublabel": "维护与未知分标题；最多5秒",
+      "width": 184,
+      "sources": [
+        {
+          "path": "tools/bjx-server-check.cs",
+          "line": 169,
+          "end_line": 180,
+          "label": "维护或未知通知后中止；失败不放行"
+        },
+        {
+          "path": "tools/bjx-server-check.cs",
+          "line": 289,
+          "end_line": 326,
+          "label": "复用SMTP配置、TLS、5秒、不重试"
+        }
+      ]
+    },
+    {
+      "id": "guard-stop",
+      "lane": "preflight-result",
+      "col": 3,
+      "type": "security",
+      "label": "停止整次剩余队列",
+      "sublabel": "跳过收尾；已开游戏保持原状",
+      "width": 184,
+      "sources": [
+        {
+          "path": "tools/bjx-server-check.cs",
+          "line": 169,
+          "end_line": 180,
+          "label": "维护或未知通知后中止；失败不放行"
+        },
+        {
+          "path": "tools/bjx-royale-clock.cs",
+          "line": 110,
+          "end_line": 124,
+          "label": "原生Maa检查失败PostStop整队列"
+        },
+        {
+          "path": "build/mxu-bjx/src/services/startupGuard.ts",
+          "line": 177,
+          "end_line": 190,
+          "label": "根检查非零立即中止启动"
+        }
+      ],
+      "icon": "failure"
+    },
+    {
+      "id": "account-gate",
+      "lane": "account-gate",
+      "col": 0,
+      "type": "security",
+      "label": "登录／换号前复查",
+      "sublabel": "有效缓存不足60秒可复用",
+      "width": 184,
+      "sources": [
+        {
+          "path": "build/mxu-bjx/src/services/startupGuard.ts",
+          "line": 155,
+          "end_line": 176,
+          "label": "每项普通任务入口先插入状态检查"
+        },
+        {
+          "path": "tools/bjx-server-check.cs",
+          "line": 189,
+          "end_line": 237,
+          "label": "启动新查，普通任务仅复用不足60秒缓存"
+        },
+        {
+          "path": "tools/bjx-royale-clock.cs",
+          "line": 110,
+          "end_line": 124,
+          "label": "原生Maa检查失败PostStop整队列"
+        }
+      ]
+    },
+    {
+      "id": "account-gate-stop",
+      "lane": "account-gate",
+      "col": 1,
+      "type": "security",
+      "label": "维护／未知：邮件后停止",
+      "sublabel": "整队列中止，不执行结束操作",
+      "width": 184,
+      "sources": [
+        {
+          "path": "tools/bjx-server-check.cs",
+          "line": 169,
+          "end_line": 180,
+          "label": "维护或未知通知后中止；失败不放行"
+        },
+        {
+          "path": "tools/bjx-server-check.cs",
+          "line": 289,
+          "end_line": 326,
+          "label": "复用SMTP配置、TLS、5秒、不重试"
+        },
+        {
+          "path": "tools/bjx-royale-clock.cs",
+          "line": 110,
+          "end_line": 124,
+          "label": "原生Maa检查失败PostStop整队列"
+        }
+      ],
+      "icon": "failure"
+    },
+    {
+      "id": "royale-gate",
+      "lane": "royale-gate",
+      "col": 0,
+      "type": "security",
+      "label": "吃鸡任务开始前复查",
+      "sublabel": "有效缓存不足60秒可复用",
+      "width": 184,
+      "sources": [
+        {
+          "path": "build/mxu-bjx/src/services/startupGuard.ts",
+          "line": 155,
+          "end_line": 176,
+          "label": "每项普通任务入口先插入状态检查"
+        },
+        {
+          "path": "tools/bjx-server-check.cs",
+          "line": 189,
+          "end_line": 237,
+          "label": "启动新查，普通任务仅复用不足60秒缓存"
+        },
+        {
+          "path": "resource/pipeline/server_check.json",
+          "line": 2,
+          "end_line": 12,
+          "label": "Maa检查动作注册与零等待"
+        }
+      ]
+    },
+    {
+      "id": "royale-gate-stop",
+      "lane": "royale-gate",
+      "col": 1,
+      "type": "security",
+      "label": "维护／未知：邮件后停止",
+      "sublabel": "整队列中止，不执行结束操作",
+      "width": 184,
+      "sources": [
+        {
+          "path": "tools/bjx-server-check.cs",
+          "line": 169,
+          "end_line": 180,
+          "label": "维护或未知通知后中止；失败不放行"
+        },
+        {
+          "path": "tools/bjx-server-check.cs",
+          "line": 289,
+          "end_line": 326,
+          "label": "复用SMTP配置、TLS、5秒、不重试"
+        },
+        {
+          "path": "tools/bjx-royale-clock.cs",
+          "line": 110,
+          "end_line": 124,
+          "label": "原生Maa检查失败PostStop整队列"
+        }
+      ],
+      "icon": "failure"
+    },
+    {
+      "id": "launch",
+      "lane": "launch",
+      "col": 0,
+      "type": "backend",
+      "label": "可选：启动无界",
+      "sublabel": "门禁放行后；安装目录或EXE",
+      "width": 184,
+      "sources": [
+        {
+          "path": "interface.json",
+          "line": 825,
+          "end_line": 839,
+          "label": "连接前启动预任务与设置"
+        },
+        {
+          "path": "tools/bjx-game-process.cs",
+          "line": 48,
+          "end_line": 131,
+          "label": "外层查找安装单元，命中后跳过内部资源"
+        }
+      ]
+    },
+    {
+      "id": "launch-wait",
+      "lane": "launch",
+      "col": 1,
+      "type": "messagebus",
+      "label": "复用或启动客户端",
+      "sublabel": "默认等 180 秒；可停止",
+      "width": 184,
+      "sources": [
+        {
+          "path": "tools/bjx-game-process.cs",
+          "line": 207,
+          "end_line": 256,
+          "label": "唯一进程复用、一次启动与等待"
+        },
+        {
+          "path": "tools/bjx-session-actions.cs",
+          "line": 13,
+          "end_line": 81,
+          "label": "启动路径、本地配置与默认等待"
+        },
+        {
+          "path": "tools/bjx-game-process.cs",
+          "line": 220,
+          "end_line": 231,
+          "label": "真正确认 GPU 错误后，最多等原进程退出8秒，再启动一次"
+        }
+      ]
+    },
+    {
+      "id": "launch-ready",
+      "lane": "launch",
+      "col": 2,
+      "type": "security",
+      "label": "确认普通无界窗口",
+      "sublabel": "带标题栏，物理客户区1920×1080",
+      "width": 184,
+      "sources": [
+        {
+          "path": "tools/bjx-game-process.cs",
+          "line": 350,
+          "end_line": 376,
+          "label": "验证真实客户区尺寸"
+        },
+        {
+          "path": "tools/bjx-game-process.cs",
+          "line": 583,
+          "end_line": 628,
+          "label": "普通窗口边框与位置"
+        },
+        {
+          "path": "tools/bjx-game-process.cs",
+          "line": 377,
+          "end_line": 410,
+          "label": "启动前只调整三个窗口设置并备份"
+        }
+      ]
+    },
+    {
+      "id": "launch-only",
+      "lane": "launch",
+      "col": 3,
+      "type": "backend",
+      "label": "只拉起游戏：完成",
+      "sublabel": "未勾普通任务时到此结束",
+      "width": 184,
+      "sources": [
+        {
+          "path": "build/mxu-bjx/src/components/Toolbar.tsx",
+          "line": 581,
+          "end_line": 594,
+          "label": "仅预任务不创建 Controller 或 Tasker"
+        },
+        {
+          "path": "integrations/mxu/github-update.patch",
+          "line": 1292,
+          "end_line": 1305,
+          "label": "构建补丁保持仅启动流程一致"
+        }
+      ],
+      "icon": "success"
+    },
+    {
+      "id": "launch-device-recovery",
+      "lane": "launch",
+      "col": 1,
+      "yOffset": 96,
+      "width": 184,
+      "type": "messagebus",
+      "label": "GPU 设备移除：确认错误",
+      "sublabel": "等原进程退出，再启动一次",
+      "sources": [
+        {
+          "path": "tools/bjx-game-process.cs",
+          "line": 220,
+          "end_line": 231,
+          "label": "真正确认 GPU 错误后，最多等原进程退出8秒，再启动一次"
+        },
+        {
+          "path": "tools/bjx-game-process.cs",
+          "line": 478,
+          "end_line": 516,
+          "label": "同一已核验进程的错误对话框、固定错误文字与确定按钮"
+        }
+      ]
+    },
+    {
+      "id": "launch-failed",
+      "lane": "launch",
+      "col": 0,
+      "type": "security",
+      "label": "本次启动停止",
+      "sublabel": "失败／取消，或原进程未退出",
+      "width": 184,
+      "sources": [
+        {
+          "path": "build/mxu-bjx/src/components/Toolbar.tsx",
+          "line": 533,
+          "end_line": 580,
+          "label": "预任务失败立即终止本次启动"
+        },
+        {
+          "path": "tools/bjx-game-process.cs",
+          "line": 207,
+          "end_line": 256,
+          "label": "等待失败不会杀掉已有进程"
+        }
+      ],
+      "yOffset": 96
+    },
+    {
+      "id": "connect",
+      "lane": "connection",
+      "col": 3,
+      "type": "backend",
+      "label": "连接游戏窗口",
+      "sublabel": "门禁放行后连接新开或已有窗口",
+      "width": 184,
+      "sources": [
+        {
+          "path": "build/mxu-bjx/src/components/Toolbar.tsx",
+          "line": 809,
+          "end_line": 838,
+          "label": "重新发现并连接游戏窗口"
+        }
+      ],
+      "yOffset": -48
+    },
+    {
+      "id": "manual-game",
+      "lane": "connection",
+      "col": 3,
+      "type": "external",
+      "label": "已手动打开无界",
+      "sublabel": "外部准备；运行仍先通过门禁",
+      "width": 184,
+      "sources": [
+        {
+          "path": "build/mxu-bjx/src/components/Toolbar.tsx",
+          "line": 809,
+          "end_line": 838,
+          "label": "普通任务连接已有窗口"
+        }
+      ],
+      "yOffset": 48
+    },
+    {
+      "id": "scheduled",
+      "lane": "connection",
+      "col": 1,
+      "type": "messagebus",
+      "label": "定时开始（可选）",
+      "sublabel": "到点继续；默认 14:00",
+      "width": 184,
+      "sources": [
+        {
+          "path": "resource/pipeline/start_at.json",
+          "line": 2,
+          "end_line": 14,
+          "label": "MXU 可取消的定时等待"
+        },
+        {
+          "path": "interface.json",
+          "line": 318,
+          "end_line": 360,
+          "label": "开始时间设置"
+        }
+      ],
+      "yOffset": -48,
+      "icon": "clock"
+    },
+    {
+      "id": "account-load",
+      "lane": "account-entry",
+      "col": 0,
+      "type": "database",
+      "label": "登录／切换账号任务",
+      "sublabel": "读取 CSV 指定数据行",
+      "width": 184,
+      "sources": [
+        {
+          "path": "tools/bjx-session-actions.cs",
+          "line": 82,
+          "end_line": 103,
+          "label": "CSV登录入口与异常处理"
+        },
+        {
+          "path": "tools/bjx-accounts.cs",
+          "line": 40,
+          "end_line": 93,
+          "label": "验证行号和必填账号资料"
+        }
+      ],
+      "yOffset": -46
+    },
+    {
+      "id": "account-state",
+      "lane": "account-entry",
+      "col": 1,
+      "type": "security",
+      "label": "核验窗口与当前页面",
+      "sublabel": "物理尺寸核验；输入前可取消等待",
+      "width": 184,
+      "sources": [
+        {
+          "path": "tools/bjx-login-flow.cs",
+          "line": 281,
+          "end_line": 290,
+          "label": "循环截图并识别明确登录错误"
+        },
+        {
+          "path": "tools/bjx-login-maa.cs",
+          "line": 295,
+          "end_line": 330,
+          "label": "按物理像素核验尺寸；失焦等待30秒且每100ms检查停止"
+        },
+        {
+          "path": "tools/bjx-game-process.cs",
+          "line": 571,
+          "end_line": 582,
+          "label": "临时使用PMv2测量实际客户区，finally恢复原线程DPI上下文"
+        }
+      ],
+      "yOffset": -46
+    },
+    {
+      "id": "initial-recovery",
+      "lane": "account-entry",
+      "col": 3,
+      "type": "frontend",
+      "label": "若残留页／花萼楼：恢复",
+      "sublabel": "花萼楼右上×；其余按页面核实",
+      "width": 184,
+      "sources": [
+        {
+          "path": "tools/bjx-login-flow.cs",
+          "line": 179,
+          "end_line": 229,
+          "label": "左侧四锚点完整位置；右上X仅一次、8秒内两帧全部消失"
+        },
+        {
+          "path": "tools/bjx-login-flow.cs",
+          "line": 350,
+          "end_line": 398,
+          "label": "花萼楼分阶段关闭；初始设置、选角、选服与缺资源恢复"
+        },
+        {
+          "path": "tools/bjx-login-flow.cs",
+          "line": 319,
+          "end_line": 349,
+          "label": "确认匹配的提示，等待12秒；重复提示停止"
+        }
+      ],
+      "yOffset": -46
+    },
+    {
+      "id": "announcement",
+      "lane": "account-recovery",
+      "col": 3,
+      "type": "frontend",
+      "label": "若出现公告：关闭",
+      "sublabel": "游戏公告＋更新日志同时命中",
+      "width": 184,
+      "sources": [
+        {
+          "path": "tools/bjx-login-flow.cs",
+          "line": 399,
+          "end_line": 406,
+          "label": "公告双特征确认后关闭一次"
+        }
+      ]
+    },
+    {
+      "id": "account-menu",
+      "lane": "account-recovery",
+      "col": 2,
+      "type": "frontend",
+      "label": "若已有角色：打开菜单",
+      "sublabel": "点菜单；没有文字则按 Esc",
+      "width": 184,
+      "sources": [
+        {
+          "path": "tools/bjx-login-flow.cs",
+          "line": 470,
+          "end_line": 482,
+          "label": "已有主界面先打开菜单退出旧账号"
+        }
+      ]
+    },
+    {
+      "id": "account-exit-menu",
+      "lane": "account-recovery",
+      "col": 1,
+      "type": "frontend",
+      "label": "菜单稳定后：点击退出",
+      "sublabel": "两帧且600ms；最多3次，间隔2秒",
+      "width": 184,
+      "sources": [
+        {
+          "path": "tools/bjx-login-flow.cs",
+          "line": 112,
+          "end_line": 112,
+          "label": "退出、设置、背包、角色四项齐全"
+        },
+        {
+          "path": "tools/bjx-login-flow.cs",
+          "line": 430,
+          "end_line": 453,
+          "label": "稳定目标与反馈等待；观察到返回登录后不再点退出"
+        }
+      ]
+    },
+    {
+      "id": "account-return-login",
+      "lane": "account-recovery",
+      "col": 0,
+      "type": "frontend",
+      "label": "若退出选项：返回登录",
+      "sublabel": "同时有返回角色和返回登录",
+      "width": 184,
+      "sources": [
+        {
+          "path": "tools/bjx-login-flow.cs",
+          "line": 422,
+          "end_line": 429,
+          "label": "选择返回登录，页面不变则停止"
+        }
+      ]
+    },
+    {
+      "id": "account-switch",
+      "lane": "account-exit",
+      "col": 0,
+      "type": "frontend",
+      "label": "若显示切换入口：点击",
+      "sublabel": "切换账号／退出登录等明确文字",
+      "width": 184,
+      "sources": [
+        {
+          "path": "tools/bjx-login-flow.cs",
+          "line": 483,
+          "end_line": 491,
+          "label": "已识别切换入口时仅点击一次"
+        }
+      ]
+    },
+    {
+      "id": "account-abort",
+      "lane": "account-entry",
+      "col": 0,
+      "type": "security",
+      "label": "停止整个任务队列",
+      "sublabel": "任一阶段失败，不继续后续任务",
+      "width": 184,
+      "sources": [
+        {
+          "path": "tools/bjx-session-actions.cs",
+          "line": 141,
+          "end_line": 147,
+          "label": "异常时停止整个 Tasker 队列"
+        }
+      ],
+      "icon": "failure",
+      "yOffset": 70
+    },
+    {
+      "id": "account-title",
+      "lane": "account-exit",
+      "col": 2,
+      "type": "frontend",
+      "label": "标题页：点击「登录」",
+      "sublabel": "前台等待也复核；转场时重拍",
+      "width": 184,
+      "sources": [
+        {
+          "path": "tools/bjx-login-flow.cs",
+          "line": 407,
+          "end_line": 421,
+          "label": "输入前检测到无界窗口切换时丢弃旧标题页，从新截图继续"
+        },
+        {
+          "path": "tools/bjx-login-maa.cs",
+          "line": 295,
+          "end_line": 325,
+          "label": "前台等待中和恢复时核对原绑定、弹窗及客户区"
+        },
+        {
+          "path": "tools/bjx-login-flow.cs",
+          "line": 593,
+          "end_line": 602,
+          "label": "尚未提交时点击初始进入按钮"
+        }
+      ]
+    },
+    {
+      "id": "sdk-center",
+      "lane": "account-exit",
+      "col": 3,
+      "type": "frontend",
+      "label": "若 SDK 安全中心：切换",
+      "sublabel": "点击「其他方式登录」",
+      "width": 184,
+      "sources": [
+        {
+          "path": "tools/bjx-login-flow.cs",
+          "line": 531,
+          "end_line": 536,
+          "label": "安全中心转其他方式登录"
+        },
+        {
+          "path": "tools/bjx-login-maa.cs",
+          "line": 347,
+          "end_line": 365,
+          "label": "仅接受同一游戏进程拥有的登录弹窗"
+        }
+      ]
+    },
+    {
+      "id": "login-popup-capture",
+      "lane": "login-popup",
+      "col": 3,
+      "type": "frontend",
+      "label": "读取登录画面",
+      "sublabel": "先等窗口稳定；独立弹窗用 FramePool",
+      "width": 184,
+      "sources": [
+        {
+          "path": "tools/bjx-login-maa.cs",
+          "line": 69,
+          "end_line": 90,
+          "label": "选择已核实窗口，截图大小须为1920×1080"
+        },
+        {
+          "path": "tools/bjx-login-maa.cs",
+          "line": 347,
+          "end_line": 365,
+          "label": "同一游戏进程且归属当前绑定窗口"
+        },
+        {
+          "path": "tools/bjx-login-maa.cs",
+          "line": 331,
+          "end_line": 346,
+          "label": "截图前最多等3秒，重查当前弹窗与1920×1080尺寸"
+        }
+      ]
+    },
+    {
+      "id": "login-popup-foreground",
+      "lane": "login-popup",
+      "col": 2,
+      "type": "messagebus",
+      "label": "登录弹窗：前台截图",
+      "sublabel": "密码页／安全中心；前台最多等30秒",
+      "width": 184,
+      "sources": [
+        {
+          "path": "tools/bjx-login-maa.cs",
+          "line": 295,
+          "end_line": 324,
+          "label": "按窗口归属和尺寸检查前台，等待期间可停止"
+        },
+        {
+          "path": "tools/bjx-login-maa.cs",
+          "line": 378,
+          "end_line": 402,
+          "label": "尝试 ScreenDC，取图后复核窗口与前台"
+        }
+      ]
+    },
+    {
+      "id": "login-popup-stop",
+      "lane": "login-popup",
+      "col": 1,
+      "type": "security",
+      "label": "截图失败：停止队列",
+      "sublabel": "前台超时、窗口变化或截图失败",
+      "width": 184,
+      "icon": "failure",
+      "sources": [
+        {
+          "path": "tools/bjx-login-maa.cs",
+          "line": 295,
+          "end_line": 324,
+          "label": "超过前台等待时间或窗口变化即失败"
+        },
+        {
+          "path": "tools/bjx-login-maa.cs",
+          "line": 378,
+          "end_line": 404,
+          "label": "连接或截图失败时退出"
+        },
+        {
+          "path": "tools/bjx-session-actions.cs",
+          "line": 141,
+          "end_line": 147,
+          "label": "登录异常使 Tasker 停止后续任务"
+        }
+      ]
+    },
+    {
+      "id": "password-mode",
+      "lane": "password-page",
+      "col": 3,
+      "type": "frontend",
+      "label": "账号密码登录页",
+      "sublabel": "扫码首页有入口时切换密码登录",
+      "width": 184,
+      "sources": [
+        {
+          "path": "tools/bjx-login-flow.cs",
+          "line": 295,
+          "end_line": 311,
+          "label": "扫码页与人工安全验证区分"
+        },
+        {
+          "path": "tools/bjx-login-flow.cs",
+          "line": 525,
+          "end_line": 530,
+          "label": "切换账号密码登录模式"
+        }
+      ]
+    },
+    {
+      "id": "switch-confirm",
+      "lane": "account-exit",
+      "col": 1,
+      "type": "frontend",
+      "label": "若有切换问句：确认",
+      "sublabel": "必须是切换／退出登录确认",
+      "width": 184,
+      "sources": [
+        {
+          "path": "tools/bjx-login-flow.cs",
+          "line": 492,
+          "end_line": 496,
+          "label": "通用账号切换确认条件"
+        }
+      ]
+    },
+    {
+      "id": "fill-credentials",
+      "lane": "password-page",
+      "col": 2,
+      "type": "backend",
+      "label": "输入账号与密码",
+      "sublabel": "只在密码表单内找登录按钮",
+      "width": 184,
+      "sources": [
+        {
+          "path": "tools/bjx-login-flow.cs",
+          "line": 497,
+          "end_line": 518,
+          "label": "识别密码页并覆盖预填账号；刷新后填密码"
+        },
+        {
+          "path": "tools/bjx-login-maa.cs",
+          "line": 274,
+          "end_line": 294,
+          "label": "本机输入，不经过明文 Pipeline 或剪贴板"
+        },
+        {
+          "path": "tools/bjx-login-flow.cs",
+          "line": 142,
+          "end_line": 147,
+          "label": "已核验密码弹窗只在表单范围内识别提交按钮"
+        }
+      ]
+    },
+    {
+      "id": "submit-login",
+      "lane": "password-page",
+      "col": 1,
+      "type": "frontend",
+      "label": "点击登录",
+      "sublabel": "密码只提交一次",
+      "width": 184,
+      "sources": [
+        {
+          "path": "tools/bjx-login-flow.cs",
+          "line": 519,
+          "end_line": 524,
+          "label": "提交一次后等待，不重试密码"
+        }
+      ]
+    },
+    {
+      "id": "verify-manual",
+      "lane": "password-page",
+      "col": 0,
+      "type": "messagebus",
+      "label": "若协议／安全验证：等人工",
+      "sublabel": "共享5分钟额度；不代点同意",
+      "width": 184,
+      "sources": [
+        {
+          "path": "tools/bjx-login-flow.cs",
+          "line": 291,
+          "end_line": 360,
+          "label": "协议与验证共用人工等待额度；不输入，恢复后补回普通预算"
+        },
+        {
+          "path": "tools/bjx-login-flow.cs",
+          "line": 162,
+          "end_line": 178,
+          "label": "完整协议句及唯一同意不同意按钮的精确居中布局"
+        }
+      ],
+      "icon": "person"
+    },
+    {
+      "id": "server-open",
+      "lane": "account-target",
+      "col": 0,
+      "type": "frontend",
+      "label": "按需打开区服列表",
+      "sublabel": "标题页区服标识／选择服务器",
+      "width": 184,
+      "sources": [
+        {
+          "path": "tools/bjx-login-flow.cs",
+          "line": 537,
+          "end_line": 560,
+          "label": "只在提交账号后打开区服列表"
+        }
+      ]
+    },
+    {
+      "id": "server-select",
+      "lane": "account-target",
+      "col": 1,
+      "type": "frontend",
+      "label": "按 CSV 名称选择区服",
+      "sublabel": "允许前缀装饰和括号角色数",
+      "width": 184,
+      "sources": [
+        {
+          "path": "tools/bjx-login-flow.cs",
+          "line": 252,
+          "end_line": 255,
+          "label": "单服名或大区/服务器两层"
+        },
+        {
+          "path": "tools/bjx-login-flow.cs",
+          "line": 544,
+          "end_line": 554,
+          "label": "完整区服名称匹配，允许已观察的UI装饰"
+        }
+      ],
+      "tag": "单服名／大区→服务器"
+    },
+    {
+      "id": "server-confirm",
+      "lane": "account-target",
+      "col": 2,
+      "type": "frontend",
+      "label": "若选服确认页：确认",
+      "sublabel": "已完成CSV区服名称匹配",
+      "width": 184,
+      "sources": [
+        {
+          "path": "tools/bjx-login-flow.cs",
+          "line": 586,
+          "end_line": 592,
+          "label": "区服按名称点选后确认选服"
+        }
+      ]
+    },
+    {
+      "id": "game-connect",
+      "lane": "account-target",
+      "col": 3,
+      "type": "frontend",
+      "label": "若标题页：登录游戏",
+      "sublabel": "先核对区服，再进入角色页",
+      "width": 184,
+      "sources": [
+        {
+          "path": "tools/bjx-login-flow.cs",
+          "line": 561,
+          "end_line": 575,
+          "label": "原区服标题页仅重试登录游戏，继续核对角色"
+        }
+      ]
+    },
+    {
+      "id": "character-select",
+      "lane": "character-entry",
+      "col": 3,
+      "type": "frontend",
+      "label": "点击指定角色名",
+      "sublabel": "角色名唯一，且有进入按钮",
+      "width": 184,
+      "sources": [
+        {
+          "path": "tools/bjx-login-flow.cs",
+          "line": 576,
+          "end_line": 581,
+          "label": "完整角色名及进入按钮共同确认"
+        }
+      ]
+    },
+    {
+      "id": "enter-world",
+      "lane": "character-entry",
+      "col": 2,
+      "type": "frontend",
+      "label": "点击进入游戏／江湖",
+      "sublabel": "重新确认角色名仍在当前画面",
+      "width": 184,
+      "sources": [
+        {
+          "path": "tools/bjx-login-flow.cs",
+          "line": 582,
+          "end_line": 585,
+          "label": "指定角色仍可见才点击进入"
+        }
+      ]
+    },
+    {
+      "id": "default-scene",
+      "lane": "character-entry",
+      "col": 1,
+      "type": "frontend",
+      "label": "若缺资源：返回默认场景",
+      "sublabel": "必须已认证并选择目标角色",
+      "width": 184,
+      "sources": [
+        {
+          "path": "tools/bjx-login-flow.cs",
+          "line": 373,
+          "end_line": 386,
+          "label": "资源缺失仅在认证及选角后返回默认场景"
+        }
+      ]
+    },
+    {
+      "id": "promotion",
+      "lane": "character-entry",
+      "col": 0,
+      "type": "frontend",
+      "label": "若推送／花萼楼：关闭",
+      "sublabel": "空白提示／右上×；再核对身份",
+      "width": 184,
+      "sources": [
+        {
+          "path": "tools/bjx-login-flow.cs",
+          "line": 367,
+          "end_line": 372,
+          "label": "按识别的提示文字关闭热点推送"
+        },
+        {
+          "path": "tools/bjx-login-flow.cs",
+          "line": 179,
+          "end_line": 229,
+          "label": "左侧四锚点完整位置；右上X仅一次、8秒内两帧全部消失"
+        },
+        {
+          "path": "tools/bjx-login-flow.cs",
+          "line": 350,
+          "end_line": 360,
+          "label": "旧角色和目标入场各允许一次；不能替代重新认证或身份核对"
+        }
+      ]
+    },
+    {
+      "id": "world-check",
+      "lane": "account-complete",
+      "col": 0,
+      "type": "security",
+      "label": "核对主界面与角色名",
+      "sublabel": "顶部四中三；按需复读底部姓名和血量",
+      "width": 184,
+      "sources": [
+        {
+          "path": "tools/bjx-login-flow.cs",
+          "line": 59,
+          "end_line": 82,
+          "label": "合并文字仅触发局部识别；姓名和血量必须来自本人 HUD 固定区域"
+        },
+        {
+          "path": "tools/bjx-login-flow.cs",
+          "line": 456,
+          "end_line": 482,
+          "label": "认证选服选角进入状态齐全，才核对本人角色"
+        },
+        {
+          "path": "tools/bjx-login-maa.cs",
+          "line": 118,
+          "end_line": 133,
+          "label": "在同一截图分区识别顶部标记，按需复读底部本人姓名与血条"
+        }
+      ]
+    },
+    {
+      "id": "login-done",
+      "lane": "account-complete",
+      "col": 1,
+      "type": "backend",
+      "label": "登录／换号完成",
+      "sublabel": "继续实际勾选的后续任务",
+      "width": 184,
+      "sources": [
+        {
+          "path": "tools/bjx-login-flow.cs",
+          "line": 456,
+          "end_line": 469,
+          "label": "目标角色确认后才成功"
+        },
+        {
+          "path": "resource/pipeline/account_session.json",
+          "line": 2,
+          "end_line": 9,
+          "label": "登录任务成功后返回队列"
+        }
+      ],
+      "icon": "success"
+    },
+    {
+      "id": "close-game",
+      "lane": "close-game",
+      "col": 0,
+      "type": "backend",
+      "label": "关闭无界任务",
+      "sublabel": "单独运行无需联网查服",
+      "width": 184,
+      "sources": [
+        {
+          "path": "resource/pipeline/account_session.json",
+          "line": 18,
+          "end_line": 26,
+          "label": "关闭任务入口"
+        },
+        {
+          "path": "tools/bjx-session-actions.cs",
+          "line": 118,
+          "end_line": 140,
+          "label": "只关闭当前绑定的无界窗口"
+        }
+      ]
+    },
+    {
+      "id": "close-wait",
+      "lane": "close-game",
+      "col": 1,
+      "type": "messagebus",
+      "label": "请求正常关闭并轮询",
+      "sublabel": "仍看原进程；无窗口时不发确认",
+      "width": 184,
+      "sources": [
+        {
+          "path": "tools/bjx-game-process.cs",
+          "line": 257,
+          "end_line": 318,
+          "label": "正常等待期限包含确认回调，不重复计时"
+        },
+        {
+          "path": "tools/bjx-game-process.cs",
+          "line": 257,
+          "end_line": 318,
+          "label": "只对原窗口交互；旧 HWND 消失时仍等待已核验的原进程"
+        }
+      ]
+    },
+    {
+      "id": "close-confirm",
+      "lane": "close-game",
+      "col": 2,
+      "type": "frontend",
+      "label": "若完整退出问句：确认",
+      "sublabel": "取消也须可见；仅前台点击一次",
+      "width": 184,
+      "sources": [
+        {
+          "path": "tools/bjx-login-flow.cs",
+          "line": 148,
+          "end_line": 161,
+          "label": "完整“你确定要退出游戏吗”问句和取消确认"
+        },
+        {
+          "path": "tools/bjx-login-maa.cs",
+          "line": 220,
+          "end_line": 230,
+          "label": "仅前台绑定主窗口点击退出确认"
+        },
+        {
+          "path": "tools/bjx-session-actions.cs",
+          "line": 118,
+          "end_line": 140,
+          "label": "确认按钮最多点击一次"
+        }
+      ]
+    },
+    {
+      "id": "close-done",
+      "lane": "close-game",
+      "col": 3,
+      "type": "backend",
+      "label": "确认原无界进程已退出",
+      "sublabel": "核对 PID、启动时间与路径",
+      "width": 184,
+      "sources": [
+        {
+          "path": "tools/bjx-game-process.cs",
+          "line": 257,
+          "end_line": 318,
+          "label": "原进程退出确认"
+        },
+        {
+          "path": "tools/bjx-game-process.cs",
+          "line": 343,
+          "end_line": 349,
+          "label": "同一进程身份比较"
+        },
+        {
+          "path": "tools/bjx-game-process.cs",
+          "line": 257,
+          "end_line": 318,
+          "label": "只对原窗口交互；旧 HWND 消失时仍等待已核验的原进程"
+        }
+      ],
+      "icon": "success"
+    },
+    {
+      "id": "close-timeout",
+      "lane": "close-options",
+      "col": 2,
+      "type": "security",
+      "label": "15 秒后仍未退出",
+      "sublabel": "按所选关闭方式处理",
+      "width": 184,
+      "sources": [
+        {
+          "path": "interface.json",
+          "line": 793,
+          "end_line": 839,
+          "label": "正常关闭与超时后强制结束选项"
+        }
+      ]
+    },
+    {
+      "id": "close-force",
+      "lane": "close-options",
+      "col": 3,
+      "type": "backend",
+      "label": "终止原无界进程",
+      "sublabel": "仅显式启用强制时；再等 5 秒",
+      "width": 184,
+      "sources": [
+        {
+          "path": "tools/bjx-game-process.cs",
+          "line": 257,
+          "end_line": 289,
+          "label": "明确启用才强制终止并继续确认"
+        },
+        {
+          "path": "tools/bjx-game-process.cs",
+          "line": 552,
+          "end_line": 568,
+          "label": "同一原生句柄核对进程身份"
+        }
+      ]
+    },
+    {
+      "id": "close-abort",
+      "lane": "close-options",
+      "col": 0,
+      "type": "security",
+      "label": "保留进程，停止整队",
+      "sublabel": "异常或默认超时；强制失败也停止",
+      "width": 184,
+      "sources": [
+        {
+          "path": "tools/bjx-session-actions.cs",
+          "line": 141,
+          "end_line": 147,
+          "label": "异常时停止整个 Tasker 队列"
+        },
+        {
+          "path": "tools/bjx-game-process.cs",
+          "line": 277,
+          "end_line": 289,
+          "label": "正常关闭超时返回失败"
+        }
+      ],
+      "icon": "failure"
+    },
+    {
+      "id": "update-check",
+      "lane": "updates",
+      "col": 0,
+      "type": "backend",
+      "label": "检查 GitHub 新版",
+      "sublabel": "启动／设置，稳定或内测",
+      "width": 176,
+      "sources": [
+        {
+          "path": "build/mxu-bjx/src/services/githubUpdate.ts",
+          "line": 28,
+          "end_line": 60,
+          "label": "公开 Release 与版本频道筛选"
+        },
+        {
+          "path": "build/mxu-bjx/src/App.tsx",
+          "line": 1060,
+          "end_line": 1103,
+          "label": "启动时检查与下载"
+        },
+        {
+          "path": "build/mxu-bjx/src/types/config.ts",
+          "line": 202,
+          "end_line": 206,
+          "label": "新配置默认内测频道"
+        }
+      ]
+    },
+    {
+      "id": "update-download",
+      "lane": "updates",
+      "col": 1,
+      "type": "security",
+      "label": "下载并校验整包",
+      "sublabel": "Windows x64，SHA-256",
+      "width": 176,
+      "sources": [
+        {
+          "path": "build/mxu-bjx/src/services/githubUpdate.ts",
+          "line": 60,
+          "end_line": 89,
+          "label": "精确整包和校验值"
+        },
+        {
+          "path": "build/mxu-bjx/src/services/updateService.ts",
+          "line": 830,
+          "end_line": 842,
+          "label": "下载后校验并保存待安装信息"
+        }
+      ]
+    },
+    {
+      "id": "update-wait",
+      "lane": "updates",
+      "col": 2,
+      "type": "messagebus",
+      "label": "等待所有任务停止",
+      "sublabel": "包括定时等待与即将启动的任务",
+      "width": 192,
+      "sources": [
+        {
+          "path": "build/mxu-bjx/src/App.tsx",
+          "line": 415,
+          "end_line": 437,
+          "label": "下载完成且任务全停才触发自动安装"
+        },
+        {
+          "path": "build/mxu-bjx/src/services/updateService.ts",
+          "line": 1010,
+          "end_line": 1041,
+          "label": "手动安装也检查，校验后再次检查"
+        }
+      ]
+    },
+    {
+      "id": "update-failed",
+      "lane": "update-install",
+      "col": 0,
+      "type": "security",
+      "label": "本次不安装／报错",
+      "sublabel": "无新版或失败，可重试",
+      "width": 176,
+      "sources": [
+        {
+          "path": "build/mxu-bjx/src/services/githubUpdate.ts",
+          "line": 40,
+          "end_line": 89,
+          "label": "无新版和异常分支"
+        },
+        {
+          "path": "build/mxu-bjx/src/services/updateService.ts",
+          "line": 846,
+          "end_line": 867,
+          "label": "下载失败不设置完成"
+        },
+        {
+          "path": "build/mxu-bjx/src/services/updateService.ts",
+          "line": 1128,
+          "end_line": 1172,
+          "label": "安装失败提示与恢复目录"
+        }
+      ]
+    },
+    {
+      "id": "update-install",
+      "lane": "update-install",
+      "col": 2,
+      "type": "security",
+      "label": "安装并阻止新任务",
+      "sublabel": "再次校验，保留账号与配置",
+      "width": 192,
+      "sources": [
+        {
+          "path": "build/mxu-bjx/src/services/updateService.ts",
+          "line": 1026,
+          "end_line": 1042,
+          "label": "安装前再次校验与取得底层门禁"
+        },
+        {
+          "path": "build/mxu-bjx/src-tauri/src/commands/bjx_update.rs",
+          "line": 8,
+          "end_line": 46,
+          "label": "底层任务状态与更新互斥"
+        },
+        {
+          "path": "build/mxu-bjx/src-tauri/src/commands/update.rs",
+          "line": 296,
+          "end_line": 358,
+          "label": "整包替换跳过用户数据"
+        }
+      ]
+    },
+    {
+      "id": "update-restart",
+      "lane": "update-install",
+      "col": 3,
+      "type": "backend",
+      "label": "安装完成后重启",
+      "sublabel": "新版本接手后可启动任务",
+      "width": 176,
+      "sources": [
+        {
+          "path": "build/mxu-bjx/src/components/InstallConfirmModal.tsx",
+          "line": 99,
+          "end_line": 114,
+          "label": "记录版本并重启"
+        },
+        {
+          "path": "build/mxu-bjx/src/components/InstallConfirmModal.tsx",
+          "line": 243,
+          "end_line": 265,
+          "label": "ZIP 安装成功自动重启"
+        },
+        {
+          "path": "build/mxu-bjx/src-tauri/src/commands/maa_core.rs",
+          "line": 1308,
+          "end_line": 1321,
+          "label": "安装期间禁止从任何入口启动任务"
+        }
+      ]
+    },
+    {
+      "label": "检查 PowerShell 7",
+      "type": "security",
+      "sources": [
+        {
+          "end_line": 54,
+          "line": 12,
+          "path": "tools/bjx-powershell.cs",
+          "label": "检测 PowerShell 7，缺失时弹出指引"
+        },
+        {
+          "end_line": 44,
+          "line": 31,
+          "path": "tools/bjx-royale-clock.cs",
+          "label": "Agent 连接前检查，缺失返回失败"
+        }
+      ],
+      "col": 2,
+      "id": "powershell",
+      "width": 168,
+      "sublabel": "PATH 或标准安装目录",
+      "lane": "connection",
+      "yOffset": -48
+    },
+    {
+      "label": "弹出安装指引",
+      "type": "security",
+      "sources": [
+        {
+          "end_line": 89,
+          "line": 68,
+          "path": "tools/bjx-powershell.cs",
+          "label": "5.1 检测与安装指引内容"
+        },
+        {
+          "end_line": 42,
+          "line": 37,
+          "path": "tools/bjx-royale-clock.cs",
+          "label": "检查不通过则退出"
+        }
+      ],
+      "col": 2,
+      "id": "install-guide",
+      "width": 192,
+      "sublabel": "本次启动停止，安装后重开 BJX",
+      "lane": "connection",
+      "yOffset": 48
+    },
+    {
+      "id": "home",
+      "lane": "opening",
+      "col": 0,
+      "type": "backend",
+      "label": "主界面／沧海集已确认",
+      "sublabel": "花萼楼→行记；再按Ctrl+L",
+      "width": 154,
+      "sources": [
+        {
+          "path": "resource/pipeline/solo_royale.json",
+          "line": 43,
+          "end_line": 86,
+          "label": "沧海集，或两个独立OCR依次命中花萼楼及行记才打开绝境"
+        },
+        {
+          "path": "resource/pipeline/solo_royale.json",
+          "line": 151,
+          "end_line": 184,
+          "label": "按下 Ctrl+L"
+        },
+        {
+          "path": "docs/validation/window-start-stop-20261116.md",
+          "line": 29,
+          "end_line": 44,
+          "label": "独立OCR真实流水线红绿回归及网络盘阻塞下未恢复匹配的边界"
+        }
+      ],
+      "icon": "start",
+      "height": 96
+    },
+    {
+      "id": "panel",
+      "lane": "opening",
+      "col": 1,
+      "type": "frontend",
+      "label": "绝境战场",
+      "sublabel": "点击左侧「单人模式」",
+      "width": 163,
+      "sources": [
+        {
+          "path": "resource/pipeline/solo_royale.json",
+          "line": 221,
+          "end_line": 279,
+          "label": "判断面板并点击单人模式"
+        }
+      ]
+    },
+    {
+      "id": "quota",
+      "lane": "opening",
+      "col": 2,
+      "type": "security",
+      "label": "龙门绝境",
+      "sublabel": "读底部「本周还可获得飞沙令」",
+      "width": 178,
+      "sources": [
+        {
+          "path": "resource/pipeline/solo_royale.json",
+          "line": 280,
+          "end_line": 334,
+          "label": "确认单人页并检查飞沙令"
+        },
+        {
+          "label": "额度记录随项目保存在 debug 目录",
+          "path": "tools/record-royale-left.ps1",
+          "line": 14,
+          "end_line": 28
+        },
+        {
+          "label": "任务日志相对项目定位",
+          "path": "tools/bjx-log.ps1",
+          "line": 2,
+          "end_line": 12
+        }
+      ]
+    },
+    {
+      "id": "zero",
+      "lane": "opening",
+      "col": 3,
+      "type": "security",
+      "label": "再次确认额度为 0",
+      "sublabel": "记录额度，按 Esc 关面板",
+      "width": 160,
+      "sources": [
+        {
+          "path": "resource/pipeline/solo_royale.json",
+          "line": 735,
+          "end_line": 784,
+          "label": "双次零额度确认与关面板"
+        }
+      ]
+    },
+    {
+      "id": "match",
+      "lane": "matching",
+      "col": 2,
+      "type": "frontend",
+      "label": "点「个人匹配」",
+      "sublabel": "按钮在面板右下方",
+      "width": 158,
+      "sources": [
+        {
+          "path": "resource/pipeline/solo_royale.json",
+          "line": 323,
+          "end_line": 363,
+          "label": "仍有额度才提交个人匹配"
+        }
+      ]
+    },
+    {
+      "id": "queue",
+      "lane": "matching",
+      "col": 1,
+      "type": "messagebus",
+      "label": "排队等待",
+      "sublabel": "出现「取消匹配」或「预计排队」",
+      "width": 176,
+      "sources": [
+        {
+          "path": "resource/pipeline/solo_royale.json",
+          "line": 390,
+          "end_line": 470,
+          "label": "识别排队状态与连续复核"
+        }
+      ],
+      "icon": "waiting"
+    },
+    {
+      "id": "entered",
+      "lane": "matching",
+      "col": 0,
+      "type": "security",
+      "label": "确认已进局",
+      "sublabel": "右上角出现剩余人数",
+      "width": 157,
+      "sources": [
+        {
+          "path": "resource/pipeline/solo_royale.json",
+          "line": 131,
+          "end_line": 140,
+          "label": "识别局内剩余人数"
+        },
+        {
+          "path": "resource/pipeline/solo_royale.json",
+          "line": 471,
+          "end_line": 509,
+          "label": "等待局内画面"
+        }
+      ]
+    },
+    {
+      "id": "play",
+      "lane": "battle",
+      "col": 0,
+      "type": "backend",
+      "label": "局内按数字键 1",
+      "sublabel": "约每10秒按1；仅绑定窗口可按Shift+C",
+      "width": 172,
+      "sources": [
+        {
+          "path": "resource/pipeline/solo_royale.json",
+          "line": 510,
+          "end_line": 617,
+          "label": "局内确认、按键与间隔"
+        },
+        {
+          "path": "tools/bjx-royale-shift.cs",
+          "line": 4,
+          "end_line": 33,
+          "label": "十分钟后同一任务、同一区分身份及 HWND 才尝试；成功才消耗机会"
+        },
+        {
+          "path": "tools/bjx-login-maa.cs",
+          "line": 484,
+          "end_line": 499,
+          "label": "投递前比较真实前台和绑定 HWND"
+        }
+      ],
+      "icon": "active",
+      "tag": "满十分钟检查 Shift+C"
+    },
+    {
+      "id": "settlement",
+      "lane": "battle",
+      "col": 2,
+      "type": "security",
+      "label": "识别结算／退出提示",
+      "sublabel": "下一步／传出战场／退出战场",
+      "width": 179,
+      "sources": [
+        {
+          "path": "resource/pipeline/solo_royale.json",
+          "line": 618,
+          "end_line": 638,
+          "label": "识别右下角结算或退出文字"
+        }
+      ]
+    },
+    {
+      "id": "loading",
+      "lane": "returning",
+      "col": 2,
+      "type": "messagebus",
+      "label": "等待加载",
+      "sublabel": "先等 2 分钟",
+      "width": 147,
+      "sources": [
+        {
+          "path": "resource/pipeline/solo_royale.json",
+          "line": 639,
+          "end_line": 662,
+          "label": "两分钟加载等待"
+        }
+      ],
+      "icon": "clock"
+    },
+    {
+      "id": "town",
+      "lane": "returning",
+      "col": 1,
+      "type": "security",
+      "label": "确认已回到主界面",
+      "sublabel": "沧海集，或依次花萼楼→行记",
+      "width": 172,
+      "sources": [
+        {
+          "path": "resource/pipeline/solo_royale.json",
+          "line": 649,
+          "end_line": 717,
+          "label": "退出后才走回城判断；两项独立OCR均通过或看到沧海集后允许下一局"
+        }
+      ]
+    },
+    {
+      "id": "again",
+      "lane": "returning",
+      "col": 0,
+      "type": "backend",
+      "label": "再来一局",
+      "sublabel": "回到主界面入口",
+      "width": 154,
+      "sources": [
+        {
+          "path": "resource/pipeline/solo_royale.json",
+          "line": 706,
+          "end_line": 726,
+          "label": "回城后才回到入口"
+        },
+        {
+          "path": "interface.json",
+          "line": 663,
+          "end_line": 705,
+          "label": "局数选项决定能否再开"
+        }
+      ]
+    },
+    {
+      "id": "cutoff",
+      "lane": "ending",
+      "col": 3,
+      "type": "security",
+      "label": "运行截止时间",
+      "sublabel": "默认次日凌晨 01:30",
+      "width": 150,
+      "sources": [
+        {
+          "path": "interface.json",
+          "line": 642,
+          "end_line": 662,
+          "label": "截止时间选项和默认值"
+        },
+        {
+          "path": "tools/bjx-royale-clock.cs",
+          "line": 125,
+          "end_line": 202,
+          "label": "启动时确定截止，运行中检查"
+        },
+        {
+          "path": "resource/pipeline/solo_royale.json",
+          "line": 727,
+          "end_line": 734,
+          "label": "到点进入正常完成"
+        }
+      ],
+      "icon": "clock",
+      "yOffset": -144
+    },
+    {
+      "id": "done",
+      "lane": "ending",
+      "col": 3,
+      "type": "backend",
+      "label": "结束吃鸡任务",
+      "sublabel": "发送任务完成通知",
+      "width": 158,
+      "sources": [
+        {
+          "path": "resource/pipeline/solo_royale.json",
+          "line": 727,
+          "end_line": 734,
+          "label": "到点结束节点"
+        },
+        {
+          "path": "resource/pipeline/popup.json",
+          "line": 58,
+          "end_line": 73,
+          "label": "完成通知"
+        }
+      ],
+      "icon": "success",
+      "yOffset": -48
+    },
+    {
+      "id": "after",
+      "lane": "ending",
+      "col": 3,
+      "type": "external",
+      "label": "结束后操作（未完成）",
+      "sublabel": "全成功才执行；门禁中止跳过",
+      "width": 174,
+      "sources": [
+        {
+          "path": "tools/after-run.ps1",
+          "line": 6,
+          "end_line": 37,
+          "label": "前序全成功且本任务在队尾才允许操作"
+        },
+        {
+          "path": "tools/after-run.ps1",
+          "line": 72,
+          "end_line": 104,
+          "label": "按选择关闭BJX、启用关闭无界或关机"
+        },
+        {
+          "path": "resource/pipeline/after_run.json",
+          "line": 33,
+          "end_line": 41,
+          "label": "复用绑定窗口关闭与完整退出确认"
+        }
+      ],
+      "icon": "flag",
+      "yOffset": 48
+    },
+    {
+      "id": "verify-before-login",
+      "lane": "account-entry",
+      "col": 2,
+      "type": "messagebus",
+      "label": "若协议／仅验证：等人工",
+      "sublabel": "共享5分钟额度；不代点同意",
+      "width": 184,
+      "sources": [
+        {
+          "path": "tools/bjx-login-flow.cs",
+          "line": 291,
+          "end_line": 360,
+          "label": "协议与验证共用人工等待额度；不输入，恢复后补回普通预算"
+        },
+        {
+          "path": "tools/bjx-login-flow.cs",
+          "line": 162,
+          "end_line": 178,
+          "label": "完整协议句及唯一同意不同意按钮的精确居中布局"
+        }
+      ],
+      "icon": "person",
+      "yOffset": -46
+    },
+    {
+      "id": "check-cancelled",
+      "lane": "preflight-result",
+      "col": 0,
+      "type": "security",
+      "label": "取消本次检查与运行",
+      "sublabel": "不发维护邮件，不继续任务",
+      "width": 184,
+      "icon": "failure",
+      "sources": [
+        {
+          "path": "build/mxu-bjx/src/components/Toolbar.tsx",
+          "line": 483,
+          "end_line": 512,
+          "label": "Toolbar启动先检查再预任务"
+        },
+        {
+          "path": "tools/bjx-server-check.cs",
+          "line": 146,
+          "end_line": 168,
+          "label": "是否检查、状态判定与取消退出"
+        }
+      ]
+    },
+    {
+      "id": "signin-gate",
+      "lane": "signin-entry",
+      "col": 0,
+      "type": "security",
+      "label": "队列轮到签到：先查服",
+      "sublabel": "沿用代表服与60秒缓存规则",
+      "width": 184,
+      "sources": [
+        {
+          "path": "build/mxu-bjx/src/services/startupGuard.ts",
+          "line": 155,
+          "end_line": 176,
+          "label": "每项普通任务入口先插入状态检查"
+        },
+        {
+          "path": "tools/bjx-server-check.cs",
+          "line": 189,
+          "end_line": 237,
+          "label": "启动新查，普通任务仅复用不足60秒缓存"
+        },
+        {
+          "path": "tools/bjx-royale-clock.cs",
+          "line": 110,
+          "end_line": 124,
+          "label": "原生Maa检查失败PostStop整队列"
+        }
+      ]
+    },
+    {
+      "id": "signin-start",
+      "lane": "signin-entry",
+      "col": 1,
+      "type": "backend",
+      "label": "绑定窗口并核对画面",
+      "sublabel": "物理1920×1080；整体默认300秒",
+      "width": 184,
+      "sources": [
+        {
+          "path": "tools/bjx-session-actions.cs",
+          "line": 104,
+          "end_line": 117,
+          "label": "签到绑定窗口互斥及默认300秒期限"
+        },
+        {
+          "path": "tools/bjx-signin-maa.cs",
+          "line": 13,
+          "end_line": 13,
+          "label": "签到也复用同一窗口及物理尺寸Guard"
+        },
+        {
+          "path": "tools/bjx-login-maa.cs",
+          "line": 295,
+          "end_line": 330,
+          "label": "按物理像素核验尺寸；失焦等待30秒且每100ms检查停止"
+        }
+      ]
+    },
+    {
+      "id": "signin-dismiss",
+      "lane": "signin-entry",
+      "col": 2,
+      "type": "frontend",
+      "label": "若有广告：按空白提示关",
+      "sublabel": "提示须稳定；普通关闭只点1次",
+      "width": 184,
+      "sources": [
+        {
+          "path": "tools/bjx-signin-flow.cs",
+          "line": 531,
+          "end_line": 547,
+          "label": "每次等待先处理明确关闭提示"
+        },
+        {
+          "path": "tools/bjx-signin-flow.cs",
+          "line": 568,
+          "end_line": 624,
+          "label": "奖励首次点击前重新核定移动提示，点击后两帧确认关闭"
+        },
+        {
+          "path": "tools/test-signin-flow.ps1",
+          "line": 726,
+          "end_line": 737,
+          "label": "奖励提示持续移动时超时且不点击的回归用例"
+        }
+      ]
+    },
+    {
+      "id": "signin-open",
+      "lane": "signin-entry",
+      "col": 3,
+      "type": "frontend",
+      "label": "HUD 点击「花萼楼」",
+      "sublabel": "打开后最多20秒核对花萼楼",
+      "width": 184,
+      "sources": [
+        {
+          "path": "tools/bjx-signin-flow.cs",
+          "line": 77,
+          "end_line": 115,
+          "label": "打开花萼楼、依次三分类、收尾核实"
+        },
+        {
+          "path": "tools/bjx-login-flow.cs",
+          "line": 89,
+          "end_line": 101,
+          "label": "已确认主界面才补花萼楼；唯一精确字及完整框逆变换"
+        },
+        {
+          "path": "tools/bjx-login-maa.cs",
+          "line": 561,
+          "end_line": 593,
+          "label": "同帧原ROI灰度、3倍双三次与18像素边框；不猜坐标"
+        }
+      ]
+    },
+    {
+      "id": "signin-guard-stop",
+      "lane": "signin-entry",
+      "col": 0,
+      "type": "security",
+      "label": "维护／未知：邮件后停止",
+      "sublabel": "不运行签到，不执行结束操作",
+      "width": 184,
+      "sources": [
+        {
+          "path": "tools/bjx-server-check.cs",
+          "line": 169,
+          "end_line": 180,
+          "label": "维护或未知通知后中止；失败不放行"
+        },
+        {
+          "path": "tools/bjx-server-check.cs",
+          "line": 289,
+          "end_line": 326,
+          "label": "复用SMTP配置、TLS、5秒、不重试"
+        },
+        {
+          "path": "tools/bjx-royale-clock.cs",
+          "line": 110,
+          "end_line": 124,
+          "label": "原生Maa检查失败PostStop整队列"
+        }
+      ],
+      "yOffset": 96,
+      "icon": "failure"
+    },
+    {
+      "id": "signin-abort",
+      "lane": "signin-entry",
+      "col": 1,
+      "type": "security",
+      "label": "失败或未核实：停止队列",
+      "sublabel": "不重复提交；不触发成功收尾",
+      "width": 184,
+      "sources": [
+        {
+          "path": "tools/bjx-session-actions.cs",
+          "line": 104,
+          "end_line": 117,
+          "label": "绑定窗口互斥与300秒默认任务期限"
+        },
+        {
+          "path": "tools/bjx-session-actions.cs",
+          "line": 141,
+          "end_line": 147,
+          "label": "签到任何失败均PostStop整队列"
+        },
+        {
+          "path": "tools/bjx-signin-flow.cs",
+          "line": 548,
+          "end_line": 567,
+          "label": "窗口、视觉状态、安全验证及消费确认守卫"
+        }
+      ],
+      "yOffset": 96,
+      "icon": "failure"
+    },
+    {
+      "id": "signin-category",
+      "lane": "signin-menu",
+      "col": 3,
+      "type": "frontend",
+      "label": "依次切换三个分类",
+      "sublabel": "运营活动→新内容→江湖锦囊",
+      "width": 184,
+      "sources": [
+        {
+          "path": "tools/bjx-signin-flow.cs",
+          "line": 77,
+          "end_line": 115,
+          "label": "打开花萼楼、依次三分类、收尾核实"
+        }
+      ]
+    },
+    {
+      "id": "signin-top",
+      "lane": "signin-menu",
+      "col": 2,
+      "type": "frontend",
+      "label": "短慢上滚，确认到顶",
+      "sublabel": "滚后先过稳定与视野检查",
+      "width": 184,
+      "sources": [
+        {
+          "path": "tools/bjx-signin-flow.cs",
+          "line": 181,
+          "end_line": 289,
+          "label": "上滚有上限；滚后稳定及视野检查；连续两次未动到顶"
+        },
+        {
+          "path": "tools/bjx-login-maa.cs",
+          "line": 256,
+          "end_line": 273,
+          "label": "仅合法前台窗口；菜单纵向250像素、800ms短慢滑"
+        }
+      ]
+    },
+    {
+      "id": "signin-scan",
+      "lane": "signin-menu",
+      "col": 1,
+      "type": "security",
+      "label": "扫描每日、红点与黄色新",
+      "sublabel": "遮挡等待也记住所有可映射通知",
+      "width": 184,
+      "sources": [
+        {
+          "path": "tools/bjx-signin-flow.cs",
+          "line": 116,
+          "end_line": 180,
+          "label": "每日与红点处理、一次访问、两次稳定到底"
+        },
+        {
+          "path": "tools/bjx-signin-flow.cs",
+          "line": 680,
+          "end_line": 760,
+          "label": "保留全部途中通知；遮挡最多8秒，恢复后两帧稳定才点"
+        },
+        {
+          "path": "tools/bjx-signin-vision.cs",
+          "line": 45,
+          "end_line": 332,
+          "label": "实心红点；亮金新排除裁切背景；唯一白花才排除文字深处伪徽标"
+        }
+      ]
+    },
+    {
+      "id": "signin-daily-state",
+      "lane": "signin-menu",
+      "col": 0,
+      "type": "security",
+      "label": "运营分类：核实每日签到",
+      "sublabel": "先确认每日页与菜单红点",
+      "width": 184,
+      "sources": [
+        {
+          "path": "tools/bjx-signin-flow.cs",
+          "line": 290,
+          "end_line": 331,
+          "label": "已签两帧核实；可抽仅点一次并确认结果"
+        },
+        {
+          "path": "tools/bjx-signin-vision.cs",
+          "line": 45,
+          "end_line": 150,
+          "label": "每日页面和菜单状态证据"
+        }
+      ]
+    },
+    {
+      "id": "signin-draw",
+      "lane": "signin-daily",
+      "col": 0,
+      "type": "frontend",
+      "label": "若可抽：签筒只点一次",
+      "sublabel": "必须有已验证的合法签筒目标",
+      "width": 184,
+      "sources": [
+        {
+          "path": "tools/bjx-signin-flow.cs",
+          "line": 290,
+          "end_line": 331,
+          "label": "已签两帧核实；可抽仅点一次并确认结果"
+        }
+      ]
+    },
+    {
+      "id": "signin-daily-result",
+      "lane": "signin-daily",
+      "col": 1,
+      "type": "security",
+      "label": "抽后至少等6秒，再核实",
+      "sublabel": "先关闭奖励，再连续两帧核实已签",
+      "width": 184,
+      "sources": [
+        {
+          "path": "tools/bjx-signin-flow.cs",
+          "line": 290,
+          "end_line": 331,
+          "label": "已签两帧核实；可抽仅点一次并确认结果"
+        },
+        {
+          "path": "tools/bjx-signin-flow.cs",
+          "line": 568,
+          "end_line": 624,
+          "label": "奖励首次点击前重新核定移动提示，点击后两帧确认关闭"
+        },
+        {
+          "path": "tools/test-signin-flow.ps1",
+          "line": 702,
+          "end_line": 725,
+          "label": "抽签奖励提示移动后在最终位置关闭的回归用例"
+        }
+      ]
+    },
+    {
+      "id": "signin-red-menu",
+      "lane": "signin-daily",
+      "col": 2,
+      "type": "frontend",
+      "label": "逐个打开红点／黄色新",
+      "sublabel": "新标记也先打开，再找可领项",
+      "width": 184,
+      "sources": [
+        {
+          "path": "tools/bjx-signin-flow.cs",
+          "line": 116,
+          "end_line": 180,
+          "label": "每日与红点处理、一次访问、两次稳定到底"
+        },
+        {
+          "path": "tools/bjx-signin-flow.cs",
+          "line": 810,
+          "end_line": 833,
+          "label": "只使用完整领取白名单，识别未知领取控件"
+        }
+      ]
+    },
+    {
+      "id": "signin-title",
+      "lane": "signin-daily",
+      "col": 3,
+      "type": "security",
+      "label": "打开后核对目标活动页",
+      "sublabel": "两项排除优先跳过；异名另核实",
+      "width": 184,
+      "sources": [
+        {
+          "path": "tools/bjx-signin-flow.cs",
+          "line": 332,
+          "end_line": 442,
+          "label": "目标页、亮金白名单、跳过条件与未确认记录"
+        },
+        {
+          "path": "tools/bjx-signin-flow.cs",
+          "line": 765,
+          "end_line": 774,
+          "label": "内容区按标题中心定位，新徽标粘字有受限别名"
+        }
+      ]
+    },
+    {
+      "id": "signin-info-select",
+      "lane": "signin-information",
+      "col": 2,
+      "type": "security",
+      "label": "异名资讯：只核实查看",
+      "sublabel": "新内容／江湖锦囊；最多8秒",
+      "width": 184,
+      "sources": [
+        {
+          "path": "tools/bjx-signin-flow.cs",
+          "line": 443,
+          "end_line": 507,
+          "label": "新内容或江湖锦囊异名资讯两帧核实；安全中心固定双标题"
+        },
+        {
+          "path": "tools/bjx-signin-flow.cs",
+          "line": 816,
+          "end_line": 829,
+          "label": "唯一选中原OCR且与点击前位置绑定，限定安全中漏字修复"
+        },
+        {
+          "path": "tools/bjx-signin-vision.cs",
+          "line": 197,
+          "end_line": 226,
+          "label": "白色四瓣选中标记，只授权查看"
+        }
+      ]
+    },
+    {
+      "id": "signin-info-content",
+      "lane": "signin-information",
+      "col": 1,
+      "type": "security",
+      "label": "正文两帧稳定，至少两行",
+      "sublabel": "单标题；安全中心须固定双标题",
+      "width": 184,
+      "sources": [
+        {
+          "path": "tools/bjx-signin-flow.cs",
+          "line": 443,
+          "end_line": 507,
+          "label": "新内容或江湖锦囊异名资讯两帧核实；安全中心固定双标题"
+        }
+      ]
+    },
+    {
+      "id": "signin-info-result",
+      "lane": "signin-information",
+      "col": 0,
+      "type": "backend",
+      "label": "无领取字才算资讯已查看",
+      "sublabel": "含领取／签到／抽签则记未确认",
+      "width": 184,
+      "sources": [
+        {
+          "path": "tools/bjx-signin-flow.cs",
+          "line": 443,
+          "end_line": 507,
+          "label": "新内容或江湖锦囊异名资讯两帧核实；安全中心固定双标题"
+        }
+      ]
+    },
+    {
+      "id": "signin-ready",
+      "lane": "signin-reward",
+      "col": 3,
+      "type": "security",
+      "label": "核对领取控件与加载",
+      "sublabel": "排除两项；其余资讯稳定1.2秒",
+      "width": 184,
+      "sources": [
+        {
+          "path": "tools/bjx-signin-flow.cs",
+          "line": 332,
+          "end_line": 442,
+          "label": "目标页、亮金白名单、跳过条件与未确认记录"
+        },
+        {
+          "path": "tools/bjx-signin-flow.cs",
+          "line": 805,
+          "end_line": 833,
+          "label": "等级限制、未知控件与完整普通白名单"
+        }
+      ]
+    },
+    {
+      "id": "signin-claim",
+      "lane": "signin-reward",
+      "col": 2,
+      "type": "frontend",
+      "label": "亮金白名单：点领取",
+      "sublabel": "点击领取／签到领取／一键签到",
+      "width": 184,
+      "sources": [
+        {
+          "path": "tools/bjx-signin-flow.cs",
+          "line": 332,
+          "end_line": 442,
+          "label": "目标页、亮金白名单、跳过条件与未确认记录"
+        },
+        {
+          "path": "tools/bjx-signin-vision.cs",
+          "line": 45,
+          "end_line": 150,
+          "label": "完整普通领取白名单及同帧金色证据"
+        }
+      ]
+    },
+    {
+      "id": "signin-reward-close",
+      "lane": "signin-reward",
+      "col": 1,
+      "type": "frontend",
+      "label": "若弹奖励：按明确提示关",
+      "sublabel": "首次点击前，提示移动则重新等稳",
+      "width": 184,
+      "sources": [
+        {
+          "path": "tools/bjx-signin-flow.cs",
+          "line": 508,
+          "end_line": 530,
+          "label": "奖励反馈或同页按钮连续两帧变化才认可领取"
+        },
+        {
+          "path": "tools/bjx-signin-flow.cs",
+          "line": 568,
+          "end_line": 624,
+          "label": "奖励首次点击前重新核定移动提示，点击后两帧确认关闭"
+        },
+        {
+          "path": "tools/bjx-signin-flow.cs",
+          "line": 843,
+          "end_line": 854,
+          "label": "同一奖励标题与相同关闭提示目标才允许重试"
+        }
+      ]
+    },
+    {
+      "id": "signin-claim-result",
+      "lane": "signin-reward",
+      "col": 0,
+      "type": "security",
+      "label": "若已点：确认实际奖励",
+      "sublabel": "奖励证据或同页按钮两帧变化",
+      "width": 184,
+      "sources": [
+        {
+          "path": "tools/bjx-signin-flow.cs",
+          "line": 508,
+          "end_line": 530,
+          "label": "奖励反馈或同页按钮连续两帧变化才认可领取"
+        }
+      ]
+    },
+    {
+      "id": "signin-skip",
+      "lane": "signin-reward",
+      "col": 3,
+      "type": "security",
+      "label": "两项排除／明确不可领：跳过",
+      "sublabel": "感恩、月度只看；不计领取不重试",
+      "width": 184,
+      "sources": [
+        {
+          "path": "tools/bjx-signin-flow.cs",
+          "line": 332,
+          "end_line": 442,
+          "label": "目标页、亮金白名单、跳过条件与未确认记录"
+        },
+        {
+          "path": "tools/bjx-signin-flow.cs",
+          "line": 341,
+          "end_line": 346,
+          "label": "精确两项活动标题后优先只查看跳过；不领奖、不计数、不重试残留通知"
+        }
+      ],
+      "yOffset": 96
+    },
+    {
+      "id": "signin-scroll",
+      "lane": "signin-scroll",
+      "col": 0,
+      "type": "frontend",
+      "label": "本屏处理后短慢下滚",
+      "sublabel": "250像素／800ms；不点旧坐标",
+      "width": 184,
+      "sources": [
+        {
+          "path": "tools/bjx-signin-flow.cs",
+          "line": 116,
+          "end_line": 180,
+          "label": "每日与红点处理、一次访问、两次稳定到底"
+        },
+        {
+          "path": "tools/bjx-signin-flow.cs",
+          "line": 194,
+          "end_line": 289,
+          "label": "滚后两帧稳定，记住途中通知；失去未读或菜单断层就停止"
+        },
+        {
+          "path": "tools/bjx-login-maa.cs",
+          "line": 256,
+          "end_line": 273,
+          "label": "仅合法前台窗口；菜单纵向250像素、800ms短慢滑"
+        }
+      ]
+    },
+    {
+      "id": "signin-settle",
+      "lane": "signin-scroll",
+      "col": 1,
+      "type": "security",
+      "label": "等菜单顺序与位置稳定",
+      "sublabel": "两帧差≤8px；共用20秒硬期限",
+      "width": 184,
+      "sources": [
+        {
+          "path": "tools/bjx-signin-flow.cs",
+          "line": 194,
+          "end_line": 289,
+          "label": "滚后两帧稳定，记住途中通知；失去未读或菜单断层就停止"
+        },
+        {
+          "path": "tools/bjx-signin-flow.cs",
+          "line": 531,
+          "end_line": 547,
+          "label": "嵌套等待及关闭均不延长期限，迟到截图不能授权输入"
+        }
+      ]
+    },
+    {
+      "id": "signin-notice",
+      "lane": "signin-scroll",
+      "col": 2,
+      "type": "security",
+      "label": "核对待查看通知与视野",
+      "sublabel": "保留已识别通知；稳定后核对标记",
+      "width": 184,
+      "sources": [
+        {
+          "path": "tools/bjx-signin-flow.cs",
+          "line": 116,
+          "end_line": 180,
+          "label": "每日与红点处理、一次访问、两次稳定到底"
+        },
+        {
+          "path": "tools/bjx-signin-flow.cs",
+          "line": 194,
+          "end_line": 225,
+          "label": "两帧菜单稳定后再核对标记，保留途中已识别的通知，并检查滚动前后重叠"
+        },
+        {
+          "path": "tools/bjx-signin-flow.cs",
+          "line": 263,
+          "end_line": 289,
+          "label": "稳定检查允许单行 OCR 抖动，同时要求可配对的行保持顺序与位置"
+        }
+      ]
+    },
+    {
+      "id": "signin-scroll-stop",
+      "lane": "signin-scroll",
+      "col": 3,
+      "type": "security",
+      "label": "丢通知／断层：停止队列",
+      "sublabel": "稳定后仍无法确认、丢项或无重叠",
+      "width": 184,
+      "sources": [
+        {
+          "path": "tools/bjx-signin-flow.cs",
+          "line": 194,
+          "end_line": 289,
+          "label": "滚后两帧稳定，记住途中通知；失去未读或菜单断层就停止"
+        },
+        {
+          "path": "tools/bjx-session-actions.cs",
+          "line": 104,
+          "end_line": 117,
+          "label": "绑定窗口互斥与300秒默认任务期限"
+        },
+        {
+          "path": "tools/bjx-session-actions.cs",
+          "line": 141,
+          "end_line": 147,
+          "label": "签到任何失败均PostStop整队列"
+        }
+      ],
+      "icon": "failure"
+    },
+    {
+      "id": "signin-bottom",
+      "lane": "signin-finish",
+      "col": 1,
+      "type": "security",
+      "label": "两次未动且无待办：换类",
+      "sublabel": "否则继续本类；直至三类完成",
+      "width": 184,
+      "sources": [
+        {
+          "path": "tools/bjx-signin-flow.cs",
+          "line": 77,
+          "end_line": 115,
+          "label": "打开花萼楼、依次三分类、收尾核实"
+        },
+        {
+          "path": "tools/bjx-signin-flow.cs",
+          "line": 116,
+          "end_line": 180,
+          "label": "每日与红点处理、一次访问、两次稳定到底"
+        }
+      ]
+    },
+    {
+      "id": "signin-exit",
+      "lane": "signin-finish",
+      "col": 2,
+      "type": "frontend",
+      "label": "全部扫描后按 Esc",
+      "sublabel": "合并字样触发分区识别，再确认回主界面",
+      "width": 184,
+      "sources": [
+        {
+          "path": "tools/bjx-signin-flow.cs",
+          "line": 77,
+          "end_line": 115,
+          "label": "打开花萼楼、依次三分类、收尾核实"
+        },
+        {
+          "path": "tools/bjx-login-maa.cs",
+          "line": 244,
+          "end_line": 255,
+          "label": "前台合法游戏窗口才发送Esc"
+        },
+        {
+          "path": "tools/bjx-login-maa.cs",
+          "line": 118,
+          "end_line": 133,
+          "label": "在同一截图分区识别顶部标记，按需复读底部本人姓名与血条"
+        }
+      ]
+    },
+    {
+      "id": "signin-done",
+      "lane": "signin-finish",
+      "col": 3,
+      "type": "backend",
+      "label": "无未确认项：签到成功",
+      "sublabel": "每日已核实，继续下一勾选项",
+      "width": 184,
+      "sources": [
+        {
+          "path": "tools/bjx-signin-flow.cs",
+          "line": 77,
+          "end_line": 115,
+          "label": "打开花萼楼、依次三分类、收尾核实"
+        },
+        {
+          "path": "resource/pipeline/sign_in.json",
+          "line": 2,
+          "end_line": 19,
+          "label": "签到Custom入口及默认等待参数"
+        },
+        {
+          "path": "docs/validation/sign-in-20261113.md",
+          "line": 1,
+          "end_line": 43,
+          "label": "本轮已实测结果与仍待验收的明确边界"
+        }
+      ],
+      "icon": "success"
+    },
+    {
+      "id": "window-bound",
+      "lane": "window-guard",
+      "col": 0,
+      "type": "security",
+      "label": "检查当前连接的无界",
+      "sublabel": "六个任务入口共用；不另找窗口",
+      "width": 184,
+      "sources": [
+        {
+          "path": "tools/bjx-session-actions.cs",
+          "line": 31,
+          "end_line": 81,
+          "label": "只使用当前绑定窗口；取消返回失败，异常停止整队列"
+        },
+        {
+          "path": "resource/pipeline/solo_royale.json",
+          "line": 11,
+          "end_line": 19,
+          "label": "吃鸡入口使用可取消Agent检查"
+        },
+        {
+          "path": "resource/pipeline/resolution.json",
+          "line": 13,
+          "end_line": 22,
+          "label": "窗口探测复用同一检查，仍不联网查服"
+        }
+      ]
+    },
+    {
+      "id": "window-size",
+      "lane": "window-guard",
+      "col": 1,
+      "type": "backend",
+      "label": "恢复普通窗口与尺寸",
+      "sublabel": "按物理像素确认1920×1080",
+      "width": 184,
+      "sources": [
+        {
+          "path": "tools/bjx-game-process.cs",
+          "line": 571,
+          "end_line": 582,
+          "label": "临时使用PMv2测量实际客户区，finally恢复原线程DPI上下文"
+        },
+        {
+          "path": "resource/pipeline/tea.json",
+          "line": 2,
+          "end_line": 15,
+          "label": "未完成茶饼任务也改用同一窗口检查"
+        },
+        {
+          "path": "resource/pipeline/hero_path.json",
+          "line": 2,
+          "end_line": 13,
+          "label": "未完成大侠任务也改用同一窗口检查"
+        }
+      ]
+    },
+    {
+      "id": "window-focus",
+      "lane": "window-guard",
+      "col": 2,
+      "type": "messagebus",
+      "label": "等待合法窗口在前台",
+      "sublabel": "最多30秒；每100ms检查停止",
+      "width": 184,
+      "sources": [
+        {
+          "path": "tools/bjx-login-maa.cs",
+          "line": 295,
+          "end_line": 330,
+          "label": "按物理像素核验尺寸；失焦等待30秒且每100ms检查停止"
+        },
+        {
+          "path": "resource/pipeline/mail.json",
+          "line": 2,
+          "end_line": 15,
+          "label": "邮件入口也使用可取消Agent检查"
+        },
+        {
+          "path": "resource/pipeline/switch_actor.json",
+          "line": 2,
+          "end_line": 14,
+          "label": "角色切换入口也使用可取消Agent检查"
+        }
+      ]
+    },
+    {
+      "id": "window-ready",
+      "lane": "window-guard",
+      "col": 3,
+      "type": "backend",
+      "label": "检查通过：继续当前任务",
+      "sublabel": "吃鸡进入原画面识别与额度流程",
+      "width": 184,
+      "sources": [
+        {
+          "path": "tools/bjx-session-actions.cs",
+          "line": 31,
+          "end_line": 81,
+          "label": "只使用当前绑定窗口；取消返回失败，异常停止整队列"
+        },
+        {
+          "path": "tools/bjx-login-maa.cs",
+          "line": 23,
+          "end_line": 44,
+          "label": "核实归属、恢复普通1920×1080、一次前台激活后进入可取消Guard"
+        },
+        {
+          "path": "tools/bjx-royale-clock.cs",
+          "line": 80,
+          "end_line": 85,
+          "label": "Agent注册回调执行同一窗口检查"
+        }
+      ]
+    },
+    {
+      "id": "window-cancelled",
+      "lane": "window-guard-result",
+      "col": 2,
+      "type": "security",
+      "label": "用户停止：结束本次检查",
+      "sublabel": "返回取消，不等待模态提示",
+      "width": 184,
+      "sources": [
+        {
+          "path": "tools/bjx-session-actions.cs",
+          "line": 31,
+          "end_line": 81,
+          "label": "只使用当前绑定窗口；取消返回失败，异常停止整队列"
+        },
+        {
+          "path": "tools/bjx-login-maa.cs",
+          "line": 48,
+          "end_line": 55,
+          "label": "等待拆成100ms，每次先检查Tasker停止状态"
+        },
+        {
+          "path": "docs/validation/window-start-stop-20261116.md",
+          "line": 22,
+          "end_line": 28,
+          "label": "真实前台等待阶段停止实测及适用边界"
+        }
+      ],
+      "icon": "failure"
+    },
+    {
+      "id": "window-failed",
+      "lane": "window-guard-result",
+      "col": 3,
+      "type": "security",
+      "label": "超时／异常：停止整队列",
+      "sublabel": "不继续识别，不执行成功收尾",
+      "width": 184,
+      "sources": [
+        {
+          "path": "tools/bjx-session-actions.cs",
+          "line": 141,
+          "end_line": 147,
+          "label": "检查异常PostStop整个Tasker，不继续后续任务和成功收尾"
+        },
+        {
+          "path": "tools/bjx-login-maa.cs",
+          "line": 295,
+          "end_line": 330,
+          "label": "按物理像素核验尺寸；失焦等待30秒且每100ms检查停止"
+        },
+        {
+          "path": "docs/validation/window-start-stop-20261116.md",
+          "line": 11,
+          "end_line": 21,
+          "label": "DPI、可取消动作、六入口及真实Maa失败传播回归范围"
+        }
+      ],
+      "icon": "failure"
+    },
+    {
+      "id": "game-busy",
+      "lane": "account-target",
+      "col": 3,
+      "yOffset": -91,
+      "width": 184,
+      "type": "messagebus",
+      "label": "账号正在游戏中",
+      "sublabel": "关闭提示，等12秒再试一次",
+      "sources": [
+        {
+          "path": "tools/bjx-login-flow.cs",
+          "line": 154,
+          "end_line": 161,
+          "label": "绑定窗口内仅识别测定位置的账号占用提示"
+        },
+        {
+          "path": "tools/bjx-login-flow.cs",
+          "line": 319,
+          "end_line": 349,
+          "label": "确认匹配的提示，等待12秒；重复提示停止"
+        },
+        {
+          "path": "tools/bjx-login-flow.cs",
+          "line": 561,
+          "end_line": 575,
+          "label": "原区服标题页仅重试登录游戏，继续核对角色"
+        }
+      ]
+    },
+    {
+      "id": "game-busy-stop",
+      "lane": "account-target",
+      "col": 2,
+      "yOffset": -91,
+      "width": 184,
+      "type": "security",
+      "label": "占用未解除：停止",
+      "sublabel": "仍占用或无法确认区服",
+      "sources": [
+        {
+          "path": "tools/bjx-login-flow.cs",
+          "line": 319,
+          "end_line": 349,
+          "label": "确认匹配的提示，等待12秒；重复提示停止"
+        },
+        {
+          "path": "tools/bjx-login-flow.cs",
+          "line": 561,
+          "end_line": 575,
+          "label": "原区服标题页仅重试登录游戏，继续核对角色"
+        }
+      ]
+    },
+    {
+      "id": "tea-entry",
+      "lane": "tea-flow",
+      "col": 3,
+      "width": 184,
+      "type": "backend",
+      "label": "打开红尘侠影",
+      "sublabel": "验证窗口和侠影名单",
+      "sources": [
+        {
+          "path": "resource/pipeline/tea.json",
+          "line": 2,
+          "end_line": 38,
+          "label": "喝茶饼入口、窗口核验、领取／饮茶／名单选项"
+        },
+        {
+          "path": "tools/bjx-tea.cs",
+          "line": 241,
+          "end_line": 288,
+          "label": "排除活动，按优先顺序核对详情和寻访"
+        },
+        {
+          "path": "resource/pipeline/tea.json",
+          "line": 16,
+          "end_line": 38,
+          "label": "进入红尘侠影后按所选阶段顺序执行"
+        }
+      ]
+    },
+    {
+      "id": "tea-drink",
+      "lane": "tea-options",
+      "col": 2,
+      "width": 184,
+      "type": "backend",
+      "label": "核对免费余额并翻阅",
+      "sublabel": "核对免费余额扣减或结果",
+      "sources": [
+        {
+          "path": "tools/bjx-tea.cs",
+          "line": 356,
+          "end_line": 373,
+          "label": "等待连续两帧确认同一侠客、同一免费余额和可用按钮"
+        },
+        {
+          "path": "tools/bjx-tea.cs",
+          "line": 374,
+          "end_line": 449,
+          "label": "确认扣减或结果；状态未变且紫色余额为零才重试一次"
+        },
+        {
+          "path": "resource/pipeline/tea.json",
+          "line": 65,
+          "end_line": 89,
+          "label": "启用饮茶时优先于单独识别"
+        }
+      ]
+    },
+    {
+      "id": "tea-returned",
+      "lane": "tea-options",
+      "col": 1,
+      "width": 184,
+      "type": "backend",
+      "label": "核实回到主界面",
+      "sublabel": "只领取、仅识别或翻阅完成",
+      "sources": [
+        {
+          "path": "tools/bjx-tea.cs",
+          "line": 466,
+          "end_line": 484,
+          "label": "按已识别页面逐层关闭，核实返回主界面"
+        },
+        {
+          "path": "resource/pipeline/tea.json",
+          "line": 114,
+          "end_line": 127,
+          "label": "所选步骤结束后恢复主界面"
+        }
+      ]
+    },
+    {
+      "id": "tea-report-failed",
+      "lane": "tea-options",
+      "col": 3,
+      "yOffset": 89,
+      "width": 184,
+      "type": "security",
+      "label": "截图、恢复并报告失败",
+      "sublabel": "无法回主界面时停止队列",
+      "sources": [
+        {
+          "path": "resource/pipeline/tea.json",
+          "line": 139,
+          "end_line": 163,
+          "label": "截图后恢复主界面，失败分支保留失败状态"
+        },
+        {
+          "path": "tools/bjx-tea.cs",
+          "line": 466,
+          "end_line": 484,
+          "label": "按已识别页面逐层关闭，核实返回主界面"
+        }
+      ]
+    },
+    {
+      "id": "mas-close-next-user",
+      "lane": "mas-close",
+      "col": 0,
+      "width": 184,
+      "type": "backend",
+      "label": "继续下一配置账号",
+      "sublabel": "当前账号的任务已完成",
+      "sources": [
+        {
+          "path": "tools/bjx-tea.cs",
+          "line": 466,
+          "end_line": 484,
+          "label": "按已识别页面逐层关闭，核实返回主界面"
+        }
+      ]
+    },
+    {
+      "id": "mas-close-select",
+      "lane": "mas-close",
+      "col": 1,
+      "width": 184,
+      "type": "security",
+      "label": "当前账号任务已结束",
+      "sublabel": "末位账号已勾选关闭无界",
+      "sources": [
+        {
+          "path": "resource/pipeline/account_session.json",
+          "line": 18,
+          "end_line": 23,
+          "label": "独立关闭无界节点，正常方式默认15秒"
+        }
+      ]
+    },
+    {
+      "id": "mas-close-normal",
+      "lane": "mas-close",
+      "col": 2,
+      "width": 184,
+      "type": "frontend",
+      "label": "正常请求关闭无界",
+      "sublabel": "最多等15秒；窗口消失仍查原进程",
+      "sources": [
+        {
+          "path": "resource/pipeline/account_session.json",
+          "line": 18,
+          "end_line": 23,
+          "label": "独立关闭无界节点，正常方式默认15秒"
+        },
+        {
+          "path": "tools/bjx-session-actions.cs",
+          "line": 118,
+          "end_line": 140,
+          "label": "正常请求、完整退出问句、累计15秒等待和退出确认"
+        },
+        {
+          "path": "tools/bjx-game-process.cs",
+          "line": 257,
+          "end_line": 318,
+          "label": "只对原窗口交互；旧 HWND 消失时仍等待已核验的原进程"
+        }
+      ]
+    },
+    {
+      "id": "mas-close-done",
+      "lane": "mas-close",
+      "col": 3,
+      "width": 184,
+      "type": "backend",
+      "label": "确认游戏进程退出",
+      "sublabel": "退出后完成末位账号",
+      "sources": [
+        {
+          "path": "tools/bjx-game-process.cs",
+          "line": 257,
+          "end_line": 318,
+          "label": "原进程退出确认"
+        },
+        {
+          "path": "tools/bjx-game-process.cs",
+          "line": 343,
+          "end_line": 349,
+          "label": "同一进程身份比较"
+        },
+        {
+          "path": "tools/bjx-game-process.cs",
+          "line": 257,
+          "end_line": 318,
+          "label": "只对原窗口交互；旧 HWND 消失时仍等待已核验的原进程"
+        }
+      ],
+      "icon": "success"
+    },
+    {
+      "id": "mas-close-fail",
+      "lane": "mas-close",
+      "col": 3,
+      "yOffset": 89,
+      "width": 184,
+      "type": "security",
+      "label": "仍在运行则报告失败",
+      "sublabel": "正常关闭选项保留进程",
+      "sources": [
+        {
+          "path": "tools/bjx-session-actions.cs",
+          "line": 118,
+          "end_line": 140,
+          "label": "正常请求、完整退出问句、累计15秒等待和退出确认"
+        }
+      ]
+    },
+    {
+      "id": "tea-claim",
+      "lane": "tea-flow",
+      "col": 2,
+      "type": "security",
+      "width": 184,
+      "label": "是否领取当天免费茶饼",
+      "sublabel": "勾选才领取，否则直接继续",
+      "sources": [
+        {
+          "path": "resource/pipeline/tea.json",
+          "line": 39,
+          "end_line": 64,
+          "label": "可只领取，随后直接核实返回"
+        },
+        {
+          "path": "interface.json",
+          "line": 562,
+          "end_line": 839,
+          "label": "三个可选项，领取在前"
+        }
+      ]
+    },
+    {
+      "id": "tea-choice",
+      "lane": "tea-flow",
+      "col": 1,
+      "type": "security",
+      "width": 184,
+      "label": "继续所选茶饼步骤",
+      "sublabel": "翻阅优先，其次是仅识别",
+      "sources": [
+        {
+          "path": "resource/pipeline/tea.json",
+          "line": 16,
+          "end_line": 38,
+          "label": "进入红尘侠影后按所选阶段顺序执行"
+        },
+        {
+          "path": "resource/pipeline/tea.json",
+          "line": 39,
+          "end_line": 64,
+          "label": "可只领取，随后直接核实返回"
+        },
+        {
+          "path": "interface.json",
+          "line": 562,
+          "end_line": 839,
+          "label": "三个可选项，领取在前"
+        }
+      ]
+    },
+    {
+      "id": "tea-scan",
+      "lane": "tea-options",
+      "col": 0,
+      "type": "backend",
+      "width": 184,
+      "label": "仅识别侠客名单",
+      "sublabel": "列出可饮茶名单；不翻阅",
+      "sources": [
+        {
+          "path": "resource/pipeline/tea.json",
+          "line": 90,
+          "end_line": 113,
+          "label": "仅识别名单，返回前不翻阅"
+        },
+        {
+          "path": "interface.json",
+          "line": 562,
+          "end_line": 839,
+          "label": "三个可选项，领取在前"
+        }
+      ]
+    },
+    {
+      "id": "tea-scan-error",
+      "lane": "tea-options",
+      "col": 0,
+      "type": "security",
+      "width": 184,
+      "label": "截图并尝试返回",
+      "sublabel": "名单识别失败；报告未完成",
+      "sources": [
+        {
+          "path": "resource/pipeline/tea.json",
+          "line": 139,
+          "end_line": 164,
+          "label": "扫描失败回到恢复路径"
+        }
+      ],
+      "yOffset": 89
+    }
+  ],
+  "edges": [
+    {
+      "id": "update-found",
+      "from": "update-check",
+      "to": "update-download",
+      "label": "新版",
+      "variant": "emphasis",
+      "role": "main"
+    },
+    {
+      "id": "update-ready",
+      "from": "update-download",
+      "to": "update-wait",
+      "label": "通过",
+      "variant": "emphasis",
+      "role": "main"
+    },
+    {
+      "id": "update-not-found",
+      "from": "update-check",
+      "to": "update-failed",
+      "label": "无新版／失败",
+      "variant": "security",
+      "role": "branch",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "update-bad-download",
+      "from": "update-download",
+      "to": "update-failed",
+      "label": "下载／校验失败",
+      "variant": "security",
+      "role": "branch",
+      "fromSide": "bottom",
+      "toSide": "right"
+    },
+    {
+      "id": "update-idle",
+      "from": "update-wait",
+      "to": "update-install",
+      "label": "全部停止",
+      "variant": "emphasis",
+      "role": "main",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "update-install-failed",
+      "from": "update-install",
+      "to": "update-failed",
+      "label": "校验／安装失败",
+      "variant": "security",
+      "role": "branch",
+      "fromSide": "left",
+      "toSide": "bottom"
+    },
+    {
+      "id": "update-done",
+      "from": "update-install",
+      "to": "update-restart",
+      "label": "成功",
+      "variant": "emphasis",
+      "role": "main"
+    },
+    {
+      "from": "powershell",
+      "variant": "security",
+      "label": "缺少 7",
+      "id": "environment-missing",
+      "role": "branch",
+      "to": "install-guide"
+    },
+    {
+      "id": "home-panel",
+      "from": "home",
+      "to": "panel",
+      "variant": "emphasis",
+      "role": "main"
+    },
+    {
+      "id": "panel-quota",
+      "from": "panel",
+      "to": "quota",
+      "variant": "emphasis",
+      "role": "main"
+    },
+    {
+      "id": "quota-zero",
+      "from": "quota",
+      "to": "zero",
+      "variant": "security",
+      "role": "branch",
+      "label": "读到 0"
+    },
+    {
+      "id": "quota-match",
+      "from": "quota",
+      "to": "match",
+      "variant": "emphasis",
+      "role": "main",
+      "label": "仍有额度"
+    },
+    {
+      "id": "match-queue",
+      "from": "match",
+      "to": "queue",
+      "variant": "emphasis",
+      "role": "main",
+      "label": "已提交"
+    },
+    {
+      "id": "queue-entered",
+      "from": "queue",
+      "to": "entered",
+      "variant": "emphasis",
+      "role": "main",
+      "label": "三次未见"
+    },
+    {
+      "id": "entered-play",
+      "from": "entered",
+      "to": "play",
+      "variant": "emphasis",
+      "role": "main",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "play-settlement",
+      "from": "play",
+      "to": "settlement",
+      "variant": "emphasis",
+      "role": "main",
+      "label": "看到右下角提示",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "settlement-loading",
+      "from": "settlement",
+      "to": "loading",
+      "variant": "emphasis",
+      "role": "main",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "loading-town",
+      "from": "loading",
+      "to": "town",
+      "variant": "emphasis",
+      "role": "main"
+    },
+    {
+      "id": "town-again",
+      "from": "town",
+      "to": "again",
+      "variant": "emphasis",
+      "role": "main",
+      "label": "可再排"
+    },
+    {
+      "id": "again-home",
+      "from": "again",
+      "to": "home",
+      "variant": "dashed",
+      "role": "return",
+      "fromSide": "left",
+      "toSide": "left",
+      "label": "回到入口"
+    },
+    {
+      "id": "zero-done",
+      "from": "zero",
+      "to": "done",
+      "variant": "security",
+      "role": "branch",
+      "label": "确认归零",
+      "fromSide": "right",
+      "toSide": "right"
+    },
+    {
+      "id": "town-done",
+      "from": "town",
+      "to": "done",
+      "variant": "security",
+      "role": "branch",
+      "label": "打满所选局数",
+      "fromSide": "bottom",
+      "toSide": "left"
+    },
+    {
+      "id": "cutoff-done",
+      "from": "cutoff",
+      "to": "done",
+      "variant": "security",
+      "role": "branch",
+      "label": "到点",
+      "fromSide": "bottom",
+      "toSide": "top",
+      "route": "straight"
+    },
+    {
+      "id": "done-after",
+      "from": "done",
+      "to": "after",
+      "variant": "dashed",
+      "role": "branch",
+      "label": "已配置且队列成功",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "launch-waiting",
+      "from": "launch",
+      "to": "launch-wait",
+      "variant": "emphasis",
+      "role": "main"
+    },
+    {
+      "id": "launch-window-ready",
+      "from": "launch-wait",
+      "to": "launch-ready",
+      "variant": "emphasis",
+      "role": "main"
+    },
+    {
+      "id": "launch-only-done",
+      "from": "launch-ready",
+      "to": "launch-only",
+      "variant": "emphasis",
+      "role": "main",
+      "label": "仅启动"
+    },
+    {
+      "id": "launch-with-tasks",
+      "from": "launch-ready",
+      "to": "connect",
+      "variant": "emphasis",
+      "role": "main",
+      "label": "还有任务"
+    },
+    {
+      "id": "launch-stop",
+      "from": "launch-wait",
+      "to": "launch-failed",
+      "variant": "security",
+      "role": "error",
+      "label": "失败／取消"
+    },
+    {
+      "id": "manual-connection",
+      "from": "manual-game",
+      "to": "connect",
+      "variant": "dashed",
+      "role": "branch",
+      "label": "未勾启动且门禁通过"
+    },
+    {
+      "id": "connection-agent",
+      "from": "connect",
+      "to": "powershell",
+      "variant": "emphasis",
+      "role": "main"
+    },
+    {
+      "id": "environment-schedule",
+      "from": "powershell",
+      "to": "scheduled",
+      "variant": "emphasis",
+      "role": "main",
+      "label": "已安装 7"
+    },
+    {
+      "id": "schedule-account",
+      "from": "scheduled",
+      "to": "account-gate",
+      "variant": "emphasis",
+      "role": "main",
+      "label": "登录／换号",
+      "fromSide": "bottom",
+      "toSide": "top",
+      "route": "drop"
+    },
+    {
+      "id": "schedule-royale",
+      "from": "scheduled",
+      "to": "royale-gate",
+      "variant": "dashed",
+      "role": "branch",
+      "label": "已手动登录",
+      "fromSide": "left",
+      "toSide": "left"
+    },
+    {
+      "id": "account-failed",
+      "from": "account-load",
+      "to": "account-abort",
+      "variant": "security",
+      "role": "error",
+      "label": "任一阶段失败"
+    },
+    {
+      "id": "account-royale",
+      "from": "login-done",
+      "to": "royale-gate",
+      "variant": "emphasis",
+      "role": "branch",
+      "label": "若勾选吃鸡",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "after-game-close",
+      "from": "after",
+      "to": "close-game",
+      "variant": "dashed",
+      "role": "branch",
+      "label": "选关闭无界且门禁通过",
+      "fromSide": "bottom",
+      "toSide": "top",
+      "route": "drop"
+    },
+    {
+      "id": "close-request",
+      "from": "close-game",
+      "to": "close-wait",
+      "variant": "emphasis",
+      "role": "main"
+    },
+    {
+      "id": "close-has-prompt",
+      "from": "close-wait",
+      "to": "close-confirm",
+      "variant": "emphasis",
+      "role": "main"
+    },
+    {
+      "id": "close-confirm-exited",
+      "from": "close-confirm",
+      "to": "close-done",
+      "variant": "emphasis",
+      "role": "branch"
+    },
+    {
+      "id": "close-request-failed",
+      "from": "close-game",
+      "to": "close-abort",
+      "variant": "security",
+      "role": "error",
+      "label": "任一关闭阶段失败"
+    },
+    {
+      "id": "close-still-running",
+      "from": "close-confirm",
+      "to": "close-timeout",
+      "variant": "emphasis",
+      "role": "branch",
+      "label": "15秒仍存活"
+    },
+    {
+      "id": "close-no-force",
+      "from": "close-timeout",
+      "to": "close-abort",
+      "variant": "security",
+      "role": "error",
+      "label": "正常关闭"
+    },
+    {
+      "id": "close-selected-force",
+      "from": "close-timeout",
+      "to": "close-force",
+      "variant": "emphasis",
+      "role": "branch",
+      "label": "启用强制"
+    },
+    {
+      "id": "close-force-done",
+      "from": "close-force",
+      "to": "close-done",
+      "variant": "emphasis",
+      "role": "return"
+    },
+    {
+      "id": "session-stage-0",
+      "from": "account-load",
+      "to": "account-state",
+      "variant": "emphasis",
+      "role": "main"
+    },
+    {
+      "id": "session-stage-1",
+      "from": "account-state",
+      "to": "verify-before-login",
+      "variant": "emphasis",
+      "role": "main"
+    },
+    {
+      "id": "session-stage-2",
+      "from": "verify-before-login",
+      "to": "initial-recovery",
+      "variant": "emphasis",
+      "role": "main"
+    },
+    {
+      "id": "session-stage-3",
+      "from": "initial-recovery",
+      "to": "announcement",
+      "variant": "emphasis",
+      "role": "main",
+      "fromSide": "bottom",
+      "toSide": "top",
+      "route": "straight"
+    },
+    {
+      "id": "session-stage-4",
+      "from": "announcement",
+      "to": "account-menu",
+      "variant": "emphasis",
+      "role": "main"
+    },
+    {
+      "id": "session-stage-5",
+      "from": "account-menu",
+      "to": "account-exit-menu",
+      "variant": "emphasis",
+      "role": "main"
+    },
+    {
+      "id": "session-stage-6",
+      "from": "account-exit-menu",
+      "to": "account-return-login",
+      "variant": "emphasis",
+      "role": "main"
+    },
+    {
+      "id": "session-stage-7",
+      "from": "account-return-login",
+      "to": "account-switch",
+      "variant": "emphasis",
+      "role": "main",
+      "fromSide": "bottom",
+      "toSide": "top",
+      "route": "straight"
+    },
+    {
+      "id": "session-stage-8",
+      "from": "account-switch",
+      "to": "switch-confirm",
+      "variant": "emphasis",
+      "role": "main"
+    },
+    {
+      "id": "session-stage-9",
+      "from": "switch-confirm",
+      "to": "account-title",
+      "variant": "emphasis",
+      "role": "main"
+    },
+    {
+      "id": "session-stage-10",
+      "from": "account-title",
+      "to": "sdk-center",
+      "variant": "emphasis",
+      "role": "main"
+    },
+    {
+      "id": "session-stage-11",
+      "from": "sdk-center",
+      "to": "login-popup-capture",
+      "variant": "emphasis",
+      "role": "main",
+      "fromSide": "bottom",
+      "toSide": "top",
+      "route": "straight"
+    },
+    {
+      "id": "session-stage-12",
+      "from": "password-mode",
+      "to": "fill-credentials",
+      "variant": "emphasis",
+      "role": "main"
+    },
+    {
+      "id": "session-stage-13",
+      "from": "fill-credentials",
+      "to": "submit-login",
+      "variant": "emphasis",
+      "role": "main"
+    },
+    {
+      "id": "session-stage-14",
+      "from": "submit-login",
+      "to": "verify-manual",
+      "variant": "emphasis",
+      "role": "main"
+    },
+    {
+      "id": "session-stage-15",
+      "from": "verify-manual",
+      "to": "server-open",
+      "variant": "emphasis",
+      "role": "main",
+      "fromSide": "bottom",
+      "toSide": "top",
+      "route": "straight"
+    },
+    {
+      "id": "session-stage-16",
+      "from": "server-open",
+      "to": "server-select",
+      "variant": "emphasis",
+      "role": "main"
+    },
+    {
+      "id": "session-stage-17",
+      "from": "server-select",
+      "to": "server-confirm",
+      "variant": "emphasis",
+      "role": "main"
+    },
+    {
+      "id": "session-stage-18",
+      "from": "server-confirm",
+      "to": "game-connect",
+      "variant": "emphasis",
+      "role": "main"
+    },
+    {
+      "id": "session-stage-19",
+      "from": "game-connect",
+      "to": "character-select",
+      "variant": "emphasis",
+      "role": "main",
+      "fromSide": "bottom",
+      "toSide": "top",
+      "route": "straight"
+    },
+    {
+      "id": "session-stage-20",
+      "from": "character-select",
+      "to": "enter-world",
+      "variant": "emphasis",
+      "role": "main"
+    },
+    {
+      "id": "session-stage-21",
+      "from": "enter-world",
+      "to": "default-scene",
+      "variant": "emphasis",
+      "role": "main"
+    },
+    {
+      "id": "session-stage-22",
+      "from": "default-scene",
+      "to": "promotion",
+      "variant": "emphasis",
+      "role": "main"
+    },
+    {
+      "id": "session-stage-23",
+      "from": "promotion",
+      "to": "world-check",
+      "variant": "emphasis",
+      "role": "main",
+      "fromSide": "bottom",
+      "toSide": "top",
+      "route": "straight"
+    },
+    {
+      "id": "session-stage-24",
+      "from": "world-check",
+      "to": "login-done",
+      "variant": "emphasis",
+      "role": "main"
+    },
+    {
+      "id": "queue-scope",
+      "from": "queue-start",
+      "to": "check-scope",
+      "variant": "emphasis",
+      "role": "main"
+    },
+    {
+      "id": "scope-online",
+      "from": "check-scope",
+      "to": "fetch-server",
+      "variant": "emphasis",
+      "role": "main",
+      "label": "需要"
+    },
+    {
+      "id": "fetch-state",
+      "from": "fetch-server",
+      "to": "server-state",
+      "variant": "emphasis",
+      "role": "main"
+    },
+    {
+      "id": "scope-offline",
+      "from": "check-scope",
+      "to": "guard-pass",
+      "variant": "dashed",
+      "role": "branch",
+      "label": "仅清理／诊断等",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "server-open",
+      "from": "server-state",
+      "to": "guard-pass",
+      "variant": "emphasis",
+      "role": "main",
+      "label": "开放",
+      "fromSide": "left",
+      "toSide": "right"
+    },
+    {
+      "id": "server-blocked",
+      "from": "server-state",
+      "to": "guard-mail",
+      "variant": "security",
+      "role": "error",
+      "label": "维护／未知",
+      "fromSide": "right",
+      "toSide": "top"
+    },
+    {
+      "id": "mail-stop",
+      "from": "guard-mail",
+      "to": "guard-stop",
+      "variant": "security",
+      "role": "error",
+      "label": "成功或失败"
+    },
+    {
+      "id": "guard-launch",
+      "from": "guard-pass",
+      "to": "launch",
+      "variant": "emphasis",
+      "role": "main",
+      "label": "勾选启动"
+    },
+    {
+      "id": "account-gate-open",
+      "from": "account-gate",
+      "to": "account-load",
+      "variant": "emphasis",
+      "role": "main",
+      "label": "开放",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "account-gate-blocked",
+      "from": "account-gate",
+      "to": "account-gate-stop",
+      "variant": "security",
+      "role": "error",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "royale-gate-open",
+      "from": "royale-gate",
+      "to": "window-bound",
+      "variant": "emphasis",
+      "role": "main",
+      "label": "开放",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "royale-gate-blocked",
+      "from": "royale-gate",
+      "to": "royale-gate-stop",
+      "variant": "security",
+      "role": "error",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "check-cancel",
+      "from": "queue-start",
+      "to": "check-cancelled",
+      "label": "检查中取消",
+      "variant": "security",
+      "role": "error",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "signin-step-0",
+      "from": "signin-gate",
+      "to": "signin-start",
+      "variant": "emphasis",
+      "role": "main",
+      "label": "开放"
+    },
+    {
+      "id": "signin-step-1",
+      "from": "signin-start",
+      "to": "signin-dismiss",
+      "variant": "emphasis",
+      "role": "main"
+    },
+    {
+      "id": "signin-step-2",
+      "from": "signin-dismiss",
+      "to": "signin-open",
+      "variant": "emphasis",
+      "role": "main"
+    },
+    {
+      "id": "signin-step-3",
+      "from": "signin-open",
+      "to": "signin-category",
+      "variant": "emphasis",
+      "role": "main"
+    },
+    {
+      "id": "signin-step-4",
+      "from": "signin-category",
+      "to": "signin-top",
+      "variant": "emphasis",
+      "role": "main"
+    },
+    {
+      "id": "signin-step-5",
+      "from": "signin-top",
+      "to": "signin-scan",
+      "variant": "emphasis",
+      "role": "main"
+    },
+    {
+      "id": "signin-step-6",
+      "from": "signin-scan",
+      "to": "signin-daily-state",
+      "variant": "emphasis",
+      "role": "main"
+    },
+    {
+      "id": "signin-step-7",
+      "from": "signin-daily-state",
+      "to": "signin-draw",
+      "variant": "emphasis",
+      "role": "main"
+    },
+    {
+      "id": "signin-step-8",
+      "from": "signin-draw",
+      "to": "signin-daily-result",
+      "variant": "emphasis",
+      "role": "main"
+    },
+    {
+      "id": "signin-step-9",
+      "from": "signin-daily-result",
+      "to": "signin-red-menu",
+      "variant": "emphasis",
+      "role": "main"
+    },
+    {
+      "id": "signin-step-10",
+      "from": "signin-red-menu",
+      "to": "signin-title",
+      "variant": "emphasis",
+      "role": "main"
+    },
+    {
+      "id": "signin-step-11",
+      "from": "signin-title",
+      "to": "signin-ready",
+      "variant": "emphasis",
+      "role": "main",
+      "label": "同名标题"
+    },
+    {
+      "id": "signin-step-12",
+      "from": "signin-ready",
+      "to": "signin-claim",
+      "variant": "emphasis",
+      "role": "main"
+    },
+    {
+      "id": "signin-step-13",
+      "from": "signin-claim",
+      "to": "signin-reward-close",
+      "variant": "emphasis",
+      "role": "main"
+    },
+    {
+      "id": "signin-step-14",
+      "from": "signin-reward-close",
+      "to": "signin-claim-result",
+      "variant": "emphasis",
+      "role": "main"
+    },
+    {
+      "id": "signin-step-15",
+      "from": "signin-claim-result",
+      "to": "signin-scroll",
+      "variant": "emphasis",
+      "role": "main"
+    },
+    {
+      "id": "signin-step-16",
+      "from": "signin-scroll",
+      "to": "signin-settle",
+      "variant": "emphasis",
+      "role": "main"
+    },
+    {
+      "id": "signin-step-17",
+      "from": "signin-settle",
+      "to": "signin-notice",
+      "variant": "emphasis",
+      "role": "main"
+    },
+    {
+      "id": "signin-step-18",
+      "from": "signin-notice",
+      "to": "signin-bottom",
+      "variant": "emphasis",
+      "role": "main"
+    },
+    {
+      "id": "signin-step-19",
+      "from": "signin-bottom",
+      "to": "signin-exit",
+      "variant": "emphasis",
+      "role": "main"
+    },
+    {
+      "id": "signin-step-20",
+      "from": "signin-exit",
+      "to": "signin-done",
+      "variant": "emphasis",
+      "role": "main"
+    },
+    {
+      "id": "signin-maintenance",
+      "from": "signin-gate",
+      "to": "signin-guard-stop",
+      "variant": "security",
+      "role": "error"
+    },
+    {
+      "id": "signin-any-failure",
+      "from": "signin-start",
+      "to": "signin-abort",
+      "variant": "security",
+      "role": "error",
+      "label": "任一步未确认"
+    },
+    {
+      "id": "signin-skip-page",
+      "from": "signin-ready",
+      "to": "signin-skip",
+      "variant": "dashed",
+      "role": "branch"
+    },
+    {
+      "id": "signin-skip-scan",
+      "from": "signin-skip",
+      "to": "signin-scroll",
+      "variant": "emphasis",
+      "role": "main",
+      "fromSide": "left",
+      "toSide": "top"
+    },
+    {
+      "id": "signin-information-entry",
+      "from": "signin-title",
+      "to": "signin-info-select",
+      "variant": "dashed",
+      "role": "branch"
+    },
+    {
+      "id": "signin-information-content",
+      "from": "signin-info-select",
+      "to": "signin-info-content",
+      "variant": "emphasis",
+      "role": "main"
+    },
+    {
+      "id": "signin-information-result",
+      "from": "signin-info-content",
+      "to": "signin-info-result",
+      "variant": "emphasis",
+      "role": "main"
+    },
+    {
+      "id": "signin-information-next",
+      "from": "signin-info-result",
+      "to": "signin-scroll",
+      "variant": "dashed",
+      "role": "branch",
+      "fromSide": "left",
+      "toSide": "left"
+    },
+    {
+      "id": "signin-scroll-failure",
+      "from": "signin-notice",
+      "to": "signin-scroll-stop",
+      "variant": "security",
+      "role": "error"
+    },
+    {
+      "id": "window-bound-next",
+      "from": "window-bound",
+      "to": "window-size",
+      "variant": "emphasis",
+      "role": "main"
+    },
+    {
+      "id": "window-size-next",
+      "from": "window-size",
+      "to": "window-focus",
+      "variant": "emphasis",
+      "role": "main"
+    },
+    {
+      "id": "window-focus-next",
+      "from": "window-focus",
+      "to": "window-ready",
+      "variant": "emphasis",
+      "role": "main"
+    },
+    {
+      "id": "window-enter-royale",
+      "from": "window-ready",
+      "to": "home",
+      "variant": "emphasis",
+      "role": "main",
+      "label": "通过",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "window-cancel",
+      "from": "window-focus",
+      "to": "window-cancelled",
+      "variant": "security",
+      "role": "error",
+      "label": "停止"
+    },
+    {
+      "id": "window-fail",
+      "from": "window-ready",
+      "to": "window-failed",
+      "variant": "security",
+      "role": "error",
+      "label": "任一步失败"
+    },
+    {
+      "id": "login-popup-main",
+      "from": "login-popup-capture",
+      "to": "password-mode",
+      "variant": "emphasis",
+      "role": "main",
+      "fromSide": "bottom",
+      "toSide": "top",
+      "route": "straight"
+    },
+    {
+      "id": "login-popup-fallback",
+      "from": "login-popup-capture",
+      "to": "login-popup-foreground",
+      "variant": "default",
+      "role": "branch",
+      "fromSide": "left",
+      "toSide": "right"
+    },
+    {
+      "id": "login-popup-recognize",
+      "from": "login-popup-foreground",
+      "to": "password-mode",
+      "variant": "emphasis",
+      "role": "branch",
+      "fromSide": "bottom",
+      "toSide": "left"
+    },
+    {
+      "id": "login-popup-fallback-stop",
+      "from": "login-popup-foreground",
+      "to": "login-popup-stop",
+      "variant": "security",
+      "role": "error",
+      "fromSide": "left",
+      "toSide": "right"
+    },
+    {
+      "id": "launch-device-error",
+      "from": "launch-wait",
+      "to": "launch-device-recovery",
+      "variant": "default",
+      "role": "branch",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "launch-device-ready",
+      "from": "launch-device-recovery",
+      "to": "launch-ready",
+      "variant": "emphasis",
+      "role": "branch",
+      "fromSide": "right",
+      "toSide": "bottom"
+    },
+    {
+      "id": "launch-device-stop",
+      "from": "launch-device-recovery",
+      "to": "launch-failed",
+      "variant": "security",
+      "role": "error",
+      "fromSide": "left",
+      "toSide": "right"
+    },
+    {
+      "id": "connect-busy",
+      "from": "game-connect",
+      "to": "game-busy",
+      "fromSide": "top",
+      "toSide": "bottom",
+      "role": "branch",
+      "variant": "default"
+    },
+    {
+      "id": "connect-busy-retry",
+      "from": "game-busy",
+      "to": "game-connect",
+      "fromSide": "right",
+      "toSide": "right",
+      "route": "outside-right",
+      "role": "return",
+      "variant": "dashed"
+    },
+    {
+      "id": "connect-busy-stop",
+      "from": "game-busy",
+      "to": "game-busy-stop",
+      "fromSide": "left",
+      "toSide": "right",
+      "role": "error",
+      "variant": "security"
+    },
+    {
+      "id": "signin-to-tea",
+      "from": "signin-done",
+      "to": "tea-entry",
+      "fromSide": "bottom",
+      "toSide": "top",
+      "variant": "default",
+      "role": "branch"
+    },
+    {
+      "id": "tea-drink-end",
+      "from": "tea-drink",
+      "to": "tea-returned",
+      "variant": "default"
+    },
+    {
+      "id": "tea-entry-failed",
+      "from": "tea-entry",
+      "to": "tea-report-failed",
+      "fromSide": "bottom",
+      "toSide": "top",
+      "variant": "security",
+      "role": "error"
+    },
+    {
+      "id": "tea-drink-failed",
+      "from": "tea-drink",
+      "to": "tea-report-failed",
+      "fromSide": "bottom",
+      "toSide": "left",
+      "variant": "security",
+      "role": "error"
+    },
+    {
+      "id": "tea-to-mas-close",
+      "from": "tea-returned",
+      "to": "mas-close-select",
+      "fromSide": "bottom",
+      "toSide": "top",
+      "variant": "default"
+    },
+    {
+      "id": "mas-close-more",
+      "from": "mas-close-select",
+      "to": "mas-close-next-user",
+      "variant": "dashed",
+      "role": "branch"
+    },
+    {
+      "id": "mas-close-last",
+      "from": "mas-close-select",
+      "to": "mas-close-normal",
+      "variant": "default"
+    },
+    {
+      "id": "mas-close-result",
+      "from": "mas-close-normal",
+      "to": "mas-close-done",
+      "variant": "default"
+    },
+    {
+      "id": "mas-close-timeout",
+      "from": "mas-close-normal",
+      "to": "mas-close-fail",
+      "variant": "security",
+      "role": "error",
+      "fromSide": "bottom",
+      "toSide": "left"
+    },
+    {
+      "from": "close-wait",
+      "to": "close-done",
+      "role": "branch",
+      "variant": "dashed",
+      "fromSide": "top",
+      "toSide": "top",
+      "route": "auto",
+      "label": "原进程已退出",
+      "id": "close-without-prompt-exits"
+    },
+    {
+      "from": "close-wait",
+      "to": "close-timeout",
+      "role": "error",
+      "variant": "security",
+      "fromSide": "bottom",
+      "toSide": "left",
+      "id": "close-no-live-window-timeout"
+    },
+    {
+      "from": "tea-entry",
+      "to": "tea-claim",
+      "variant": "default",
+      "fromSide": "left",
+      "toSide": "right",
+      "id": "tea-entry-claim"
+    },
+    {
+      "from": "tea-claim",
+      "to": "tea-choice",
+      "variant": "default",
+      "fromSide": "left",
+      "toSide": "right",
+      "id": "tea-claim-choice"
+    },
+    {
+      "from": "tea-choice",
+      "to": "tea-drink",
+      "role": "branch",
+      "variant": "dashed",
+      "fromSide": "bottom",
+      "toSide": "top",
+      "id": "tea-choice-drink"
+    },
+    {
+      "from": "tea-choice",
+      "to": "tea-scan",
+      "role": "branch",
+      "variant": "dashed",
+      "id": "tea-choice-scan"
+    },
+    {
+      "from": "tea-choice",
+      "to": "tea-returned",
+      "role": "branch",
+      "variant": "dashed",
+      "fromSide": "bottom",
+      "toSide": "top",
+      "route": "straight",
+      "label": "无后续步骤",
+      "id": "tea-choice-return"
+    },
+    {
+      "from": "tea-scan",
+      "to": "tea-returned",
+      "variant": "default",
+      "id": "tea-scan-return"
+    },
+    {
+      "from": "tea-claim",
+      "to": "tea-report-failed",
+      "role": "error",
+      "variant": "security",
+      "fromSide": "bottom",
+      "toSide": "top",
+      "id": "tea-claim-failed"
+    },
+    {
+      "from": "tea-scan",
+      "to": "tea-scan-error",
+      "role": "error",
+      "variant": "security",
+      "fromSide": "bottom",
+      "toSide": "top",
+      "id": "tea-scan-failed"
+    }
+  ],
+  "semanticChecks": {
+    "allowedRoots": [
+      "queue-start",
+      "close-game",
+      "cutoff",
+      "update-check",
+      "manual-game",
+      "signin-gate"
+    ],
+    "allowedTerminals": [
+      "install-guide",
+      "after",
+      "update-failed",
+      "update-restart",
+      "launch-only",
+      "launch-failed",
+      "account-abort",
+      "close-done",
+      "close-abort",
+      "guard-stop",
+      "account-gate-stop",
+      "royale-gate-stop",
+      "check-cancelled",
+      "signin-guard-stop",
+      "signin-abort",
+      "signin-scroll-stop",
+      "window-cancelled",
+      "window-failed",
+      "login-popup-stop",
+      "game-busy-stop",
+      "tea-report-failed",
+      "mas-close-next-user",
+      "mas-close-done",
+      "mas-close-fail",
+      "tea-scan-error"
+    ],
+    "requiredEdges": [
+      {
+        "from": "settlement",
+        "to": "loading"
+      },
+      {
+        "from": "loading",
+        "to": "town"
+      },
+      {
+        "from": "town",
+        "to": "again"
+      },
+      {
+        "from": "account-load",
+        "to": "account-abort"
+      },
+      {
+        "from": "close-timeout",
+        "to": "close-abort"
+      },
+      {
+        "from": "world-check",
+        "to": "login-done"
+      },
+      {
+        "from": "close-wait",
+        "to": "close-confirm"
+      },
+      {
+        "from": "check-scope",
+        "to": "fetch-server"
+      },
+      {
+        "from": "check-scope",
+        "to": "guard-pass"
+      },
+      {
+        "from": "server-state",
+        "to": "guard-pass"
+      },
+      {
+        "from": "server-state",
+        "to": "guard-mail"
+      },
+      {
+        "from": "guard-mail",
+        "to": "guard-stop"
+      },
+      {
+        "from": "account-gate",
+        "to": "account-load"
+      },
+      {
+        "from": "royale-gate",
+        "to": "window-bound"
+      },
+      {
+        "from": "signin-gate",
+        "to": "signin-guard-stop"
+      },
+      {
+        "from": "signin-start",
+        "to": "signin-abort"
+      },
+      {
+        "from": "signin-exit",
+        "to": "signin-done"
+      },
+      {
+        "from": "signin-title",
+        "to": "signin-info-select"
+      },
+      {
+        "from": "signin-info-result",
+        "to": "signin-scroll"
+      },
+      {
+        "from": "signin-notice",
+        "to": "signin-scroll-stop"
+      },
+      {
+        "from": "window-bound",
+        "to": "window-size"
+      },
+      {
+        "from": "window-size",
+        "to": "window-focus"
+      },
+      {
+        "from": "window-focus",
+        "to": "window-ready"
+      },
+      {
+        "from": "window-focus",
+        "to": "window-cancelled"
+      },
+      {
+        "from": "window-ready",
+        "to": "window-failed"
+      },
+      {
+        "from": "window-ready",
+        "to": "home"
+      },
+      {
+        "from": "sdk-center",
+        "to": "login-popup-capture"
+      },
+      {
+        "from": "login-popup-capture",
+        "to": "password-mode"
+      },
+      {
+        "from": "login-popup-capture",
+        "to": "login-popup-foreground"
+      },
+      {
+        "from": "login-popup-foreground",
+        "to": "password-mode"
+      },
+      {
+        "from": "login-popup-foreground",
+        "to": "login-popup-stop"
+      },
+      {
+        "from": "launch-wait",
+        "to": "launch-device-recovery"
+      },
+      {
+        "from": "launch-device-recovery",
+        "to": "launch-ready"
+      },
+      {
+        "from": "launch-device-recovery",
+        "to": "launch-failed"
+      },
+      {
+        "from": "game-connect",
+        "to": "game-busy"
+      },
+      {
+        "from": "game-busy",
+        "to": "game-connect"
+      },
+      {
+        "from": "game-busy",
+        "to": "game-busy-stop"
+      },
+      {
+        "from": "signin-done",
+        "to": "tea-entry"
+      },
+      {
+        "from": "tea-drink",
+        "to": "tea-returned"
+      },
+      {
+        "from": "tea-entry",
+        "to": "tea-report-failed"
+      },
+      {
+        "from": "tea-drink",
+        "to": "tea-report-failed"
+      },
+      {
+        "from": "tea-returned",
+        "to": "mas-close-select"
+      },
+      {
+        "from": "mas-close-select",
+        "to": "mas-close-next-user"
+      },
+      {
+        "from": "mas-close-select",
+        "to": "mas-close-normal"
+      },
+      {
+        "from": "mas-close-normal",
+        "to": "mas-close-done"
+      },
+      {
+        "from": "mas-close-normal",
+        "to": "mas-close-fail"
+      },
+      {
+        "from": "close-wait",
+        "to": "close-done"
+      },
+      {
+        "from": "close-wait",
+        "to": "close-timeout"
+      },
+      {
+        "from": "tea-entry",
+        "to": "tea-claim"
+      },
+      {
+        "from": "tea-claim",
+        "to": "tea-choice"
+      },
+      {
+        "from": "tea-choice",
+        "to": "tea-drink"
+      },
+      {
+        "from": "tea-choice",
+        "to": "tea-scan"
+      },
+      {
+        "from": "tea-choice",
+        "to": "tea-returned"
+      },
+      {
+        "from": "tea-scan",
+        "to": "tea-returned"
+      },
+      {
+        "from": "tea-claim",
+        "to": "tea-report-failed"
+      },
+      {
+        "from": "tea-scan",
+        "to": "tea-scan-error"
+      }
+    ],
+    "requiredPaths": [
+      {
+        "from": "home",
+        "to": "play"
+      },
+      {
+        "from": "quota",
+        "to": "done"
+      },
+      {
+        "from": "play",
+        "to": "again"
+      },
+      {
+        "from": "launch",
+        "to": "launch-only"
+      },
+      {
+        "from": "account-load",
+        "to": "login-done"
+      },
+      {
+        "from": "close-game",
+        "to": "close-done"
+      },
+      {
+        "from": "queue-start",
+        "to": "launch-only"
+      },
+      {
+        "from": "scheduled",
+        "to": "account-gate"
+      },
+      {
+        "from": "scheduled",
+        "to": "royale-gate"
+      },
+      {
+        "from": "login-done",
+        "to": "royale-gate"
+      },
+      {
+        "from": "signin-gate",
+        "to": "signin-done"
+      },
+      {
+        "from": "royale-gate",
+        "to": "home"
+      }
+    ]
+  },
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "代表服检查与放行依据",
+      "items": [
+        "0.4.3-beta.3 使用定制 MXU 2.8.0-bjx.3。按用户确认的同步维护约定，仅以电信区／唯我独尊作为代表服，不声称逐个查询全服，也不读取账号 CSV 或增加区服设置。",
+        "只请求魔盒 server_state 接口。代表服必须精确匹配大区及服名或主服名，布尔 connect_state=true 且 heat 为字符串6、7、8才放行；繁忙或爆满也算开放。",
+        "connect_state=false 且 heat=3判为维护。请求失败、8秒超时、格式变化、缺服、匹配歧义或状态字段冲突都判为无法确认，不能写成维护。",
+        "启动和预约触发强制新查。普通任务可复用不足60秒的缓存，须核对来源、时间、代表服和正文状态。正文缺失、类型错误、无法解析或状态不明确时新查。",
+        "定时开始本身不联网；等待结束后的下一项游戏任务会检查。单人吃鸡的内部多局循环不是新任务，不在局内持续联网轮询，也不按星期或预计维护结束时刻放行。",
+        "单独关闭无界、运行结束后操作、导出日志、探测游戏窗口、定时开始都豁免；队列含启动无界或任一普通游戏任务则启动前必须检查。"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "中止与邮件",
+      "items": [
+        "维护或无法确认均中止整次剩余队列。原生 Maa 包装节点失败会 PostStop，后续普通任务、关闭、关机和结束后操作都不执行；已经打开的游戏保持原状。",
+        "每次被拦截的运行尝试发送一封邮件，维护与无法确认使用不同标题，正文没有账号、密码或角色名。复用本机 royale-mail.local.json 的收件人及 SMTP 配置，TLS，最多等5秒。",
+        "缺少配置、配置不完整或SMTP失败仍停止；不自动重试，不自动等到开服后重跑。已提交邮件服务器不等于收件箱送达。取消检查返回取消，不伪装为维护。",
+        "检查日志在debug/server-check.log，公开响应缓存在debug/server-status-cache.json。根启动门禁返回20为维护、21为无法确认、22为取消；直接绕过定制MXU调用Maa的外部脚本需自行使用检查节点。"
+      ]
+    },
+    {
+      "dot": "cyan",
+      "title": "登录弹窗截图与表单核验",
+      "items": [
+        "每次截图都核实绑定窗口。主窗口使用原控制器，独立弹窗必须可见、属于同一游戏进程并由绑定窗口拥有，客户区和截图均须为 1920×1080。",
+        "截图前最多等3秒求画面稳定。经核验的密码或安全中心弹窗才可在 FramePool 失败时试 ScreenDC。等前台最多30秒，每100毫秒及恢复前台时复核身份、弹窗和物理客户区。",
+        "前台截图前再次校验弹窗，截图后复查归属、尺寸和前台。连接、截图或核验失败即停止本轮队列，成功得到原尺寸截图后继续识别登录页。",
+        "在已经确认的密码表单中不再查找切换登录模式的文字；提交按钮只在1920×1080画面的中央表单区域匹配。账号输入后重新取图核对密码框和提交按钮，多个真实候选仍停止。",
+        "仅在尚未提交账号的标题页点击登录入口时，游戏客户区或已知同进程弹窗转场会使旧识别失效。继续前重新截图并核对窗口、尺寸及页面。"
+      ]
+    },
+    {
+      "dot": "cyan",
+      "title": "本轮窗口检查与停止规则",
+      "items": [
+        "吃鸡、喝茶饼、领取邮件、大侠之路、切换角色、探测前确认六个入口统一调用BJX_REQUIRE_GAME_WINDOW。图中展开吃鸡路径，其余入口共用同一检查后回到各自原流程；窗口检查统一不表示未完成任务已验收。",
+        "检查只处理当前Controller绑定的合法无界窗口；核对窗口身份并取得该窗口互斥，不读取账号表、不进行OCR、不发送游戏键鼠。恢复为带标题栏的普通窗口，确认物理客户区1920×1080。",
+        "Windows 125%缩放时，旧的逻辑GetClientRect可能读成1536×864；共享测量在临时PMv2线程上下文读取实际像素并恢复原上下文。登录及签到Guard沿用这一读取，游戏内界面缩放要求不因此改变。",
+        "初始化只尝试一次激活合法主窗口或同进程所属弹窗。仍未在前台就最多等30秒，等待每100毫秒检查停止，不向后台发送输入。用户已请求停止则返回取消；窗口、尺寸或等待异常调用PostStop停止整队列。",
+        "这些任务入口不再依赖外部PowerShell模态分辨率提醒；检查通过才进入画面识别。吃鸡入口和退出后的回城路径改成花萼楼→行记两个独立OCR；任一缺失就沿原未命中路径继续检查或等待，不降低两词门槛。未经过退出页的本局等待不能进入回城再匹配路径。额度二次确认和次日01:30截止保持原逻辑。",
+        "已记录的窗口验收：9条DPI断言、11个动作场景和6个流水线绑定检查、7个原生Maa失败传播场景、108个登录状态机测试通过。实机前台等待收到停止后231毫秒结束；该值只代表窗口等待阶段，不代表所有原生动作的停止延迟。",
+        "真实Maa流水线离线回归通过16个OCR用例和9条本局路径约束；旧样本26个单画面、4组连续画面与9条路径约束也通过。旧组合节点在同一裁图的CPU／DirectML、入口／退出后四组对照均失败，修正后的独立节点通过。回放已替换游戏输入，不代表已经实际重新匹配。",
+        "修复资源已在空闲状态重载成功，并未开始任务。本机X:网络盘所在电脑断网；PowerShell最小命令和BJX辅助程序卡在会话默认驱动器初始化，托管线程栈已确认网络盘路径等待。用户要求先完成修复，故实际吃鸡保持停止，未重新提交匹配、未读取当前额度，也未达到上限。网络恢复后仍需验证PowerShell、正式辅助程序和真实匹配。"
+      ]
+    },
+    {
+      "dot": "cyan",
+      "title": "签到的任务顺序与识别边界",
+      "items": [
+        "签到区作为“队列轮到该任务”的独立入口展开；不是强制排在吃鸡之后。普通任务仍按勾选顺序运行，签到也需要启动门禁和本任务前的代表服检查；失败中止整队列。",
+        "图中“若有、若可抽、若已抽、若亮金、若已点”都是条件动作，只有本次画面满足条件才执行。已在花萼楼不再点入口；明确已签不再抽签。",
+        "从花萼楼依次扫描运营活动、新内容、江湖锦囊。后两个分类必须观察到菜单变化；先向上确认到顶，再逐屏处理每日、红点和黄色新标记。标记只在唯一对应菜单文字时使用；等待某项遮挡恢复时，每帧也记住其他可映射通知，最多8秒不输入或滚动，恢复后菜单连续两帧稳定才用当前坐标处理。",
+        "黄色新标记的菜单要逐个打开后再查内部奖励，包含月度充消／通宝回馈的只读查看。每个菜单只访问一次，不点购买、充值、付费补签等按钮；安全验证、消费确认或窗口变化等异常停止。",
+        "像素和文字来自同一张1920×1080截图。排除感恩回馈和月度充消后，只接受完整“点击领取／签到领取／一键签到”白名单且亮金；灰色不点击。红点须有实心暖红圆核；新徽标还需至少20%亮金像素，触及菜单识别区域边界的裁切色块不采用。仅唯一白花选中时才排除文字框内部且距右端超过40像素的红／黄描边伪标记；保留右侧真红点、文字右端真新、缺字和选中歧义，不改变未知标记的保护。",
+        "仅新内容和江湖锦囊允许异名资讯只读核实：唯一选中菜单须为原OCR对象且有白色四瓣证据，与点前菜单框中心同行不超过20像素、水平重叠至少60%，名称精确匹配或满足已证明的新徽标粘字规则。连续两帧间隔300毫秒确认相同选中项、稳定正文标题和至少两行说明，最长等8秒。",
+        "通常正文必须唯一标题；江湖锦囊的安全中心专用“安全＋绑定社交平台”精确双标题，并仅在同位置菜单允许“安全中→安全中心”漏字修复。只确认查看，不点绑定或安全设置；出现任何领取／签到／抽签文字就留未确认，不能以资讯核实授权领取。",
+        "签到单项只处理当前角色。AUTO-MAS 可以按已配置的账号逐个运行登录、签到和喝茶饼，登录任务负责切换并核对身份。"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "签到等待、循环与完成证据",
+      "items": [
+        "默认整个任务300秒；内部支持30至600秒。打开花萼楼后最多观察20秒；普通页面与反馈上限8秒。每次输入前仍核对窗口、前台和停止。",
+        "每次上／下滚为250像素、800毫秒。滚后共用20秒期限，两帧须确认同一顺序和稳定行中心；至少三行同名匹配、位移不超过8像素时，各帧允许一条未匹配行。每个方向最多24次，连续两次未动才认定顶或底。",
+        "滚动期间保留已能唯一识别的通知；两帧菜单稳定后合并其标记，再等待被遮挡的文字恢复，使用当前坐标。下滚中确认的未查看项消失、前后菜单无重叠、稳定后标记仍未核实或菜单长期不稳定时停止。",
+        "可抽签筒仅点一次；点击后至少观察6秒动画，结果等待最多20秒，期间优先处理延迟奖励。必须在已知每日页持续看到每日签到菜单并连续两帧确认红点消失，才认可完成。每页活动最多12次领取，同一位置按钮仅试一次。",
+        "抽签和活动领奖共用关闭流程。首次点击前，若同一奖励标题下同一明确关闭提示移出位置容差，就在新位置重新核对，连续至少两帧且稳定满1秒才点击。普通提示只点一次。移动不会重置8秒关闭期限。",
+        "点击后若仍为同一奖励标题和同一位置的提示，最多共点3次，每次间隔至少1秒。连续两帧同时看不到奖励和提示才继续。达到时限仍不能核实关闭则停止。活动领取由奖励文字，或同一活动页连续两帧看到原按钮消失或变灰来确认。",
+        "精确同名标题首帧没有按钮不代表资讯完成：正文至少两条不同内容且一条至少8字，身份与正文连续稳定1.2秒，最多等8秒。正文仅为稳定指纹按同行中心差≤12像素合并、去标点空白；领取控件仍逐帧以原始完整文字检查。仅标题、正文加载或持续变化超时都停止。",
+        "已领取／已签到、明确等级限制且按钮未亮、有完整稳定正文且无免费控件的资讯页等可跳过；精确独立的立即领取／领取奖励／一键领取等未知控件不因长说明或通知消失而忽略。只剩灰色且证据不足、标记未对应、点击后仍亮金等情况留未确认记录或失败。收尾必须识别HUD、每日已核实且无未确认项。",
+        "可抽状态需要已知花萼楼、唯一每日菜单和红点、气运值与累签锚点，以及签筒棕色筒身、金色筒沿和左右签片的颜色几何证据；缺证据不猜点签筒。",
+        "按 Esc 后，顶部固定范围若把花萼楼与行记识别成一行，分别重读四个顶部标记。仍须确认花萼楼页面消失、主界面标记至少命中三项。"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "两项活动固定排除领取",
+      "items": [
+        "确认内容区精确为感恩回馈或月度充消后，优先按用户要求跳过领取，只查看页面；无论按钮金色、灰色、有多少奖励，都不点击。",
+        "这两项不计入本次领取数量；已访问后不因残留红点或新标记重复打开。不再判断消费额、奖励档位、批领完成或二次确认。",
+        "其他活动继续普通白名单和反馈核实。两项排除也须先确认页面身份，不能因相近文字或无法识别页面就放行；任何消费确认仍停止，不自动选择来源不明的领奖弹框。"
+      ]
+    },
+    {
+      "dot": "violet",
+      "title": "此前签到实测与未验收路径（11月13日）",
+      "items": [
+        "0.4.3-beta.3为本地候选，尚未以本图声明发布。滚动修正阶段已签到账号两轮分别领取同歌万重山1项和0项；修正后的每日签筒、延迟奖励关闭和红点确认已在新增账号实际通过。",
+        "最终155场景规则重新启动游戏后于16:18完成登录，自动点击花萼楼；16:20完成整轮，感恩只查看后继续两分类并返回主界面，计0项。随后完整复跑也0项，无手动入口或代领。月度本次无通知未再打开；其不同状态由五个真实排除页回放验证零点击、零计数。",
+        "离线通过155个签到场景、108个登录场景；176张真实图的1234项生产视觉断言、431项样本期望、39项合成视觉断言；6个真实OCR生产流程回放与6个真实Agent隔离失败传播场景。模拟和回放不能代替真实按钮点击。",
+        "两种本人HUD、从旧会话花萼楼开始及目标首次进入后的花萼楼关闭，均已实际观察；关闭后继续身份核实。花萼楼增强OCR还以三张原图确认唯一精确文字，最终原生入口实点也已通过。协议人工等待60秒超时与失焦30秒停止均已验证，保护条件未撤销。新人一键签到真实点击尚未验收。",
+        "其他分辨率、界面缩放、后续新增活动和长期无人值守未验证。"
+      ]
+    },
+    {
+      "dot": "cyan",
+      "title": "任务顺序与启动方式",
+      "items": [
+        "图中展示推荐顺序，普通任务仍按实际勾选与列表顺序执行。开始按钮和预约触发先过自动门禁，再执行启动无界预任务、已配置的其他前置程序、连接窗口、普通任务。",
+        "只勾启动无界时，窗口就绪即完成；同时勾选普通任务时，再连接窗口并运行后续任务。没勾启动时可直接连接手动打开的游戏。 启动预任务先于普通的定时开始等待；不是等到定时时刻才拉起游戏。",
+        "安装目录优先用任务选项，留空读取本机 config/game.local.json。外层最多查找8层／2048目录；命中标准安装后不扫描其中的资源、插件和userdata，并列多份安装会报错。",
+        "支持安装根目录、bin64_m目录和准确EXE；不跟随目录链接，不把旗舰版当作无界。新建进程前备份并修改窗口尺寸设置，已有进程只调整窗口。",
+        "保留普通标题栏和窗口按钮，客户区实测1920×1080；显示器仅1920×1080时，带边框窗口的外框可能超出底边。",
+        "停止启动等待只取消等待，不关闭已经打开的游戏。多进程、路径不符、窗口异常或超时都不能继续后续任务。",
+        "启动检查只确认同一已核验无界进程的“GPU设备移除了”错误。最多等原进程退出8秒，只有退出后才在当前启动预算内启动一次；原进程仍在或刚启动又发生相同错误时停止。"
+      ]
+    },
+    {
+      "dot": "cyan",
+      "title": "登录路线的条件动作",
+      "items": [
+        "带“若”“按需”的节点只在当前截图命中其条件时执行；页面已越过该阶段时保留当前画面继续核实。动作之后重新截图，不盲点尚未出现的页面。",
+        "每次截图先检查明确登录失败、协议和验证码。只在完整协议句与唯一同意／不同意按钮位置共同符合时进入人工等待；不自动选择、不填密码。验证码和协议连续出现共享同一等待额度。",
+        "顶部四标记中三和底部本人角色名都要通过，且账号已提交、区服已选、角色已点选并进入，才允许后续任务。",
+        "登录开始时可关闭一次遗留的“该账号正在游戏中，请稍后再试”提示。提交账号后，仅已尝试进入已核对区服且尚未选角色时关闭提示，等12秒后在原区服点一次登录游戏。占用持续、提示再次出现或区服无法确认时停止。",
+        "已认证、已选区服和角色并确认进入后，仍要求顶部四个独立标记至少三个。全图遗漏角色名时，在同帧底部本人栏复读姓名和血量，姓名须与账号表完全一致。"
+      ]
+    },
+    {
+      "dot": "violet",
+      "title": "账号与验证边界",
+      "items": [
+        "CSV 行号不含表头，默认第一条记录；一行一个账号/区服/角色。只读本机资料，不修改账号表，不轮询所有账号。",
+        "登录和切换账号使用同一套核实流程；已在主界面也先退出旧账号，不把当前在线状态当作登录成功。",
+        "普通登录默认180秒；人工验证／协议确认默认300秒，可设30至1800秒。连续验证码与协议切换不重置人工额度，页面消失后补回普通预算并保留提交状态，绝不重填密码；超时或取消停止整队列。",
+        "未提交账号时，已识别的设置页、选服页、角色页各只尝试关闭一次；旧角色缺资源的进入确认先点取消。公告需同时识别游戏公告和更新日志才关闭一次。",
+        "主界面先点菜单（没有菜单文字则按Esc）。完整菜单的退出目标要稳定至少两帧和600毫秒才点击；没有反馈时最多3次，间隔至少2秒。看到返回角色／返回登录完整选项后不再重试退出，只点一次返回登录。SDK安全中心出现时点其他方式登录。",
+        "默认扫码登录页若有密码登录入口，可切换到密码方式；提交后的安全验证只等待人工处理。密码只提交一次，不自动重试错误密码。",
+        "密码窗口的预填账号先被覆盖，再刷新识别密码框。已观察的密码窗口、公告和关闭按钮位置必须结合对应页面特征使用，不作任意画面盲点。",
+        "服务器按完整名称匹配，只允许已观察到的前缀装饰和括号角色数；支持单服名或大区/服务器。必须先按名称选服，才可确认选择或进入角色页。",
+        "选中指定角色后再次核对名字再点进入；缺离线场景资源时选返回默认场景。热点推送按空白提示关闭；花萼楼必须左上标题＋左侧三个分类的四个唯一位置锚点齐全才点右上X，最多8秒且受普通总期限限制，连续两帧四类锚点全消失才继续。初始旧角色与目标进入阶段各只关一次，再现或关闭失败均停止，认证／区服／角色核对不能省略。",
+        "同帧顶部固定区域四个完整HUD字至少三个，另要求本人名字精确一致：可在底部中央；或左上头像姓名区域，同时唯一合法血量分数和正整数等级。场景或队伍名字不算。任一完整顶部标记，或同窗口唯一左上姓名＋合法血量候选，只触发同图四区补OCR；候选本身不代表主界面或身份。Main已三取四且左上等级区域完全缺字时才补唯一正整数，不覆盖冲突。",
+        "密码不进入任务参数、命令行、剪贴板或 Maa 输入日志。账号表与登录过程的画面/OCR资料仍只留在本机。",
+        "不明确或重复目标、窗口身份或物理尺寸变化都会停止。登录、签到和退出确认共用物理像素测量，临时采用PMv2后恢复原线程DPI上下文；不把Windows缩放后的逻辑尺寸当作客户区像素。每次输入要求合法游戏或同进程所属SDK弹窗在前台；失焦最多等30秒，每100毫秒检查停止，期间不输入，恢复后继续原动作。",
+        "Main已三取四但仍缺花萼楼时，从同张原图[1300,60,110,40]灰度化、3倍高质量双三次放大并加18像素黑边；只接受唯一精确“花萼楼”且完整框落在放大内容区的同窗结果，再逆变换回原坐标。不用错字别名、不猜按钮位置、不覆盖已有证据。"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "关闭任务与结束后操作",
+      "items": [
+        "关闭无界是独立任务，可以单独勾选；需要做完吃鸡再关闭时，把它放在列表末尾。它只针对当前绑定并通过身份检查的无界进程。 单独运行此任务时不请求服务器状态；若前面的门禁中止整队列，则不会执行排在后面的关闭任务。",
+        "默认发正常关闭请求并总共等待15秒。只有完整问句“你确定要退出游戏吗?”或中文问号、取消和唯一确认按钮同时出现，且绑定游戏主窗口在前台时，才点击确认一次。",
+        "弹窗识别和确认耗时包含在15秒内，不另等30秒前台。只有选择超时后强制结束，才终止原进程并再等5秒；强制等待不再点击确认。",
+        "已核验的原窗口消失或被替换时停止发送确认，继续等待原 PID、创建时间和路径对应的进程退出。原窗口仍在且确认失败时停止；默认等待超时保留进程。",
+        "运行结束后操作仍标注未完成：核对前序任务全成功并位于队尾，才执行所选关闭BJX、关闭无界或关机。其中关闭无界复用此处完整的正常关闭和弹窗确认，不再绕过绑定窗口另找进程。",
+        "AUTO-MAS 的 AttachOnly 模式由 BJX 启动游戏。当前配置仅在第 4 条（末位账号）的成功任务序列末尾运行关闭无界，选正常关闭。最多等待15秒，以原进程退出为完成。此前任务失败会由 MAS 停止该账号的普通任务序列。"
+      ]
+    },
+    {
+      "dot": "cyan",
+      "title": "运行前与画面接续",
+      "items": [
+        "任务启动前检查 PowerShell 7；只有 5.1 时提示安装。两者可并存，已装 7 不提醒；标准安装路径可作为 PATH 的备用。",
+        "吃鸡前仍需手动切换旗舰心法并关闭遮挡主界面的新手引导。所需1920×1080是客户区的物理像素，Windows桌面缩放与游戏内100%界面缩放是两项不同设置；签到仍要求100%游戏界面缩放。喝茶饼是可选任务，默认不勾选。",
+        "吃鸡主界面可由沧海集地图文字确认；另一条路径先独立识别[1300,60,100,35]的花萼楼，再独立识别[1390,60,75,35]的行记，两个命名OCR节点均通过才按Ctrl+L。退出后的回城判断也依次检查这两项；不再将两个区域放在组合OCR中批量检测。",
+        "已经在「龙门绝境」时直接读额度。启动时若识别到排队、局内或结算画面，就接上相应步骤。",
+        "匹配前识别异常可重试。看到「回城复活」时点击并回到入口，遇到登录验证会截图并停止。",
+        "额度记录和任务日志保存在 BJX 目录的 debug/ 中，日志导出保存在 export/ 中。"
+      ]
+    },
+    {
+      "dot": "violet",
+      "title": "等待时怎么看画面",
+      "items": [
+        "匹配提交后，准备、加载或画面暂时不明时继续等本局。看到退出提示并确认回城后才能开始下一局。",
+        "达到十分钟且画面仍在局内时，Maa Agent 核对进局时的任务、原进程与绑定窗口。只有该 HWND 在前台并实际发送组合键后才记为已按。"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "时间上限和收尾",
+      "items": [
+        "按任务启动日期的次日确定截止，默认凌晨 01:30；跨午夜、排队、局内和结算加载均不顺延。",
+        "「运行结束后操作」标注未完成，内测保持不勾选。现有实现仅在前面任务均成功后执行所选操作。"
+      ]
+    },
+    {
+      "dot": "cyan",
+      "title": "GitHub 更新与验收范围",
+      "items": [
+        "末尾保留可选的GitHub更新流程。0.4.1及以前先手动换包一次；旧配置保留频道，新配置默认内测。",
+        "任务运行可下载，但全部任务停止后才安装。SHA-256 在下载后和安装前校验；无校验值不安装。安装期间拒绝新任务。",
+        "账号表、config 和本地通知配置保留；程序和资源按整包替换。安装失败提示恢复方式，不承诺完整回滚。",
+        "更新自动检查与文件测试不代替真实安装重启验收。本轮登录、签到的实际覆盖与未验收路径另列，不能因离线场景通过就认定全部活动实机通过。"
+      ]
+    },
+    {
+      "dot": "cyan",
+      "title": "茶饼验证与异常恢复",
+      "items": [
+        "勾选领取时先核对当天领取状态。只领取、且没有后续饮茶或名单识别时直接返回；只识别名单时不翻阅。两项都选时翻阅流程本身包含名单识别。",
+        "翻阅前连续两帧核对侠客、免费茶饼和按钮。点击后等待1.2秒，再用最多12秒确认结果弹窗或扣减。期间同一侠客、次数和免费余额始终一致，紫色余额确认是零，且最后两帧按钮可用时才试一次。",
+        "打开、领取、扫描或翻阅失败时截图并尝试返回主界面。恢复成功仍向 MAS 返回任务失败；恢复失败停止队列。"
+      ]
+    }
+  ]
+}

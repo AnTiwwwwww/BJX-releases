@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "id": "aolong-first-three",
+  "name": "敖龙岛前三 · 站桩",
+  "version": "1.0",
+  "author": "BJX",
+  "description": "从秘境外或敖龙岛任务追踪页开始。入本前查周额，单人进入十人普通敖龙岛，等码头剧情结束，按进度续打前三位首领，退本后复查背包。需左上头像及无界输出心法。",
+  "entry": "Enter",
+  "pipeline": {
+    "Enter": {
+      "recognition": "DirectHit", "action": "DungeonEnter",
+      "encounter": { "dungeon": "敖龙岛", "areas": ["沉沙滩", "汇灵池", "静踪道"], "total": 6 },
+      "next": ["Tieli"]
+    },
+    "Tieli": {
+      "recognition": "DirectHit",
+      "action": "DungeonBoss",
+      "encounter": {
+        "boss": "铁黎",
+        "areas": ["沉沙滩", "汇灵池", "静踪道"],
+        "cleared": 0, "total": 6,
+        "mode": "stationary", "prepare_party": true
+      },
+      "next": ["Chenhui"]
+    },
+    "Chenhui": {
+      "recognition": "DirectHit",
+      "action": "DungeonBoss",
+      "encounter": {
+        "boss": "陈徽",
+        "areas": ["沉沙滩", "汇灵池", "静踪道"],
+        "cleared": 1, "total": 6,
+        "mode": "stationary", "prepare_party": true
+      },
+      "next": ["Fujiwara"]
+    },
+    "Fujiwara": {
+      "recognition": "DirectHit",
+      "action": "DungeonBoss",
+      "encounter": {
+        "boss": "藤原武裔",
+        "areas": ["沉沙滩", "汇灵池", "静踪道"],
+        "cleared": 2, "total": 6,
+        "mode": "stationary", "prepare_party": true
+      },
+      "next": ["Exit"]
+    },
+    "Exit": {
+      "recognition": "DirectHit", "action": "DungeonExitQuota",
+      "encounter": { "dungeon": "敖龙岛", "areas": ["沉沙滩", "汇灵池", "静踪道"], "total": 6 }
+    }
+  }
+}
