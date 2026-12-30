@@ -348,7 +348,7 @@ internal static class BjxLoginFlow
     {
         if (!frame.PasswordDialog) return frame.Find(LoginButtonPattern);
         // ScreenDC includes the scene behind the password dialog. The observed login button is inside the form.
-        return frame.Find(LoginButtonPattern, t => t.X >= 778 && t.X + t.Width <= 1142 && t.Y >= 540 && t.Y + t.Height <= 630);
+        return frame.Find(LoginButtonPattern, t => t.X >= 778 && t.X + t.Width <= 1142 && t.Y >= 540 && t.Y + t.Height <= 650);
     }
     internal static BjxLoginText CloseConfirmation(BjxLoginFrame frame)
     {
